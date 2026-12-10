@@ -7,6 +7,7 @@ import json, re, sys, importlib, os
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(REPO, 'docs/lesson-designs')
+sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(__file__))
 TIPS = importlib.import_module('tips').TIPS
 
@@ -89,7 +90,9 @@ class R:
 
     def port(self, inst, port):
         if port.startswith('hole-'): return f'{self.al(inst)} {port[5:]}번 구멍'
-        if port == 'hub': return f'{self.al(inst)} 가운데 구멍'
+        if port in ('hub', 'hub-0'): return f'{self.al(inst)} 가운데 구멍'
+        if port.startswith('hub-'): return f'{self.al(inst)} 가운데에서 {port[4:]}칸 떨어진 구멍'
+        if port == 'slot': return f'{self.al(inst)} 홈'
         if port == 'stack': return f'{self.al(inst)} 뒤에 겹쳐'
         m = re.match(r'([ab])(2?)-(\d+)', port)
         if m:
@@ -140,7 +143,13 @@ class R:
         title = tx(L['title'])
         self.w(f'# 수업 설계서 — {title}')
         self.w()
-        self.w(f'[부록 A 템플릿](../content-authoring-guide.ko.md#부록-a-수업-설계-템플릿)을 실제 공개 레슨 `{L["id"]}`의 내용으로 모두 채운 예시입니다. 문장은 앱에 들어 있는 그대로 옮겼습니다. ✍️ 작성 팁은 왜 이렇게 썼는지 설명합니다. ✎ 칸은 발표 화면의 자막이 되며 한 줄 24자 × 3줄 안에 들어갑니다.')
+        if L['status'] != 'published':
+            self.w('> ⚠️ **초안 — 아직 공개 전인 수업입니다.**')
+            self.w('> 실제 사이트에는 보이지 않고, 미리보기 빌드에서만 열립니다. 아래 확인이 끝나기 전까지 내용이 바뀔 수 있습니다.')
+            for l in self.t['pending']: self.w(f'> - {l}')
+            self.w()
+        kindword = '공개 레슨' if L['status'] == 'published' else '초안 레슨'
+        self.w(f'[부록 A 템플릿](../content-authoring-guide.ko.md#부록-a-수업-설계-템플릿)을 실제 {kindword} `{L["id"]}`의 내용으로 모두 채운 예시입니다. 문장은 앱에 들어 있는 그대로 옮겼습니다. ✍️ 작성 팁은 왜 이렇게 썼는지 설명합니다. ✎ 칸은 발표 화면의 자막이 되며 한 줄 24자 × 3줄 안에 들어갑니다.')
         self.w()
         self.w('[← 수업 설계 예시 목록](README.md)')
         self.w()
@@ -355,7 +364,9 @@ class R:
                 self.w('    - 부품 변화: 없음')
             for e in t['expected']:
                 d = dvmap[e['variableId']]
-                if d.get('values'):
+                if 'value' not in e:
+                    val = '정답 값 없음(실제로 재어 기록)'
+                elif d.get('values'):
                     val = tx(next(x for x in d['values'] if x['id'] == e['value'])['label'])
                 else:
                     val = f'{e["value"]}{d.get("unit", "")}' + (f' (±{e["tolerance"]})' if e.get('tolerance') else '')
@@ -416,7 +427,10 @@ class R:
             elif q['type'] == 'ordering':
                 it = {c['id']: tx(c['text']) for c in q['items']}
                 self.w('  - 항목 (화면에 나오는 순서): ' + ' / '.join(it.values()))
-                self.w('  - 정답 순서: ' + ' → '.join(it[a] for a in q['answer']))
+                if any('→' in t for t in it.values()):
+                    self.w('  - 정답 순서: ' + ', '.join(f'{"①②③④⑤"[n]} {it[a]}' for n, a in enumerate(q['answer'])))
+                else:
+                    self.w('  - 정답 순서: ' + ' → '.join(it[a] for a in q['answer']))
             fb = q['feedback']
             self.w(f'  - 맞았을 때: {tx(fb["correct"])}')
             self.w(f'  - 틀렸을 때: {tx(fb["incorrect"])}')
@@ -452,8 +466,13 @@ def caplines(text, width=24):
 
 os.makedirs(OUT, exist_ok=True)
 bad = []
-for slug, path in [('stable-tower-01', 'making/stable-tower-01'), ('seesaw-01', 'making/seesaw-01'),
-                   ('gear-spinner-01', 'making/gear-spinner-01'), ('insect-body-01', 'insect/insect-body-01')]:
+LESSONS = [('stable-tower-01', 'making/stable-tower-01'), ('seesaw-01', 'making/seesaw-01'),
+           ('gear-spinner-01', 'making/gear-spinner-01'), ('insect-body-01', 'insect/insect-body-01'),
+           ('rolling-car-01', 'making/rolling-car-01'), ('strong-bridge-01', 'making/strong-bridge-01'),
+           ('crank-winch-01', 'making/crank-winch-01'), ('gear-car-01', 'making/gear-car-01'),
+           ('pulley-crane-01', 'making/pulley-crane-01'), ('rubber-car-01', 'making/rubber-car-01'),
+           ('cam-toy-01', 'making/cam-toy-01')]
+for slug, path in LESSONS:
     L = json.load(open(f'{REPO}/content/labs/{path}.json'))
     r = R(L, slug)
     md = r.render()

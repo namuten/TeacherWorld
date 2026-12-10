@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { DEFAULT_PREFS, usePlayerUi, usePrefsStore, useSessionStore } from '@/features';
 import { routes } from './routes';
-import { lessonDesignUrl } from '@/features';
 
 const GUIDE = 'https://github.com/namuten/TeacherWorld/blob/main/docs/teacher-guide.ko.md';
 const AUTHORING = 'https://github.com/namuten/TeacherWorld/blob/main/docs/content-authoring-guide.ko.md';
@@ -85,13 +84,6 @@ describe('teacher guide links', { timeout: 20_000 }, () => {
     expect(link.className).not.toContain('bg-accent'); // a text link, not a second primary button
   });
 
-  it('a lesson without a design file has no design link', async () => {
-    renderAt('/labs/making/lessons/gear-car-01?band=g5-6');
-    await screen.findByRole('link', { name: '수업 시작' }, LOAD);
-    expect(screen.queryByTestId('lesson-design-link')).toBeNull();
-    expect(screen.queryByRole('link', { name: /설계서/ })).toBeNull();
-  });
-
   it('the player never shows the design link, even for a lesson that has one', async () => {
     renderAt('/labs/making/lessons/seesaw-01/intro?band=g5-6');
     await screen.findByTestId('player', undefined, LOAD);
@@ -101,16 +93,5 @@ describe('teacher guide links', { timeout: 20_000 }, () => {
     await screen.findByTestId('help-guide');
     expect(screen.queryByTestId('lesson-design-link')).toBeNull();
     expect(screen.queryByRole('link', { name: /설계서/ })).toBeNull();
-  });
-});
-
-describe('lessonDesignUrl', () => {
-  it('returns the design file only for the four designed lessons', () => {
-    expect(lessonDesignUrl('making/seesaw-01')).toBe(SEESAW_DESIGN);
-    for (const id of ['making/stable-tower-01', 'making/gear-spinner-01', 'insect/insect-body-01']) {
-      expect(lessonDesignUrl(id)).toMatch(/\/docs\/lesson-designs\/[a-z0-9-]+\.md$/);
-    }
-    expect(lessonDesignUrl('making/gear-car-01')).toBeUndefined();
-    expect(lessonDesignUrl('making/seesaw-02')).toBeUndefined();
   });
 });

@@ -12,11 +12,29 @@ export const HELP_LINKS = {
 } as const;
 export type HelpLinkId = keyof typeof HELP_LINKS;
 
-/** Published lessons with a filled lesson-design template in docs/lesson-designs/ (by slug). */
-const DESIGNED_LESSONS: ReadonlySet<string> = new Set(['stable-tower-01', 'seesaw-01', 'gear-spinner-01', 'insect-body-01']);
+/**
+ * Lessons with a filled lesson-design template in docs/lesson-designs/<slug>.md. Explicit on purpose;
+ * help-links.test.ts checks it against the bundled lessons and the docs directory. Drafts are
+ * unreachable in production, so their links only show in preview/dev builds.
+ */
+export const DESIGNED_LESSON_SLUGS: ReadonlySet<string> = new Set([
+  // published
+  'stable-tower-01',
+  'seesaw-01',
+  'gear-spinner-01',
+  'insect-body-01',
+  // drafts (Making lab)
+  'rolling-car-01',
+  'strong-bridge-01',
+  'crank-winch-01',
+  'gear-car-01',
+  'pulley-crane-01',
+  'rubber-car-01',
+  'cam-toy-01',
+]);
 
 /** The lesson's design example on GitHub; `lessonId` is `lab/slug` (or a bare slug). Undefined without one. */
 export function lessonDesignUrl(lessonId: string): string | undefined {
   const slug = lessonId.slice(lessonId.lastIndexOf('/') + 1);
-  return DESIGNED_LESSONS.has(slug) ? `${REPO}/blob/main/docs/lesson-designs/${slug}.md` : undefined;
+  return DESIGNED_LESSON_SLUGS.has(slug) ? `${REPO}/blob/main/docs/lesson-designs/${slug}.md` : undefined;
 }
