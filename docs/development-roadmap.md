@@ -69,4 +69,4 @@ Acceptance criteria
 - [x] Full Playwright regression on Chromium, WebKit, Firefox (377 passed ×2, QA stage6-recheck3 PASS 2026-12-10); manual device check on Chrome/Edge (Windows), Safari (iPad), Chrome (Android tablet) — **owner pending** (`docs/deployment.md` §7).
 - [x] Performance budget met (initial JS ≤ 600 KB gz excluding lazy 3D chunk; LCP ≤ 2.5 s on school-grade network profile). Initial JS 234.4 KB (`pnpm check:size`); LCP 1.97–2.22 s on the throttled profile.
 - [ ] Static deployment (Vercel or equivalent) with preview + production; deployment runbook documented. Config (`vercel.json`) and runbook (`docs/deployment.md`) ready; preview/production deploy **owner pending**.
-- [ ] Release tagged `v1.0.0`, CHANGELOG updated. CHANGELOG dated 2026-12-10 and `package.json` version 1.0.0 (2026-12-10); commit + signed tag **owner pending** (`docs/deployment.md` §6).
+- [x] Release tagged `v1.0.0` (signed, pushed 2026-12-10), CHANGELOG updated (1.0.0 — 2026-12-10).
