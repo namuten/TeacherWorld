@@ -6,6 +6,20 @@ SciencePlay Lab is a static SPA with no backend. `vite build` writes `dist/`.
 
 > **Every step marked 🔒 is outward-facing.** Only the product owner runs it, or someone the owner has explicitly confirmed. Agents prepare configuration; they never deploy, push or tag.
 
+## 0. Current host: GitHub Pages
+
+Production is served by GitHub Pages at `https://namuten.github.io/TeacherWorld/`. The owner decided this on 2026-12-10, and the repository is public.
+- `.github/workflows/pages.yml` runs on every push to `main`, or by hand from the Actions tab.
+- It builds the production bundle with no `VITE_INCLUDE_DRAFTS`, so only published content is served. The checks are `typecheck`, `validate:content`, `build` and `check:size`.
+- The result is published with `actions/deploy-pages`.
+- One-time setup 🔒: GitHub → Settings → Pages → Source: **GitHub Actions**.
+- Rollback 🔒: revert the commit on `main`, or re-run an earlier successful "Deploy to GitHub Pages" run.
+- GitHub Pages limits:
+  - No custom headers, so `vercel.json`'s cache and security headers don't apply.
+  - GitHub's own `Cache-Control: max-age=600` applies, so a new deploy can take up to about 10 minutes to reach every browser.
+- There is no preview environment. To show drafts to pilot teachers, run `VITE_INCLUDE_DRAFTS=true pnpm build && pnpm exec vite preview` locally, or use a separate host (§3–4).
+- Sections 3–5 (Vercel) are kept as an alternative host.
+
 ## 1. Environments
 
 | Environment | Content shown | How it's built |
