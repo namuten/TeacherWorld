@@ -1,0 +1,2895 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "making-parts",
+  "catalogVersion": "0.3.0",
+  "portTypes": [
+    "pin",
+    "pin-hole",
+    "axle",
+    "axle-hole",
+    "anchor"
+  ],
+  "compatibility": [
+    {
+      "male": "pin",
+      "female": "pin-hole",
+      "joint": "revolute"
+    },
+    {
+      "male": "axle",
+      "female": "pin-hole",
+      "joint": "revolute"
+    },
+    {
+      "male": "axle",
+      "female": "axle-hole",
+      "joint": "rigid",
+      "axialSteps": 0.5
+    }
+  ],
+  "parts": [
+    {
+      "id": "beam-7",
+      "schemaVersion": 1,
+      "category": "beam",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "beam",
+        "params": {
+          "holes": 7,
+          "thickness": 1
+        }
+      },
+      "size": [
+        7,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            3.0,
+            0,
+            0
+          ],
+          "size": [
+            7,
+            1,
+            1
+          ]
+        }
+      ],
+      "defaultColor": "red",
+      "colorOptions": [
+        "red",
+        "yellow",
+        "blue",
+        "black"
+      ],
+      "ports": [
+        {
+          "id": "hole-1",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-2",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            1,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-3",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            2,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-4",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            3,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-5",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            4,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-6",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            5,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-7",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            6,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        }
+      ],
+      "portSymmetry": [
+        [
+          "hole-1",
+          "hole-7"
+        ],
+        [
+          "hole-2",
+          "hole-6"
+        ],
+        [
+          "hole-3",
+          "hole-5"
+        ]
+      ],
+      "tags": [
+        "beam"
+      ]
+    },
+    {
+      "id": "beam-9",
+      "schemaVersion": 1,
+      "category": "beam",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "beam",
+        "params": {
+          "holes": 9,
+          "thickness": 1
+        }
+      },
+      "size": [
+        9,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            4.0,
+            0,
+            0
+          ],
+          "size": [
+            9,
+            1,
+            1
+          ]
+        }
+      ],
+      "defaultColor": "red",
+      "colorOptions": [
+        "red",
+        "yellow",
+        "blue",
+        "black"
+      ],
+      "ports": [
+        {
+          "id": "hole-1",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-2",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            1,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-3",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            2,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-4",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            3,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-5",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            4,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-6",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            5,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-7",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            6,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-8",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            7,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-9",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            8,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        }
+      ],
+      "portSymmetry": [
+        [
+          "hole-1",
+          "hole-9"
+        ],
+        [
+          "hole-2",
+          "hole-8"
+        ],
+        [
+          "hole-3",
+          "hole-7"
+        ],
+        [
+          "hole-4",
+          "hole-6"
+        ]
+      ],
+      "tags": [
+        "beam"
+      ]
+    },
+    {
+      "id": "beam-11",
+      "schemaVersion": 1,
+      "category": "beam",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "beam",
+        "params": {
+          "holes": 11,
+          "thickness": 1
+        }
+      },
+      "size": [
+        11,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            5.0,
+            0,
+            0
+          ],
+          "size": [
+            11,
+            1,
+            1
+          ]
+        }
+      ],
+      "defaultColor": "red",
+      "colorOptions": [
+        "red",
+        "yellow",
+        "blue",
+        "black"
+      ],
+      "ports": [
+        {
+          "id": "hole-1",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-2",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            1,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-3",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            2,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-4",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            3,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-5",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            4,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-6",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            5,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-7",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            6,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-8",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            7,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-9",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            8,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-10",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            9,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-11",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            10,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        }
+      ],
+      "portSymmetry": [
+        [
+          "hole-1",
+          "hole-11"
+        ],
+        [
+          "hole-2",
+          "hole-10"
+        ],
+        [
+          "hole-3",
+          "hole-9"
+        ],
+        [
+          "hole-4",
+          "hole-8"
+        ],
+        [
+          "hole-5",
+          "hole-7"
+        ]
+      ],
+      "tags": [
+        "beam"
+      ]
+    },
+    {
+      "id": "pin",
+      "schemaVersion": 1,
+      "category": "connector",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "pin",
+        "params": {
+          "length": 2
+        }
+      },
+      "size": [
+        0.5,
+        0.5,
+        2
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            -1.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.25,
+          "length": 2
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "shaft",
+          "type": "pin",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 2,
+          "capacity": 2,
+          "spin": "free"
+        }
+      ],
+      "tags": [
+        "pin"
+      ]
+    },
+    {
+      "id": "pin-long",
+      "schemaVersion": 1,
+      "category": "connector",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "pin",
+        "params": {
+          "length": 3
+        }
+      },
+      "size": [
+        0.5,
+        0.5,
+        3
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            -1.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.25,
+          "length": 3
+        }
+      ],
+      "defaultColor": "blue",
+      "ports": [
+        {
+          "id": "shaft",
+          "type": "pin",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 3,
+          "capacity": 3,
+          "spin": "free"
+        }
+      ],
+      "tags": [
+        "pin"
+      ]
+    },
+    {
+      "id": "axle-8",
+      "schemaVersion": 1,
+      "category": "axle",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "axle",
+        "params": {
+          "length": 8
+        }
+      },
+      "size": [
+        0.5,
+        0.5,
+        8
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            -4.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.25,
+          "length": 8
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "shaft",
+          "type": "axle",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 8,
+          "capacity": 8,
+          "spin": "quarter",
+          "up": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tags": [
+        "axle"
+      ]
+    },
+    {
+      "id": "axle-10",
+      "schemaVersion": 1,
+      "category": "axle",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "axle",
+        "params": {
+          "length": 10
+        }
+      },
+      "size": [
+        0.5,
+        0.5,
+        10
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            -5.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.25,
+          "length": 10
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "shaft",
+          "type": "axle",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 10,
+          "capacity": 10,
+          "spin": "quarter",
+          "up": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tags": [
+        "axle"
+      ]
+    },
+    {
+      "id": "gear-8t",
+      "schemaVersion": 1,
+      "category": "gear",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "gear",
+        "params": {
+          "teeth": 8,
+          "thickness": 1
+        }
+      },
+      "size": [
+        1.25,
+        1.25,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.625,
+          "length": 1
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "gear": {
+          "teeth": 8,
+          "kind": "spur"
+        }
+      },
+      "tags": [
+        "gear"
+      ]
+    },
+    {
+      "id": "gear-24t",
+      "schemaVersion": 1,
+      "category": "gear",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "gear",
+        "params": {
+          "teeth": 24,
+          "thickness": 1
+        }
+      },
+      "size": [
+        3.25,
+        3.25,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.625,
+          "length": 1
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "gear": {
+          "teeth": 24,
+          "kind": "spur"
+        }
+      },
+      "tags": [
+        "gear"
+      ]
+    },
+    {
+      "id": "gear-40t",
+      "schemaVersion": 1,
+      "category": "gear",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "gear",
+        "params": {
+          "teeth": 40,
+          "thickness": 1
+        }
+      },
+      "size": [
+        5.25,
+        5.25,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.625,
+          "length": 1
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "gear": {
+          "teeth": 40,
+          "kind": "spur"
+        }
+      },
+      "tags": [
+        "gear"
+      ]
+    },
+    {
+      "id": "wheel-m",
+      "schemaVersion": 1,
+      "category": "wheel",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "wheel",
+        "params": {
+          "radius": 2.5,
+          "width": 1
+        }
+      },
+      "size": [
+        5.0,
+        5.0,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.5,
+          "length": 1
+        }
+      ],
+      "defaultColor": "black",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "wheel": {
+          "radius": 2.5
+        }
+      },
+      "tags": [
+        "wheel"
+      ]
+    },
+    {
+      "id": "crank",
+      "schemaVersion": 1,
+      "category": "crank",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "crank",
+        "params": {
+          "armLength": 2,
+          "handleLength": 1.5
+        }
+      },
+      "size": [
+        3,
+        1,
+        2
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            1,
+            0,
+            0
+          ],
+          "size": [
+            3,
+            1,
+            0.5
+          ]
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            2,
+            0,
+            1
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.3,
+          "length": 1.5
+        }
+      ],
+      "defaultColor": "yellow",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.25
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 0.5,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "crank": {
+          "armLength": 2
+        }
+      },
+      "tags": [
+        "crank",
+        "driver"
+      ]
+    },
+    {
+      "id": "bushing",
+      "schemaVersion": 1,
+      "category": "connector",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "bush",
+        "params": {
+          "radius": 0.5,
+          "thickness": 0.5
+        }
+      },
+      "size": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.5,
+          "length": 0.5
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.25
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 0.5,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "tags": [
+        "bushing"
+      ]
+    },
+    {
+      "id": "base-plate",
+      "schemaVersion": 1,
+      "category": "base",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "baseplate",
+        "params": {
+          "width": 11,
+          "depth": 7,
+          "railGap": 6,
+          "railRows": 2
+        }
+      },
+      "size": [
+        11,
+        2.5,
+        7
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            5,
+            -0.75,
+            -3
+          ],
+          "size": [
+            11,
+            0.5,
+            7
+          ]
+        },
+        {
+          "kind": "box",
+          "center": [
+            5,
+            0.5,
+            0
+          ],
+          "size": [
+            11,
+            2,
+            1
+          ]
+        },
+        {
+          "kind": "box",
+          "center": [
+            5,
+            0.5,
+            -6
+          ],
+          "size": [
+            11,
+            2,
+            1
+          ]
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "a-1",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-2",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            1,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-3",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            2,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-4",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            3,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-5",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            4,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-6",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            5,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-7",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            6,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-8",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            7,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-9",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            8,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-10",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            9,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a-11",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            10,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-1",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-2",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            1,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-3",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            2,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-4",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            3,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-5",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            4,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-6",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            5,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-7",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            6,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-8",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            7,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-9",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            8,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-10",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            9,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b-11",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            10,
+            0,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-1",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-2",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            1,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-3",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            2,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-4",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            3,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-5",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            4,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-6",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            5,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-7",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            6,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-8",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            7,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-9",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            8,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-10",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            9,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "a2-11",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            10,
+            1,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-1",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-2",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            1,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-3",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            2,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-4",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            3,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-5",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            4,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-6",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            5,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-7",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            6,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-8",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            7,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-9",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            8,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-10",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            9,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "b2-11",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            10,
+            1,
+            -5.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        }
+      ],
+      "portSymmetry": [
+        [
+          "a-1",
+          "a-11",
+          "b-1",
+          "b-11"
+        ],
+        [
+          "a-2",
+          "a-10",
+          "b-2",
+          "b-10"
+        ],
+        [
+          "a-3",
+          "a-9",
+          "b-3",
+          "b-9"
+        ],
+        [
+          "a-4",
+          "a-8",
+          "b-4",
+          "b-8"
+        ],
+        [
+          "a-5",
+          "a-7",
+          "b-5",
+          "b-7"
+        ],
+        [
+          "a-6",
+          "b-6"
+        ],
+        [
+          "a2-1",
+          "a2-11",
+          "b2-1",
+          "b2-11"
+        ],
+        [
+          "a2-2",
+          "a2-10",
+          "b2-2",
+          "b2-10"
+        ],
+        [
+          "a2-3",
+          "a2-9",
+          "b2-3",
+          "b2-9"
+        ],
+        [
+          "a2-4",
+          "a2-8",
+          "b2-4",
+          "b2-8"
+        ],
+        [
+          "a2-5",
+          "a2-7",
+          "b2-5",
+          "b2-7"
+        ],
+        [
+          "a2-6",
+          "b2-6"
+        ]
+      ],
+      "tags": [
+        "base"
+      ]
+    },
+    {
+      "id": "weight-1",
+      "schemaVersion": 1,
+      "category": "decor",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "pin",
+        "params": {
+          "length": 1,
+          "head": 0.7,
+          "headLength": 1
+        }
+      },
+      "size": [
+        1.4,
+        1.4,
+        2
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.7,
+          "length": 1
+        }
+      ],
+      "defaultColor": "blue",
+      "ports": [
+        {
+          "id": "shaft",
+          "type": "pin",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "capacity": 1,
+          "spin": "free"
+        },
+        {
+          "id": "stack",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            1
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free"
+        }
+      ],
+      "mechanics": {
+        "massHint": 1
+      },
+      "tags": [
+        "weight"
+      ]
+    },
+    {
+      "id": "drum",
+      "schemaVersion": 1,
+      "category": "pulley",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "pulley",
+        "params": {
+          "radius": 0.5,
+          "thickness": 1,
+          "flange": 0.9
+        }
+      },
+      "size": [
+        1.8,
+        1.8,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.9,
+          "length": 1
+        }
+      ],
+      "defaultColor": "yellow",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "pulley": {
+          "radius": 0.5
+        }
+      },
+      "tags": [
+        "drum"
+      ]
+    },
+    {
+      "id": "crank-long",
+      "schemaVersion": 1,
+      "category": "crank",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "crank",
+        "params": {
+          "armLength": 4,
+          "handleLength": 1.5
+        }
+      },
+      "size": [
+        5,
+        1,
+        2
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            2,
+            0,
+            0
+          ],
+          "size": [
+            5,
+            1,
+            0.5
+          ]
+        },
+        {
+          "kind": "cylinder",
+          "center": [
+            4,
+            0,
+            1
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.3,
+          "length": 1.5
+        }
+      ],
+      "defaultColor": "yellow",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.25
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 0.5,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "crank": {
+          "armLength": 4
+        }
+      },
+      "tags": [
+        "crank",
+        "driver"
+      ]
+    },
+    {
+      "id": "pulley-m",
+      "schemaVersion": 1,
+      "category": "pulley",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "pulley",
+        "params": {
+          "radius": 1,
+          "thickness": 1,
+          "flange": 1.3
+        }
+      },
+      "size": [
+        2.6,
+        2.6,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 1.3,
+          "length": 1
+        }
+      ],
+      "defaultColor": "blue",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "pulley": {
+          "radius": 1
+        }
+      },
+      "tags": [
+        "pulley"
+      ]
+    },
+    {
+      "id": "hook-pin",
+      "schemaVersion": 1,
+      "category": "connector",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "pin",
+        "params": {
+          "length": 2,
+          "hook": 1
+        }
+      },
+      "size": [
+        0.8,
+        1,
+        2.6
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            -1.0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.25,
+          "length": 2
+        }
+      ],
+      "defaultColor": "gray",
+      "ports": [
+        {
+          "id": "shaft",
+          "type": "pin",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 2,
+          "capacity": 2,
+          "spin": "free"
+        },
+        {
+          "id": "hook",
+          "type": "anchor",
+          "gender": "female",
+          "position": [
+            0,
+            0.35,
+            0.35
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "depth": 0,
+          "capacity": 1,
+          "spin": "none"
+        }
+      ],
+      "tags": [
+        "pin",
+        "hook"
+      ]
+    },
+    {
+      "id": "cam-disc",
+      "schemaVersion": 1,
+      "category": "plate",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "pulley",
+        "params": {
+          "radius": 2.5,
+          "thickness": 1,
+          "hubs": 3
+        }
+      },
+      "size": [
+        5,
+        5,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2.5,
+          "length": 1
+        }
+      ],
+      "defaultColor": "red",
+      "ports": [
+        {
+          "id": "hub-0",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        },
+        {
+          "id": "hub-1",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            1,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        },
+        {
+          "id": "hub-2",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            2,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "tags": [
+        "cam"
+      ]
+    },
+    {
+      "id": "follower-guide",
+      "schemaVersion": 1,
+      "category": "beam",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "beam",
+        "params": {
+          "holes": 3,
+          "slot": 1
+        }
+      },
+      "size": [
+        3,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            1,
+            0,
+            0
+          ],
+          "size": [
+            3,
+            1,
+            1
+          ]
+        }
+      ],
+      "defaultColor": "yellow",
+      "ports": [
+        {
+          "id": "hole-1",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "hole-3",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            2,
+            0,
+            0.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        },
+        {
+          "id": "slot",
+          "type": "pin-hole",
+          "gender": "female",
+          "position": [
+            1,
+            0.5,
+            0
+          ],
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "depth": 1,
+          "spin": "free",
+          "through": true
+        }
+      ],
+      "portSymmetry": [
+        [
+          "hole-1",
+          "hole-3"
+        ]
+      ],
+      "tags": [
+        "follower-guide"
+      ]
+    }
+  ]
+}

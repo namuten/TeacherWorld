@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1, "id": "making/broken-01", "labId": "making", "version": "0.1.0", "status": "draft",
+  "updatedAt": "2026-12-08", "title": "고장 난 레슨", "keyQuestion": "?", "summary": "잘못된 예시예요.",
+  "gradeBands": ["g1-2"], "defaultMinutes": 40,
+  "objectives": [{ "id": "obj-1", "text": "목표" }], "concepts": [], "curriculumLinks": [], "misconceptions": [],
+  "steps": [
+    { "id": "explain", "kind": "explain", "title": "설명", "durationMin": 5, "body": ["<b>HTML 금지</b>"] },
+    { "id": "explain", "kind": "explain", "title": { "g3-4": "학년 없음" }, "durationMin": 5, "body": ["중복 id"] }
+  ]
+}

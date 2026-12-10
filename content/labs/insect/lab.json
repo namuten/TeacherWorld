@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "insect",
+  "version": "0.1.0",
+  "title": {
+    "ko": "곤충 실험실"
+  },
+  "description": {
+    "g1-2": "곤충 모형을 돌려 보며 몸을 자세히 살펴봐요.",
+    "all": "3D 모형으로 곤충의 몸을 관찰하고 다른 동물과 비교해요."
+  },
+  "capabilities": [
+    "specimenObserve"
+  ],
+  "lessonOrder": [
+    "insect/insect-body-01"
+  ],
+  "status": "published"
+}

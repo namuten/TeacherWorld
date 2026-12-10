@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1, "id": "making/pin-beam-01", "labId": "making", "version": "0.1.0", "status": "published",
+  "updatedAt": "2026-12-08", "title": "막대 잇기", "keyQuestion": "막대를 어떻게 이을까요?", "summary": "핀으로 막대를 이어요.",
+  "gradeBands": ["g1-2", "g3-4"], "defaultMinutes": 40,
+  "objectives": [{ "id": "obj-1", "text": "핀으로 막대를 이을 수 있어요." }],
+  "concepts": ["structure"], "curriculumLinks": [], "misconceptions": [{ "id": "mc-pin", "belief": { "ko": "핀은 하나면 돼요." }, "correction": { "ko": "두 개면 돌지 않아요." } }],
+  "kit": { "parts": [{ "partId": "beam-3", "qty": 2 }, { "partId": "pin", "qty": 1 }], "buildUnit": "group" },
+  "steps": [
+    { "id": "intro", "kind": "intro", "title": "시작해요", "durationMin": 5, "hook": "막대 두 개를 이어 볼까요?", "showKeyQuestion": true },
+    { "id": "build-01", "kind": "assemble", "title": "잇기", "durationMin": 10, "check": "teacher",
+      "instruction": { "g1-2": "핀을 꽂아요.", "all": "핀을 끝 구멍에 꽂아 두 막대를 이어요." },
+      "goal": { "addParts": [{ "instanceId": "beam-a", "partId": "beam-3" }, { "instanceId": "beam-b", "partId": "beam-3" }, { "instanceId": "pin-1", "partId": "pin" }],
+        "connections": [
+          { "a": { "instanceId": "pin-1", "portId": "shaft" }, "b": { "instanceId": "beam-a", "portId": "hole-3" } },
+          { "a": { "instanceId": "beam-b", "portId": "hole-1" }, "b": { "instanceId": "pin-1", "portId": "shaft" } }
+        ] } },
+    { "id": "explain", "kind": "explain", "title": "왜 그럴까요?", "durationMin": 8, "body": ["핀 하나로 이으면 빙글 돌아요."], "misconceptionIds": ["mc-pin"] },
+    { "id": "quiz", "kind": "quiz", "title": "퀴즈", "durationMin": 10, "revealMode": "teacher",
+      "items": [
+        { "id": "q1", "type": "trueFalse", "prompt": "핀 하나로 이으면 돌아요.", "answer": true, "feedback": { "correct": "맞아요!", "incorrect": "다시 봐요." } },
+        { "id": "q2", "type": "trueFalse", "prompt": "핀은 막대보다 길어요.", "answer": false, "feedback": { "correct": "맞아요!", "incorrect": "다시 봐요." } },
+        { "id": "q3", "type": "multipleChoice", "prompt": "무엇으로 이었나요?", "choices": [{ "id": "a", "text": "핀" }, { "id": "b", "text": "테이프" }], "answer": ["a"], "multiSelect": false, "feedback": { "correct": "맞아요!", "incorrect": "다시 봐요." } }
+      ] },
+    { "id": "wrap", "kind": "wrapUp", "title": "정리", "durationMin": 7, "takeaways": ["핀으로 이어요.", "하나면 돌아요.", "둘이면 단단해요."] }
+  ]
+}

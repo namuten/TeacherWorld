@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "id": "making/crank-winch-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-09",
+  "title": "영차영차 감아올리기",
+  "keyQuestion": "손잡이 길이를 바꾸면 무엇이 달라질까요?",
+  "summary": "감는 통과 손잡이로 짐을 끌어올리는 기계(윈치)를 만들고, 짧은 손잡이와 긴 손잡이를 비교해요.",
+  "gradeBands": [
+    "g3-4",
+    "g5-6"
+  ],
+  "defaultMinutes": 60,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": [
+        "observe"
+      ],
+      "durationOverrides": {
+        "exp-arm": 12,
+        "explain": 5,
+        "quiz": 4,
+        "wrap": 3
+      }
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 80,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-arm": 28,
+        "explain": 11,
+        "wrap": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "손잡이를 돌려 감는 통에 줄을 감으면 짐이 올라가는 것을 관찰해요."
+    },
+    {
+      "id": "o2",
+      "text": "긴 손잡이로 돌리면 힘이 덜 들지만 손이 더 많이 움직이는 것을 비교해요."
+    },
+    {
+      "id": "o3",
+      "text": "손잡이를 2배 길게 하면 필요한 힘이 절반이 되는 것을 설명해요.",
+      "bands": [
+        "g5-6"
+      ]
+    }
+  ],
+  "concepts": [
+    "crank",
+    "wheel-axle",
+    "speed-force-tradeoff",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "운동과 에너지",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "[4과01-03] 도구를 이용하면 드는 힘의 크기가 달라짐과 연계(2차 자료로 확인, 원문 확인 필요). 크랭크(축바퀴)는 성취기준에 직접 나오지 않음."
+      }
+    }
+  ],
+  "prerequisites": [
+    "making/gear-spinner-01"
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-free-lunch",
+      "belief": {
+        "ko": "도구를 쓰면 힘도 덜 들고 움직이는 거리도 줄어든다."
+      },
+      "correction": {
+        "ko": "도구로 힘을 덜 들이면 그만큼 더 긴 거리를 움직여야 한다. 힘과 거리를 함께 줄일 수는 없다."
+      }
+    },
+    {
+      "id": "mc-more-always-better",
+      "belief": {
+        "ko": "많이(길게) 할수록 언제나 그만큼 더 좋아진다."
+      },
+      "correction": {
+        "ko": "늘리는 만큼 결과가 똑같이 늘지는 않으며, 어느 정도를 넘으면 더 늘지 않거나 오히려 문제가 생긴다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "pair",
+    "parts": [
+      {
+        "partId": "base-plate",
+        "qty": 1
+      },
+      {
+        "partId": "pin",
+        "qty": 4
+      },
+      {
+        "partId": "beam-7",
+        "qty": 2
+      },
+      {
+        "partId": "axle-8",
+        "qty": 1
+      },
+      {
+        "partId": "drum",
+        "qty": 1
+      },
+      {
+        "partId": "bushing",
+        "qty": 1
+      },
+      {
+        "partId": "crank",
+        "qty": 1
+      },
+      {
+        "partId": "crank-long",
+        "qty": 1
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "실(약 50 cm)"
+        },
+        "qty": "1가닥"
+      },
+      {
+        "name": {
+          "ko": "종이컵과 짐(구슬이나 동전, 200 g 이하)"
+        },
+        "qty": "1세트"
+      },
+      {
+        "name": {
+          "ko": "스티커"
+        },
+        "qty": "1장"
+      },
+      {
+        "name": {
+          "ko": "용수철저울(있으면)"
+        },
+        "qty": "1개"
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "짐은 200 g보다 가볍게 해요."
+    },
+    {
+      "ko": "짐이 매달린 컵 아래에 손을 넣지 않아요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "받침대는 시소 수업과 같습니다(바닥판 레일 3번 구멍 두 줄에 핀 2개씩으로 기둥 2개, 꼭대기에 축). 축에는 안쪽부터 멈춤 고리(1칸), 감는 통(3칸), 기둥 바깥에 손잡이가 끼워집니다. 실은 감는 통에 테이프로 붙이고, 끝에 컵을 매답니다. 화면의 줄과 컵은 시뮬레이션이 그립니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "돌린 횟수를 셀 때는 손잡이에 스티커를 붙이고 맨 위를 지날 때마다 셉니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "우물에서 물 긷기",
+      "durationMin": 4,
+      "hook": "옛날에는 깊은 우물에서 손잡이를 돌려 물동이를 끌어올렸어요. 손잡이를 돌리면 왜 무거운 물동이를 들어 올리기 쉬울까요?",
+      "showKeyQuestion": true
+    },
+    {
+      "id": "observe",
+      "kind": "observe",
+      "title": "감는 통과 손잡이",
+      "durationMin": 5,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "drum",
+          "crank",
+          "crank-long"
+        ]
+      },
+      "prompts": [
+        "감는 통에 실을 감으며 손으로 돌려 보세요. 실이 얼마나 감기나요?",
+        "짧은 손잡이와 긴 손잡이의 길이를 비교해 보세요."
+      ],
+      "prediction": {
+        "question": "짧은 손잡이와 긴 손잡이 중 어느 쪽이 돌리기 쉬울까요?",
+        "choices": [
+          {
+            "id": "short",
+            "text": "짧은 손잡이"
+          },
+          {
+            "id": "long",
+            "text": "긴 손잡이"
+          },
+          {
+            "id": "same",
+            "text": "똑같아요"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "받침대 기둥 세우기",
+      "durationMin": 4,
+      "instruction": "앞뒤 레일에 짧은 빔을 하나씩 세워요. 빔마다 핀 2개로 레일의 3번 구멍에 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "base",
+            "partId": "base-plate"
+          },
+          {
+            "instanceId": "pin-l",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-l2",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "tower-l",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "pin-r",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-r2",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "tower-r",
+            "partId": "beam-7"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-l",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "a-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-l",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-1"
+            },
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-l2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "a2-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-l2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-2"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "b-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-1"
+            },
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-r2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "b2-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-2"
+            }
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "두 기둥이 마주 보고 서 있어야 해요."
+        },
+        {
+          "id": "h2b",
+          "level": 2,
+          "text": "핀을 하나만 꽂으면 기둥이 돌아가 쓰러져요. 꼭 2개씩 꽂아요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "축과 감는 통",
+      "durationMin": 4,
+      "instruction": "기둥 꼭대기 구멍에 축을 끼우면서 멈춤 고리와 감는 통을 차례로 꿰어요. 감는 통은 두 기둥 사이 가운데에 와요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "top-axle",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "stop",
+            "partId": "bushing"
+          },
+          {
+            "instanceId": "drum",
+            "partId": "drum"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-7"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-7"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "stop",
+              "portId": "hub"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "drum",
+              "portId": "hub"
+            },
+            "axialOffset": 3
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "멈춤 고리는 앞 기둥 바로 안쪽에 와요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "감는 통이 기둥에 닿지 않게 가운데에 둬요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "짧은 손잡이",
+      "durationMin": 3,
+      "instruction": "뒤 기둥 바깥으로 나온 축 끝에 짧은 손잡이를 끼워요. 손잡이에 스티커를 붙여요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "handle",
+            "partId": "crank"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "handle",
+              "portId": "hub"
+            },
+            "axialOffset": 7
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "손잡이는 기둥 바깥에 와야 돌릴 수 있어요."
+        }
+      ]
+    },
+    {
+      "id": "exp-arm",
+      "kind": "experiment",
+      "title": "짧은 손잡이와 긴 손잡이",
+      "durationMin": 18,
+      "question": "손잡이 길이를 바꾸면 돌리는 힘과 돌리는 횟수는 어떻게 될까요?",
+      "setupInstruction": "감는 통에 실을 붙이고 끝에 짐을 넣은 컵을 매달아요. 컵을 바닥에서 출발시켜요.",
+      "prediction": {
+        "question": "긴 손잡이로 바꾸면 컵을 같은 높이까지 올리는 데 손잡이를 몇 번 돌려야 할까요?",
+        "choices": [
+          {
+            "id": "more",
+            "text": "더 많이"
+          },
+          {
+            "id": "less",
+            "text": "더 적게"
+          },
+          {
+            "id": "same",
+            "text": "똑같이"
+          }
+        ]
+      },
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-arm",
+            "label": "손잡이",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "short",
+                "label": "짧은 손잡이"
+              },
+              {
+                "id": "long",
+                "label": "긴 손잡이(2배 길이)"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-effort",
+            "label": "돌리는 느낌",
+            "kind": "rating",
+            "values": [
+              {
+                "id": "heavy",
+                "label": "더 힘들어요"
+              },
+              {
+                "id": "light",
+                "label": "더 가벼워요"
+              }
+            ]
+          },
+          {
+            "id": "dv-turns",
+            "label": "컵을 정한 높이까지 올리는 데 돌린 횟수",
+            "kind": "number",
+            "unit": "바퀴",
+            "simOutput": {
+              "key": "turnsToLift"
+            }
+          },
+          {
+            "id": "dv-force",
+            "bands": [
+              "g5-6"
+            ],
+            "label": "돌리는 힘(짐 무게의 몇 배)",
+            "kind": "number",
+            "unit": "배",
+            "simOutput": {
+              "key": "forceRatio"
+            }
+          },
+          {
+            "id": "dv-hand",
+            "bands": [
+              "g5-6"
+            ],
+            "label": "손잡이 1바퀴에 손이 움직인 거리",
+            "kind": "number",
+            "unit": "칸",
+            "simOutput": {
+              "key": "handPathPerTurn"
+            }
+          }
+        ],
+        "controlled": [
+          "같은 짐을 써요.",
+          "같은 감는 통과 같은 실을 써요.",
+          "컵을 같은 높이까지 올려요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "a",
+          "label": "짧은 손잡이",
+          "setup": {
+            "iv-arm": "short"
+          },
+          "instruction": "짧은 손잡이로 컵을 정한 높이까지 올리며 돌린 횟수를 세요.",
+          "expected": [
+            {
+              "variableId": "dv-effort",
+              "value": "heavy",
+              "description": "긴 손잡이보다 더 힘들어요."
+            },
+            {
+              "variableId": "dv-turns",
+              "value": 2,
+              "tolerance": 0,
+              "description": "2바퀴 돌려요(화면 기준)."
+            },
+            {
+              "variableId": "dv-force",
+              "value": 0.25,
+              "tolerance": 0,
+              "description": "짐 무게의 1/4만큼 힘이 들어요."
+            },
+            {
+              "variableId": "dv-hand",
+              "value": 12.57,
+              "tolerance": 0.01,
+              "description": "손이 약 12.6칸 움직여요."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "긴 손잡이",
+          "setup": {
+            "iv-arm": "long"
+          },
+          "instruction": "짧은 손잡이를 빼고 긴 손잡이를 끼운 뒤, 같은 높이까지 올려요.",
+          "setupGoal": {
+            "removeParts": [
+              "handle"
+            ],
+            "addParts": [
+              {
+                "instanceId": "handle-long",
+                "partId": "crank-long"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "top-axle",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "handle-long",
+                  "portId": "hub"
+                },
+                "axialOffset": 7
+              }
+            ],
+            "highlight": [
+              "handle-long"
+            ],
+            "camera": "iso"
+          },
+          "expected": [
+            {
+              "variableId": "dv-effort",
+              "value": "light",
+              "description": "짧은 손잡이보다 가벼워요."
+            },
+            {
+              "variableId": "dv-turns",
+              "value": 2,
+              "tolerance": 0,
+              "description": "짧은 손잡이와 똑같이 2바퀴 돌려요."
+            },
+            {
+              "variableId": "dv-force",
+              "value": 0.125,
+              "tolerance": 0,
+              "description": "짐 무게의 1/8, 짧은 손잡이의 절반이에요."
+            },
+            {
+              "variableId": "dv-hand",
+              "value": 25.13,
+              "tolerance": 0.01,
+              "description": "손이 약 25.1칸, 2배 더 움직여요."
+            }
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "winch",
+        "params": {
+          "load": 1,
+          "lift": 6.2832,
+          "rpm": 30
+        }
+      },
+      "realVsSimNote": "진짜 윈치는 축과 실에 마찰이 있어서 화면보다 힘이 조금 더 들어요. 감긴 실이 겹치면 감는 통이 조금 굵어져 돌리는 횟수도 조금 달라질 수 있어요.",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "손잡이의 스티커가 맨 위를 지날 때마다 한 번씩 세요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "컵이 올라가는 높이는 감는 통이 정해요. 손잡이 길이는 상관없어요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "요약: 힘 1/4(짧은) · 1/8(긴). 돌리는 횟수는 같음(화면 2바퀴). 손 거리는 2배."
+          }
+        },
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "이상적인 경우 돌리는 힘 = 짐 무게 × 감는 통 반지름 ÷ 손잡이 길이입니다. 반지름 0.5칸, 손잡이 2칸이면 1/4, 4칸이면 1/8입니다. 감는 통 1바퀴에 실이 2π × 0.5 ≈ 3.14칸 감기므로 올리는 횟수는 손잡이와 관계없이 같습니다. 화면은 높이 6.28칸(2바퀴)을 씁니다."
+          }
+        },
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "손잡이 1바퀴에 손이 그리는 원 둘레는 2π × 2 ≈ 12.57칸, 2π × 4 ≈ 25.13칸입니다. 힘이 절반이면 손이 움직이는 거리가 2배라서 한 일은 같습니다(5–6학년 설명용)."
+          },
+          "bands": [
+            "g5-6"
+          ]
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"긴 손잡이가 힘도 덜 들고 손도 덜 움직인다\"가 나오면 dv-hand 기록을 함께 봅니다."
+          },
+          "misconceptionId": "mc-free-lunch"
+        },
+        {
+          "kind": "materials",
+          "text": {
+            "ko": "용수철저울이 없으면 dv-force는 화면 값만 기록하고, 돌리는 느낌(dv-effort)으로 비교합니다."
+          },
+          "bands": [
+            "g5-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "손잡이와 감는 통",
+      "durationMin": 8,
+      "body": [
+        "손잡이를 돌리면 감는 통이 함께 돌며 실을 감아요. 그래서 짐이 올라가요.",
+        "손잡이가 길수록 돌리는 힘이 덜 들어요. 대신 손은 더 큰 원을 그리며 더 많이 움직여요.",
+        "짐이 올라가는 높이는 감는 통이 정해요. 그래서 짧은 손잡이와 긴 손잡이 모두 같은 횟수를 돌려야 해요.",
+        {
+          "g3-4": "힘도 덜 들고 손도 덜 움직이는 방법은 없어요.",
+          "g5-6": "손잡이를 2배 길게 하면 힘은 절반이 들지만 손은 2배 더 움직여요. 힘을 덜 쓰는 만큼 더 먼 거리를 움직여야 해요."
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "윈치"
+          },
+          "definition": "손잡이를 돌려 통에 줄을 감아 무거운 물건을 끌어올리는 기계"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-free-lunch",
+        "mc-more-always-better",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "연필깎이 손잡이"
+        },
+        {
+          "text": "낚싯대 릴"
+        },
+        {
+          "text": "우물 도르래와 손잡이"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 6,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "같은 짐을 올릴 때 가장 가볍게 돌릴 수 있는 손잡이는 무엇일까요?",
+          "choices": [
+            {
+              "id": "short",
+              "text": "짧은 손잡이"
+            },
+            {
+              "id": "long",
+              "text": "긴 손잡이"
+            },
+            {
+              "id": "none",
+              "text": "손잡이 없이 감는 통을 직접 돌리기"
+            }
+          ],
+          "answer": [
+            "long"
+          ],
+          "feedback": {
+            "correct": "맞아요! 손잡이가 길수록 힘이 덜 들어요.",
+            "incorrect": "실험에서 어느 손잡이가 더 가벼웠는지 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "긴 손잡이로 돌리면 힘도 덜 들고 손도 덜 움직여요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 힘이 덜 드는 대신 손이 더 많이 움직여요.",
+            "incorrect": "긴 손잡이를 1바퀴 돌릴 때 손이 그리는 원의 크기를 떠올려 봐요."
+          },
+          "misconceptionId": "mc-free-lunch"
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "긴 손잡이로 바꾸면 같은 높이까지 돌리는 횟수는 어떻게 될까요?",
+          "choices": [
+            {
+              "id": "more",
+              "text": "더 많아져요"
+            },
+            {
+              "id": "less",
+              "text": "더 적어져요"
+            },
+            {
+              "id": "same",
+              "text": "똑같아요"
+            }
+          ],
+          "answer": [
+            "same"
+          ],
+          "feedback": {
+            "correct": "맞아요! 올라가는 높이는 감는 통이 정해요.",
+            "incorrect": "기록표에서 두 손잡이의 돌린 횟수를 비교해 봐요."
+          }
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "bands": [
+            "g5-6"
+          ],
+          "prompt": "손잡이를 2배 길게 하면 필요한 힘은 어떻게 될까요?",
+          "choices": [
+            {
+              "id": "half",
+              "text": "절반"
+            },
+            {
+              "id": "same",
+              "text": "똑같아요"
+            },
+            {
+              "id": "double",
+              "text": "2배"
+            }
+          ],
+          "answer": [
+            "half"
+          ],
+          "feedback": {
+            "correct": "맞아요! 짐 무게의 1/4에서 1/8로 절반이 돼요.",
+            "incorrect": "화면에서 짧은 손잡이와 긴 손잡이의 힘 값을 비교해 봐요."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "multipleChoice",
+          "multiSelect": true,
+          "prompt": "손잡이를 돌려 무언가를 감거나 돌리는 도구를 모두 고르세요.",
+          "choices": [
+            {
+              "id": "sharpener",
+              "text": "연필깎이"
+            },
+            {
+              "id": "reel",
+              "text": "낚싯대 릴"
+            },
+            {
+              "id": "scissors",
+              "text": "가위"
+            }
+          ],
+          "answer": [
+            "sharpener",
+            "reel"
+          ],
+          "feedback": {
+            "correct": "맞아요! 연필깎이와 낚싯대 릴은 손잡이를 돌려요.",
+            "incorrect": "가위는 손잡이를 돌리지 않고 오므려서 써요."
+          }
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 5,
+      "takeaways": [
+        "손잡이가 길수록 돌리는 힘이 덜 들어요.",
+        "대신 손은 더 많이 움직여요. 힘과 움직이는 거리를 함께 줄일 수는 없어요.",
+        "짐이 올라가는 높이는 감는 통이 정해요."
+      ],
+      "reflection": "감는 통을 더 굵은 것으로 바꾸면 무엇이 달라질까요?",
+      "homeConnection": "집에서 손잡이를 돌려 쓰는 물건을 찾아보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/gear-car-01"
+    }
+  ]
+}

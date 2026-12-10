@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "id": "insect/insect-body-01",
+  "labId": "insect",
+  "version": "0.1.0",
+  "status": "published",
+  "updatedAt": "2026-12-10",
+  "title": "곤충의 몸 살펴보기",
+  "keyQuestion": {
+    "g1-2": "개미와 거미는 무엇이 다를까요?",
+    "g3-4": "곤충의 몸은 어떻게 나뉘어 있을까요?"
+  },
+  "summary": "개미와 거미의 3D 모형을 돌려 보며 몸의 부분과 다리 수를 비교하고, 곤충의 특징을 알아봐요.",
+  "gradeBands": [
+    "g1-2",
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "observe-ant": 18,
+        "observe-spider": 14,
+        "explain": 9,
+        "wrap": 7
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "곤충의 몸이 머리, 가슴, 배로 나뉜 것을 찾아요."
+    },
+    {
+      "id": "o2",
+      "text": "곤충의 다리를 세어 6개인 것을 확인해요.",
+      "bands": [
+        "g1-2"
+      ]
+    },
+    {
+      "id": "o3",
+      "text": "곤충의 다리 6개가 모두 가슴에 붙어 있는 것을 말해요.",
+      "bands": [
+        "g3-4"
+      ]
+    },
+    {
+      "id": "o4",
+      "text": "몸의 부분과 다리 수로 곤충과 거미를 구별해요."
+    }
+  ],
+  "concepts": [
+    "insect-body-parts",
+    "animal-classification"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "생명",
+      "alignment": "core",
+      "note": {
+        "ko": "동물의 특징 관찰·분류, 곤충의 몸 구조. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "주변의 작은 생물 관찰 활동. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-spider-is-insect",
+      "belief": {
+        "ko": "거미도 곤충이다."
+      },
+      "correction": {
+        "ko": "거미는 몸이 두 부분(머리가슴, 배)이고 다리가 8개라서 곤충이 아니다."
+      }
+    },
+    {
+      "id": "mc-bugs-are-insects",
+      "belief": {
+        "ko": "작은 벌레는 모두 곤충이다."
+      },
+      "correction": {
+        "ko": "거미, 지렁이, 지네처럼 작은 동물이라도 곤충이 아닌 것이 많다. 곤충은 몸이 세 부분이고 다리가 6개이다."
+      }
+    },
+    {
+      "id": "mc-legs-anywhere",
+      "belief": {
+        "ko": "곤충의 다리는 몸 여기저기에 붙어 있다."
+      },
+      "correction": {
+        "ko": "곤충의 다리 6개는 모두 가슴에 붙어 있다. 배에는 다리가 없다."
+      }
+    },
+    {
+      "id": "mc-antennae-are-legs",
+      "belief": {
+        "ko": "더듬이도 다리다."
+      },
+      "correction": {
+        "ko": "더듬이는 머리에 있는 감각 기관이다. 다리를 셀 때는 가슴에 붙은 것만 센다."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ko": "진짜 곤충을 관찰할 때는 손으로 잡지 않고 돋보기로 봐요."
+    },
+    {
+      "ko": "관찰한 곤충은 살던 곳에 돌려보내요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "사진·실물 없이 3D 모형만으로 진행할 수 있습니다. 가능하면 투명 통에 담은 개미나 거미 실물, 돋보기를 함께 준비합니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "발표 모드에서 핫스폿을 하나씩 보여 주고, 다리 핫스폿에 초점을 맞추어 다리 수를 함께 셉니다. 두 모형 모두 왼쪽 옆에서 보는 시점으로 시작합니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "곤충 친구를 만나요",
+      "durationMin": 4,
+      "hook": "개미와 거미, 둘 다 곤충일까요?",
+      "showKeyQuestion": true,
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "학생들이 알고 있는 '벌레'를 말하게 하고 칠판에 적어 둡니다. 마지막에 곤충인지 다시 나눕니다."
+          },
+          "misconceptionId": "mc-bugs-are-insects"
+        }
+      ]
+    },
+    {
+      "id": "observe-ant",
+      "kind": "observe",
+      "title": "개미 몸 관찰",
+      "durationMin": 12,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "ant",
+          "kind": "model",
+          "src": "procedural:insect?variant=ant",
+          "alt": {
+            "ko": "개미 3D 모형. 머리, 가슴, 배와 더듬이 2개, 다리 6개가 보여요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "head",
+            "label": "머리",
+            "description": "더듬이와 눈이 있어요.",
+            "anchor": "node:head"
+          },
+          {
+            "id": "thorax",
+            "label": "가슴",
+            "description": "다리 6개가 모두 여기에 붙어 있어요.",
+            "anchor": "node:thorax"
+          },
+          {
+            "id": "abdomen",
+            "label": "배",
+            "description": {
+              "g1-2": "몸의 맨 뒤쪽이에요.",
+              "all": "몸의 뒤쪽이에요. 잘록한 허리도 배 쪽이에요."
+            },
+            "anchor": "node:abdomen"
+          },
+          {
+            "id": "antennae",
+            "label": "더듬이",
+            "description": "머리에 2개 있어요. 냄새를 맡고 주변을 더듬어요.",
+            "anchor": "node:antennae"
+          },
+          {
+            "id": "compound-eyes",
+            "label": {
+              "g1-2": "눈",
+              "all": "겹눈"
+            },
+            "description": {
+              "g1-2": "머리 양쪽에 있어요.",
+              "all": "작은 눈이 많이 모인 눈이에요."
+            },
+            "anchor": "node:eyes"
+          },
+          {
+            "id": "legs",
+            "label": "다리",
+            "description": "다리는 6개예요. 마디가 있어 굽혀져요.",
+            "anchor": "node:legs"
+          }
+        ]
+      },
+      "prompts": [
+        "몸은 몇 부분으로 나뉘어 있나요?",
+        "다리는 몇 개이고, 어디에 붙어 있나요?",
+        "머리에서 무엇을 찾을 수 있나요?"
+      ],
+      "prediction": {
+        "question": "개미의 다리는 몇 개일까요?",
+        "choices": [
+          {
+            "id": "four",
+            "text": "4개"
+          },
+          {
+            "id": "six",
+            "text": "6개"
+          },
+          {
+            "id": "eight",
+            "text": "8개"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "모형을 옆으로 돌려 다리가 붙은 곳을 찾아봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "한쪽에 3개씩, 양쪽을 더해 세어 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "개미의 몸은 머리, 가슴, 배로 나뉘고, 다리 6개는 모두 가슴에 붙어 있습니다. 더듬이 2개와 겹눈은 머리에 있습니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "초등에서는 머리·가슴·배로 가르칩니다. 개미의 잘록한 허리(배자루)는 배 쪽으로 봅니다. 생물학적으로 개미의 '가슴'에는 배의 첫 마디가 합쳐져 있지만, 이 수업에서는 다루지 않습니다."
+          },
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "다리를 셀 때 더듬이까지 세면 8개가 나옵니다. 더듬이는 머리, 다리는 가슴에 붙어 있음을 핫스폿으로 확인합니다."
+          },
+          "misconceptionId": "mc-antennae-are-legs"
+        }
+      ]
+    },
+    {
+      "id": "observe-spider",
+      "kind": "observe",
+      "title": "거미 몸 관찰",
+      "durationMin": 8,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "spider",
+          "kind": "model",
+          "src": "procedural:spider",
+          "alt": {
+            "ko": "거미 3D 모형. 머리가슴과 배 두 부분, 다리 8개가 보여요. 더듬이는 없어요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "cephalothorax",
+            "label": "머리가슴",
+            "description": "머리와 가슴이 하나로 붙어 있어요. 다리 8개가 여기에 붙어요.",
+            "anchor": "node:cephalothorax"
+          },
+          {
+            "id": "abdomen",
+            "label": "배",
+            "description": "둥근 배 끝에서 거미줄을 뽑아요.",
+            "anchor": "node:abdomen"
+          },
+          {
+            "id": "legs",
+            "label": "다리",
+            "description": "다리는 8개예요.",
+            "anchor": "node:legs"
+          },
+          {
+            "id": "pedipalps",
+            "label": "더듬이다리",
+            "description": "다리가 아니에요. 먹이를 잡을 때 써요.",
+            "anchor": "node:pedipalps"
+          }
+        ]
+      },
+      "prompts": [
+        "거미의 몸은 몇 부분으로 나뉘어 있나요?",
+        "다리는 몇 개인가요?",
+        "개미와 다른 점을 찾아보세요."
+      ],
+      "prediction": {
+        "question": "거미는 곤충일까요?",
+        "choices": [
+          {
+            "id": "yes",
+            "text": "곤충이에요"
+          },
+          {
+            "id": "no",
+            "text": "곤충이 아니에요"
+          },
+          {
+            "id": "unsure",
+            "text": "잘 모르겠어요"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "더듬이가 있는지 찾아봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "다리를 한쪽에 4개씩 세어 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "거미는 몸이 머리가슴과 배 두 부분이고, 다리 8개가 모두 머리가슴에 붙어 있으며, 더듬이와 날개가 없습니다. 그래서 곤충이 아닙니다(거미류)."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "입 앞의 짧은 더듬이다리(촉지) 2개는 다리가 아닙니다. 진짜 거미를 보면 다리가 10개로 보일 수 있으니 미리 알려 줍니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"거미도 곤충이다\"가 나오면 개미 모형과 번갈아 보며 몸의 부분과 다리 수를 비교합니다."
+          },
+          "misconceptionId": "mc-spider-is-insect"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "곤충의 몸",
+      "durationMin": 6,
+      "body": [
+        "곤충의 몸은 머리, 가슴, 배 세 부분으로 나뉘어요.",
+        {
+          "g1-2": "곤충은 다리가 6개예요.",
+          "g3-4": "곤충은 다리가 6개이고, 다리는 모두 가슴에 붙어 있어요."
+        },
+        {
+          "g1-2": "머리에는 더듬이 2개와 눈이 있어요.",
+          "g3-4": "머리에는 더듬이 2개와 겹눈이 있어요. 날개가 있는 곤충은 날개도 가슴에 붙어 있어요."
+        },
+        "거미는 몸이 두 부분이고 다리가 8개예요. 그래서 곤충이 아니에요."
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "곤충"
+          },
+          "definition": "몸이 머리, 가슴, 배로 나뉘고 다리가 6개인 동물"
+        },
+        {
+          "term": {
+            "ko": "더듬이"
+          },
+          "definition": "곤충의 머리에 있는 2개의 가늘고 긴 감각 기관"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-spider-is-insect",
+        "mc-bugs-are-insects",
+        "mc-legs-anywhere",
+        "mc-antennae-are-legs"
+      ],
+      "realWorld": [
+        {
+          "text": "곤충: 개미, 나비, 메뚜기, 잠자리, 무당벌레"
+        },
+        {
+          "text": "곤충이 아닌 동물: 거미, 지렁이, 지네, 공벌레"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 6,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "곤충의 다리는 몇 개일까요?",
+          "choices": [
+            {
+              "id": "four",
+              "text": "4개"
+            },
+            {
+              "id": "six",
+              "text": "6개"
+            },
+            {
+              "id": "eight",
+              "text": "8개"
+            }
+          ],
+          "answer": [
+            "six"
+          ],
+          "feedback": {
+            "correct": "맞아요! 곤충은 다리가 6개예요.",
+            "incorrect": "개미 모형의 다리를 다시 세어 봐요.",
+            "perChoice": {
+              "eight": "다리가 8개인 것은 거미예요."
+            }
+          },
+          "misconceptionId": "mc-antennae-are-legs"
+        },
+        {
+          "id": "q2",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "bands": [
+            "g1-2"
+          ],
+          "prompt": "곤충의 몸은 몇 부분으로 나뉠까요?",
+          "choices": [
+            {
+              "id": "two",
+              "text": "2부분"
+            },
+            {
+              "id": "three",
+              "text": "3부분"
+            },
+            {
+              "id": "four",
+              "text": "4부분"
+            }
+          ],
+          "answer": [
+            "three"
+          ],
+          "feedback": {
+            "correct": "맞아요! 머리, 가슴, 배예요.",
+            "incorrect": "개미 모형에서 머리, 가슴, 배를 찾아봐요."
+          }
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": true,
+          "prompt": "곤충을 모두 골라 보세요.",
+          "choices": [
+            {
+              "id": "ant",
+              "text": "개미"
+            },
+            {
+              "id": "butterfly",
+              "text": "나비"
+            },
+            {
+              "id": "spider",
+              "text": "거미"
+            },
+            {
+              "id": "earthworm",
+              "text": "지렁이"
+            }
+          ],
+          "answer": [
+            "ant",
+            "butterfly"
+          ],
+          "feedback": {
+            "correct": "맞아요! 개미와 나비는 다리가 6개인 곤충이에요.",
+            "incorrect": "몸이 세 부분이고 다리가 6개인지 생각해 봐요.",
+            "perChoice": {
+              "spider": "거미는 다리가 8개라서 곤충이 아니에요.",
+              "earthworm": "지렁이는 다리가 없어서 곤충이 아니에요."
+            }
+          },
+          "misconceptionId": "mc-bugs-are-insects"
+        },
+        {
+          "id": "q4",
+          "type": "trueFalse",
+          "prompt": "거미는 곤충이에요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 거미는 몸이 두 부분이고 다리가 8개예요.",
+            "incorrect": "거미 모형의 몸과 다리 수를 다시 봐요."
+          },
+          "misconceptionId": "mc-spider-is-insect"
+        },
+        {
+          "id": "q5",
+          "type": "ordering",
+          "bands": [
+            "g3-4"
+          ],
+          "prompt": "머리부터 꼬리 쪽으로 순서대로 놓아 보세요.",
+          "items": [
+            {
+              "id": "abdomen",
+              "text": "배"
+            },
+            {
+              "id": "head",
+              "text": "머리"
+            },
+            {
+              "id": "thorax",
+              "text": "가슴"
+            }
+          ],
+          "answer": [
+            "head",
+            "thorax",
+            "abdomen"
+          ],
+          "feedback": {
+            "correct": "잘했어요! 머리, 가슴, 배 순서예요.",
+            "incorrect": "모형에서 더듬이가 있는 쪽부터 살펴봐요."
+          }
+        },
+        {
+          "id": "q6",
+          "type": "trueFalse",
+          "bands": [
+            "g3-4"
+          ],
+          "prompt": "곤충의 다리는 모두 가슴에 붙어 있어요.",
+          "answer": true,
+          "feedback": {
+            "correct": "맞아요! 배에는 다리가 없어요.",
+            "incorrect": "개미 모형의 가슴 핫스폿을 다시 봐요."
+          },
+          "misconceptionId": "mc-legs-anywhere"
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q3",
+        "q4"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 4,
+      "takeaways": [
+        "곤충의 몸은 머리, 가슴, 배로 나뉘어요.",
+        {
+          "g1-2": "곤충은 다리가 6개예요.",
+          "g3-4": "곤충은 다리가 6개이고, 모두 가슴에 붙어 있어요."
+        },
+        "거미는 다리가 8개라서 곤충이 아니에요."
+      ],
+      "reflection": "처음에 말한 '벌레' 중에서 곤충은 무엇일까요?",
+      "homeConnection": "집 근처에서 본 작은 동물이 곤충인지 다리를 세어 확인해 봐요.",
+      "cleanupChecklist": false
+    }
+  ]
+}

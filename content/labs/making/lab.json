@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "making",
+  "version": "0.1.0",
+  "title": { "ko": "만들기 실험실" },
+  "description": {
+    "g1-2": "막대와 바퀴로 만들고, 움직여 보며 배워요.",
+    "all": "키트로 직접 만들고, 화면으로 보이지 않는 원리를 확인해요."
+  },
+  "capabilities": ["assembly", "simulation"],
+  "partCatalogId": "making-parts",
+  "lessonOrder": [
+    "making/stable-tower-01",
+    "making/rolling-car-01",
+    "making/seesaw-01",
+    "making/strong-bridge-01",
+    "making/gear-spinner-01",
+    "making/crank-winch-01",
+    "making/gear-car-01",
+    "making/pulley-crane-01",
+    "making/rubber-car-01",
+    "making/cam-toy-01"
+  ],
+  "status": "published"
+}

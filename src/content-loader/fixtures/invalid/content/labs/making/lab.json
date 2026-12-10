@@ -1,0 +1,3 @@
+{ "schemaVersion": 1, "id": "making", "version": "0.1.0", "title": { "ko": "만들기 실험실" },
+  "description": "만들며 배워요.", "capabilities": ["assembly", "simulation"], "partCatalogId": "kit-parts",
+  "lessonOrder": ["making/pin-beam-01"], "status": "published" }

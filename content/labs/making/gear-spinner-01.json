@@ -1,0 +1,925 @@
+{
+  "schemaVersion": 1,
+  "id": "making/gear-spinner-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "published",
+  "updatedAt": "2026-12-10",
+  "title": "빙글빙글 톱니바퀴",
+  "keyQuestion": "세 번째 톱니바퀴는 어느 쪽으로 돌까요?",
+  "summary": "빔 하나에 톱니바퀴를 줄지어 끼우고, 톱니바퀴 개수에 따라 마지막 톱니바퀴가 도는 방향이 어떻게 바뀌는지 알아봐요.",
+  "gradeBands": [
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-chain": 20,
+        "explain": 8,
+        "wrap": 7
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "맞물린 두 톱니바퀴는 서로 반대 방향으로 도는 것을 관찰해요."
+    },
+    {
+      "id": "o2",
+      "text": "톱니바퀴가 3개면 처음과 마지막이 같은 방향으로 도는지 확인해요."
+    },
+    {
+      "id": "o3",
+      "text": "작은 톱니바퀴가 큰 톱니바퀴보다 더 많이 도는 것을 세어서 확인해요."
+    }
+  ],
+  "concepts": [
+    "gear-mesh-direction",
+    "gear-ratio",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "운동과 에너지",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "힘과 우리 생활([4과01-01]~[4과01-03], 2차 자료로 확인)과 연계되는 심화 활동. 톱니바퀴는 성취기준에 직접 나오지 않음."
+      }
+    }
+  ],
+  "prerequisites": [],
+  "misconceptions": [
+    {
+      "id": "mc-gear-same-direction",
+      "belief": {
+        "ko": "맞물린 톱니바퀴는 같은 방향으로 돈다."
+      },
+      "correction": {
+        "ko": "바로 맞물린 두 톱니바퀴는 반대 방향으로 돈다. 사이에 톱니바퀴를 하나 더 넣으면 방향은 같아지고 비는 변하지 않는다."
+      }
+    },
+    {
+      "id": "mc-big-gear-faster",
+      "belief": {
+        "ko": "큰 톱니바퀴가 더 빨리(많이) 돈다."
+      },
+      "correction": {
+        "ko": "맞물린 톱니바퀴는 같은 수의 톱니가 서로 지나간다. 톱니 수가 적은 쪽이 더 많이 돈다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "pair",
+    "parts": [
+      {
+        "partId": "beam-11",
+        "qty": 1
+      },
+      {
+        "partId": "axle-8",
+        "qty": 4
+      },
+      {
+        "partId": "gear-24t",
+        "qty": 4
+      },
+      {
+        "partId": "crank",
+        "qty": 1
+      },
+      {
+        "partId": "gear-40t",
+        "qty": 1
+      },
+      {
+        "partId": "gear-8t",
+        "qty": 1
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "표시 스티커"
+        },
+        "qty": "4장"
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "톱니바퀴가 맞물리는 곳에 손가락을 넣지 않아요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "톱니바퀴 축은 빔의 1, 4, 7, 10번 구멍(3칸 간격)에 끼웁니다. 24톱니끼리는 3칸 간격에서 맞물립니다. 실제 키트에서는 친구 한 명이 빔을 책상 위에 세워 잡아 줍니다."
+      }
+    },
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "40톱니 옆에 24톱니를 3칸 간격으로 두면 맞물리지 않습니다(4칸 필요). 확장 실험 d는 40톱니와 8톱니 짝만 씁니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "시계 속 톱니바퀴",
+      "durationMin": 3,
+      "hook": "시계 안에는 톱니바퀴가 여러 개 맞물려 있어요. 한 톱니바퀴를 돌리면 다른 톱니바퀴들은 어느 쪽으로 돌까요?",
+      "showKeyQuestion": true
+    },
+    {
+      "id": "observe-gears",
+      "kind": "observe",
+      "title": "톱니바퀴 살펴보기",
+      "durationMin": 4,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "gear-24t",
+          "gear-8t",
+          "gear-40t"
+        ]
+      },
+      "prompts": [
+        "톱니바퀴 두 개를 손으로 맞물려 돌려 보세요. 두 톱니바퀴는 같은 쪽으로 도나요?",
+        "가장 작은 톱니바퀴의 톱니를 세어 보세요."
+      ],
+      "prediction": {
+        "question": "맞물린 두 톱니바퀴는 어느 쪽으로 돌까요?",
+        "choices": [
+          {
+            "id": "same",
+            "text": "같은 방향"
+          },
+          {
+            "id": "opposite",
+            "text": "반대 방향"
+          },
+          {
+            "id": "unknown",
+            "text": "그때그때 달라요"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "빔과 첫 번째 톱니바퀴",
+      "durationMin": 2,
+      "instruction": "긴 빔(구멍 11개)의 1번 구멍에 축을 끼우고, 축에 24톱니 바퀴를 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "rail",
+            "partId": "beam-11"
+          },
+          {
+            "instanceId": "axle-1",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "gear-1",
+            "partId": "gear-24t"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "axle-1",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "rail",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "axle-1",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "gear-1",
+              "portId": "hub"
+            },
+            "axialOffset": 2.5
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "빔(구멍이 줄지어 뚫린 막대)의 맨 끝 구멍이 1번이에요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "크랭크 손잡이",
+      "durationMin": 3,
+      "instruction": "같은 축의 반대쪽 끝에 크랭크 손잡이를 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "crank-1",
+            "partId": "crank"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "axle-1",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "crank-1",
+              "portId": "hub"
+            },
+            "axialOffset": 0
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "손잡이는 톱니바퀴 반대쪽, 빔 바깥에 와요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "두 번째 톱니바퀴",
+      "durationMin": 3,
+      "instruction": "4번 구멍에 축을 끼우고 24톱니 바퀴를 끼워요. 첫 번째 톱니바퀴와 맞물렸는지 확인해요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "axle-2",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "gear-2",
+            "partId": "gear-24t"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "axle-2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "rail",
+              "portId": "hole-4"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "axle-2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "gear-2",
+              "portId": "hub"
+            },
+            "axialOffset": 2.5
+          }
+        ],
+        "camera": "front"
+      },
+      "goalOverride": [
+        {
+          "kind": "meshes",
+          "a": {
+            "bind": "gear-1",
+            "part": {
+              "partId": "gear-24t"
+            }
+          },
+          "b": {
+            "bind": "gear-2",
+            "part": {
+              "partId": "gear-24t"
+            }
+          }
+        }
+      ],
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "1번 구멍에서 3칸 떨어진 곳이 4번 구멍이에요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "두 톱니바퀴가 같은 높이에 오도록 축을 밀어 맞춰요."
+        }
+      ],
+      "commonErrors": [
+        {
+          "text": "톱니가 맞물리지 않아요.",
+          "fix": "구멍 번호를 다시 세어 봐요. 4번이 맞나요?"
+        }
+      ]
+    },
+    {
+      "id": "build-04",
+      "kind": "assemble",
+      "title": "세 번째, 네 번째 톱니바퀴",
+      "durationMin": 2,
+      "instruction": "7번 구멍과 10번 구멍에도 축과 24톱니 바퀴를 끼워요. 모든 톱니바퀴에 표시 스티커를 붙여요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "axle-3",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "gear-3",
+            "partId": "gear-24t"
+          },
+          {
+            "instanceId": "axle-4",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "gear-4",
+            "partId": "gear-24t"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "axle-3",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "rail",
+              "portId": "hole-7"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "axle-3",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "gear-3",
+              "portId": "hub"
+            },
+            "axialOffset": 2.5
+          },
+          {
+            "a": {
+              "instanceId": "axle-4",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "rail",
+              "portId": "hole-10"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "axle-4",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "gear-4",
+              "portId": "hub"
+            },
+            "axialOffset": 2.5
+          }
+        ],
+        "camera": "front"
+      },
+      "goalOverride": [
+        {
+          "kind": "meshes",
+          "a": {
+            "bind": "gear-2",
+            "part": {
+              "partId": "gear-24t"
+            }
+          },
+          "b": {
+            "bind": "gear-3",
+            "part": {
+              "partId": "gear-24t"
+            }
+          }
+        },
+        {
+          "kind": "meshes",
+          "a": {
+            "bind": "gear-3",
+            "part": {
+              "partId": "gear-24t"
+            }
+          },
+          "b": {
+            "bind": "gear-4",
+            "part": {
+              "partId": "gear-24t"
+            }
+          }
+        }
+      ],
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "구멍 3칸마다 톱니바퀴가 하나씩 와요."
+        }
+      ]
+    },
+    {
+      "id": "exp-chain",
+      "kind": "experiment",
+      "title": "마지막 톱니바퀴는 어느 쪽으로?",
+      "durationMin": 12,
+      "question": "톱니바퀴 개수를 바꾸면 마지막 톱니바퀴가 도는 방향은 어떻게 될까요?",
+      "setupInstruction": "크랭크를 천천히 1바퀴 돌리며 마지막 톱니바퀴의 스티커를 봐요.",
+      "prediction": {
+        "question": "톱니바퀴가 3개일 때, 세 번째 톱니바퀴는 첫 번째와 같은 방향으로 돌까요?",
+        "choices": [
+          {
+            "id": "same",
+            "text": "같은 방향"
+          },
+          {
+            "id": "opposite",
+            "text": "반대 방향"
+          }
+        ]
+      },
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-count",
+            "label": "톱니바퀴 짝",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "two",
+                "label": "24톱니 2개"
+              },
+              {
+                "id": "three",
+                "label": "24톱니 3개"
+              },
+              {
+                "id": "four",
+                "label": "24톱니 4개"
+              },
+              {
+                "id": "big-small",
+                "label": "40톱니 → 8톱니"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-direction",
+            "label": "마지막 톱니바퀴의 방향",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "same",
+                "label": "첫 번째와 같은 방향"
+              },
+              {
+                "id": "opposite",
+                "label": "첫 번째와 반대 방향"
+              }
+            ],
+            "simOutput": {
+              "key": "ratio",
+              "transform": "signToSameOpposite"
+            }
+          },
+          {
+            "id": "dv-turns",
+            "label": "크랭크 1바퀴에 마지막 톱니바퀴가 도는 횟수",
+            "kind": "number",
+            "unit": "바퀴",
+            "simOutput": {
+              "key": "ratio",
+              "transform": "abs"
+            }
+          }
+        ],
+        "controlled": [
+          "크랭크를 천천히 1바퀴 돌려요.",
+          "같은 크기(24톱니) 톱니바퀴를 써요.",
+          "톱니바퀴 사이 간격(3칸)을 같게 해요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "a",
+          "label": "2개",
+          "setup": {
+            "iv-count": "two"
+          },
+          "instruction": "뒤의 톱니바퀴 2개를 빼고, 앞의 2개만 남겨 돌려 보세요.",
+          "setupGoal": {
+            "removeParts": [
+              "gear-3",
+              "gear-4"
+            ],
+            "addParts": [],
+            "connections": [],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-direction",
+              "value": "opposite",
+              "description": "두 번째 톱니바퀴는 반대 방향으로 돌아요."
+            },
+            {
+              "variableId": "dv-turns",
+              "value": 1,
+              "tolerance": 0,
+              "description": "1바퀴 돌아요."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "3개",
+          "setup": {
+            "iv-count": "three"
+          },
+          "instruction": "네 번째 톱니바퀴만 빼고 돌려 보세요.",
+          "setupGoal": {
+            "removeParts": [
+              "gear-4"
+            ],
+            "addParts": [],
+            "connections": [],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-direction",
+              "value": "same",
+              "description": "세 번째 톱니바퀴는 첫 번째와 같은 방향으로 돌아요."
+            },
+            {
+              "variableId": "dv-turns",
+              "value": 1,
+              "tolerance": 0,
+              "description": "1바퀴 돌아요."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "label": "4개",
+          "setup": {
+            "iv-count": "four"
+          },
+          "instruction": "4개를 모두 끼우고 돌려 보세요.",
+          "expected": [
+            {
+              "variableId": "dv-direction",
+              "value": "opposite",
+              "description": "네 번째 톱니바퀴는 다시 반대 방향으로 돌아요."
+            },
+            {
+              "variableId": "dv-turns",
+              "value": 1,
+              "tolerance": 0,
+              "description": "1바퀴 돌아요."
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "label": "40톱니 → 8톱니",
+          "extension": true,
+          "setup": {
+            "iv-count": "big-small"
+          },
+          "instruction": "24톱니를 모두 빼고, 1번 축에 40톱니, 4번 축에 8톱니를 끼워 돌려 보세요.",
+          "setupGoal": {
+            "removeParts": [
+              "gear-1",
+              "gear-2",
+              "gear-3",
+              "gear-4"
+            ],
+            "addParts": [
+              {
+                "instanceId": "gear-big",
+                "partId": "gear-40t"
+              },
+              {
+                "instanceId": "gear-small",
+                "partId": "gear-8t"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "axle-1",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "gear-big",
+                  "portId": "hub"
+                },
+                "axialOffset": 2.5
+              },
+              {
+                "a": {
+                  "instanceId": "axle-2",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "gear-small",
+                  "portId": "hub"
+                },
+                "axialOffset": 2.5
+              }
+            ],
+            "highlight": [
+              "gear-big",
+              "gear-small"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-direction",
+              "value": "opposite",
+              "description": "작은 톱니바퀴는 반대 방향으로 돌아요."
+            },
+            {
+              "variableId": "dv-turns",
+              "value": 5,
+              "tolerance": 1,
+              "description": "작은 톱니바퀴가 5바퀴나 돌아요."
+            }
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "gear-train",
+        "params": {
+          "driver": "axle-1",
+          "output": "axle-4",
+          "inputRpm": 30,
+          "showToothCounter": true
+        },
+        "trialParams": {
+          "a": {
+            "output": "axle-2"
+          },
+          "b": {
+            "output": "axle-3"
+          },
+          "d": {
+            "output": "axle-2"
+          }
+        }
+      },
+      "realVsSimNote": "진짜 톱니바퀴는 살짝 헐거워서, 크랭크를 돌리기 시작할 때 조금 늦게 따라 돌 수 있어요.",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "첫 번째 톱니바퀴와 마지막 톱니바퀴를 손가락으로 가리키며 도는 방향을 따라가 봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "톱니바퀴가 하나 늘 때마다 방향이 한 번씩 바뀌어요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "바로 맞물린 톱니바퀴는 반대 방향으로 돕니다. 톱니바퀴가 홀수 개면 마지막은 첫 번째와 같은 방향, 짝수 개면 반대 방향입니다. 같은 크기(24톱니)끼리는 모두 같은 횟수로 돕니다."
+          }
+        },
+        {
+          "kind": "timing",
+          "text": {
+            "ko": "'40톱니 → 8톱니' 실험은 60분 수업이나 빨리 끝난 모둠의 확장 활동입니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"큰 톱니바퀴가 더 빠르다\"가 나오면 '40톱니 → 8톱니' 실험에서 작은 톱니바퀴의 스티커가 몇 번 지나가는지 세게 합니다."
+          },
+          "misconceptionId": "mc-big-gear-faster"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "톱니바퀴의 방향 규칙",
+      "durationMin": 5,
+      "body": [
+        "맞물린 톱니바퀴는 톱니가 서로를 밀어 줘요. 그래서 두 톱니바퀴는 서로 반대 방향으로 돌아요.",
+        "톱니바퀴를 하나 더 넣으면 방향이 한 번 더 바뀌어요. 그래서 세 번째 톱니바퀴는 첫 번째와 같은 방향이 돼요.",
+        "톱니바퀴가 짝수 개면 마지막은 반대 방향, 홀수 개면 같은 방향으로 돌아요.",
+        "크기가 같은 톱니바퀴끼리는 모두 같은 횟수로 돌아요. 톱니가 적은 작은 톱니바퀴는 더 많이 돌아요."
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "맞물리다"
+          },
+          "definition": "톱니와 톱니가 서로 끼워져 함께 도는 것"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-gear-same-direction",
+        "mc-big-gear-faster",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "시계 속 톱니바퀴"
+        },
+        {
+          "text": "손으로 돌리는 거품기"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 4,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "trueFalse",
+          "prompt": "맞물린 두 톱니바퀴는 같은 방향으로 돌아요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 맞물린 두 톱니바퀴는 반대 방향으로 돌아요.",
+            "incorrect": "실험 a에서 두 번째 톱니바퀴의 스티커가 어느 쪽으로 돌았는지 떠올려 봐요."
+          },
+          "misconceptionId": "mc-gear-same-direction"
+        },
+        {
+          "id": "q2",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "톱니바퀴 3개가 한 줄로 맞물려 있어요. 첫 번째를 시계 방향으로 돌리면 세 번째는 어느 쪽으로 돌까요?",
+          "choices": [
+            {
+              "id": "cw",
+              "text": "시계 방향"
+            },
+            {
+              "id": "ccw",
+              "text": "시계 반대 방향"
+            },
+            {
+              "id": "stop",
+              "text": "돌지 않아요"
+            }
+          ],
+          "answer": [
+            "cw"
+          ],
+          "feedback": {
+            "correct": "맞아요! 방향이 두 번 바뀌어서 첫 번째와 같아져요.",
+            "incorrect": "한 번 맞물릴 때마다 방향이 바뀌어요. 두 번 바뀌면 어떻게 될까요?"
+          }
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "톱니바퀴 5개가 한 줄로 맞물려 있어요. 다섯 번째는 첫 번째와 어느 방향으로 돌까요?",
+          "choices": [
+            {
+              "id": "same",
+              "text": "같은 방향"
+            },
+            {
+              "id": "opposite",
+              "text": "반대 방향"
+            }
+          ],
+          "answer": [
+            "same"
+          ],
+          "feedback": {
+            "correct": "맞아요! 홀수 개면 마지막은 첫 번째와 같은 방향이에요.",
+            "incorrect": "2개, 3개, 4개일 때의 기록표를 보고 규칙을 찾아봐요."
+          }
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "40톱니 바퀴로 8톱니 바퀴를 돌리면 8톱니 바퀴는 어떻게 될까요?",
+          "choices": [
+            {
+              "id": "more",
+              "text": "더 많이 돌아요"
+            },
+            {
+              "id": "less",
+              "text": "더 적게 돌아요"
+            },
+            {
+              "id": "same",
+              "text": "똑같이 돌아요"
+            }
+          ],
+          "answer": [
+            "more"
+          ],
+          "feedback": {
+            "correct": "맞아요! 톱니가 적은 작은 톱니바퀴가 더 많이 돌아요.",
+            "incorrect": "작은 톱니바퀴의 톱니를 세어 봐요. 40개가 지나가는 동안 몇 바퀴 돌까요?",
+            "perChoice": {
+              "less": "큰 쪽이 더 많이 돌 것 같지요? 톱니 개수로 생각해 봐요."
+            }
+          },
+          "misconceptionId": "mc-big-gear-faster"
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 2,
+      "takeaways": [
+        "맞물린 두 톱니바퀴는 서로 반대 방향으로 돌아요.",
+        "톱니바퀴가 짝수 개면 마지막은 반대, 홀수 개면 같은 방향으로 돌아요.",
+        "톱니가 적은 작은 톱니바퀴가 더 많이 돌아요."
+      ],
+      "reflection": "톱니바퀴 100개가 한 줄로 맞물려 있으면 마지막은 어느 쪽으로 돌까요?",
+      "homeConnection": "집에서 톱니바퀴가 들어 있는 물건을 찾아보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/crank-winch-01"
+    }
+  ]
+}

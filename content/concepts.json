@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "concepts": [
+    { "id": "shape-stability", "labIds": ["making"], "name": { "g1-2": "튼튼한 모양", "all": "모양과 튼튼함" }, "bands": ["g1-2", "g3-4"] },
+    { "id": "triangle-rigidity", "labIds": ["making"], "name": { "g1-2": "세모는 튼튼해요", "all": "삼각형 구조" }, "bands": ["g1-2", "g3-4", "g5-6"] },
+    { "id": "structure-load", "labIds": ["making"], "name": "구조와 하중", "bands": ["g3-4", "g5-6"] },
+    { "id": "wheel-axle", "labIds": ["making"], "name": { "g1-2": "바퀴와 막대 축", "all": "바퀴와 축" }, "bands": ["g1-2", "g3-4", "g5-6"] },
+    { "id": "friction", "labIds": ["making"], "name": { "g1-2": "바닥이 붙잡는 힘", "all": "마찰" }, "bands": ["g1-2", "g3-4", "g5-6"] },
+    { "id": "balance", "labIds": ["making"], "name": { "g1-2": "균형", "all": "수평 잡기" }, "bands": ["g1-2", "g3-4"] },
+    { "id": "lever", "labIds": ["making"], "name": "지레", "bands": ["g3-4", "g5-6"] },
+    { "id": "gear-mesh-direction", "labIds": ["making"], "name": "맞물린 톱니바퀴의 방향", "bands": ["g3-4", "g5-6"] },
+    { "id": "gear-ratio", "labIds": ["making"], "name": { "g3-4": "톱니 수와 도는 횟수", "all": "톱니 수의 비" }, "bands": ["g3-4", "g5-6"] },
+    { "id": "speed-force-tradeoff", "labIds": ["making"], "name": "빠르기와 힘 바꾸기", "bands": ["g3-4", "g5-6"] },
+    { "id": "crank", "labIds": ["making"], "name": "크랭크(손잡이)", "bands": ["g3-4", "g5-6"] },
+    { "id": "pulley", "labIds": ["making"], "name": "도르래", "bands": ["g5-6"] },
+    { "id": "elastic-energy", "labIds": ["making"], "name": "탄성 에너지", "bands": ["g5-6"] },
+    { "id": "energy-transfer", "labIds": ["making"], "name": "에너지 전환", "bands": ["g5-6"] },
+    { "id": "cam-motion", "labIds": ["making"], "name": "캠과 움직임 바꾸기", "bands": ["g5-6"] },
+    { "id": "measurement", "labIds": ["making"], "name": { "g1-2": "길이 비교", "all": "측정" }, "bands": ["g1-2", "g3-4", "g5-6"] },
+    { "id": "fair-test", "labIds": ["making"], "name": { "g1-2": "한 가지만 바꾸기", "g3-4": "한 가지만 바꾸어 비교하기", "all": "변인 통제" }, "bands": ["g1-2", "g3-4", "g5-6"] },
+    { "id": "insect-body-parts", "labIds": ["insect"], "name": { "g1-2": "곤충의 몸", "all": "곤충의 몸의 구조" }, "bands": ["g1-2", "g3-4"] },
+    { "id": "animal-classification", "labIds": ["insect"], "name": { "g1-2": "생김새로 나누기", "all": "특징에 따른 동물 분류" }, "bands": ["g1-2", "g3-4"] }
+  ]
+}

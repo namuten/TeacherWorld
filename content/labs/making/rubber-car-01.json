@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 1,
+  "id": "making/rubber-car-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-09",
+  "title": "고무줄 동력 자동차",
+  "keyQuestion": "고무줄을 많이 감을수록 자동차는 항상 더 멀리 갈까요?",
+  "summary": "고무줄로 움직이는 자동차를 만들고, 감는 횟수에 따라 달린 거리를 세 번씩 재어 평균을 비교해요. 걸린 시간도 재어 속력을 구해요.",
+  "gradeBands": [
+    "g5-6"
+  ],
+  "defaultMinutes": 80,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": [
+        "observe",
+        "build-01",
+        "build-02",
+        "build-03",
+        "build-04"
+      ],
+      "durationOverrides": {
+        "exp-winds": 16,
+        "explain": 5,
+        "quiz": 4,
+        "wrap": 3
+      }
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [
+        "observe"
+      ],
+      "durationOverrides": {
+        "exp-winds": 20,
+        "explain": 7,
+        "quiz": 5,
+        "wrap": 4
+      }
+    },
+    {
+      "minutes": 80,
+      "skipStepIds": []
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "감긴 고무줄의 탄성 에너지가 자동차의 운동 에너지로 바뀌는 것을 설명해요."
+    },
+    {
+      "id": "o2",
+      "text": "감는 횟수를 바꾸며 달린 거리를 세 번씩 재어 평균을 비교해요."
+    },
+    {
+      "id": "o3",
+      "text": "달린 거리와 걸린 시간으로 속력을 구해요."
+    }
+  ],
+  "concepts": [
+    "elastic-energy",
+    "energy-transfer",
+    "friction",
+    "measurement",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "5-6",
+      "subject": "과학",
+      "area": "운동과 에너지",
+      "alignment": "core",
+      "note": {
+        "ko": "[6과10-02] 이동 거리와 걸린 시간으로 속력 구하기(2차 자료로 확인, 원문 확인 필요)."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "5-6",
+      "subject": "과학",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "에너지 전환은 5–6학년 에너지 관련 단원과 연계. 성취기준 코드 미확인."
+      }
+    }
+  ],
+  "prerequisites": [
+    "making/rolling-car-01"
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-rubber-force-stored",
+      "belief": {
+        "ko": "고무줄 안에는 '힘'이 저장되어 있다."
+      },
+      "correction": {
+        "ko": "감긴 고무줄에 저장되는 것은 에너지(탄성 에너지)이다. 이 에너지가 바퀴를 돌리는 운동 에너지로 바뀐다."
+      }
+    },
+    {
+      "id": "mc-more-always-better",
+      "belief": {
+        "ko": "많이(길게) 할수록 언제나 그만큼 더 좋아진다."
+      },
+      "correction": {
+        "ko": "늘리는 만큼 결과가 똑같이 늘지는 않으며, 어느 정도를 넘으면 더 늘지 않거나 오히려 문제가 생긴다."
+      }
+    },
+    {
+      "id": "mc-energy-disappears",
+      "belief": {
+        "ko": "자동차가 멈추면 에너지가 사라진 것이다."
+      },
+      "correction": {
+        "ko": "에너지는 사라지지 않고 바닥과 공기와의 마찰로 열과 소리 같은 다른 형태로 바뀐다."
+      }
+    },
+    {
+      "id": "mc-motion-needs-force",
+      "belief": {
+        "ko": "움직이던 물체는 힘이 다 떨어져서 멈춘다."
+      },
+      "correction": {
+        "ko": "움직이던 물체가 느려지는 것은 바닥과 공기가 움직임을 방해하기(마찰) 때문이다. 방해가 없으면 계속 움직인다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "pair",
+    "parts": [
+      {
+        "partId": "beam-11",
+        "qty": 2
+      },
+      {
+        "partId": "axle-8",
+        "qty": 2
+      },
+      {
+        "partId": "wheel-m",
+        "qty": 4
+      },
+      {
+        "partId": "hook-pin",
+        "qty": 1
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "같은 고무줄"
+        },
+        "qty": "모둠당 2개(예비 1개)"
+      },
+      {
+        "name": {
+          "ko": "줄자"
+        },
+        "qty": "1개"
+      },
+      {
+        "name": {
+          "ko": "초시계"
+        },
+        "qty": "1개"
+      },
+      {
+        "name": {
+          "ko": "마스킹 테이프(출발선)"
+        }
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "고무줄을 감을 때는 자동차를 손으로 꼭 잡아요."
+    },
+    {
+      "ko": "고무줄을 친구 얼굴 쪽으로 겨누지 않아요."
+    },
+    {
+      "ko": "자동차를 달리게 할 길을 미리 비워요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "차체는 데굴데굴 바퀴 자동차와 같습니다. 왼쪽 막대 9번 구멍에 고리 핀을 꽂고, 고무줄 한쪽을 고리에, 다른 쪽을 뒷바퀴 축에 걸어 뒷바퀴를 뒤로 굴려 감습니다. 화면의 고무줄은 시뮬레이션이 그립니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "모든 모둠이 같은 종류의 고무줄을 씁니다. 고무줄이 늘어나면 결과가 달라지므로 예비 고무줄을 준비합니다."
+      }
+    },
+    {
+      "kind": "timing",
+      "text": {
+        "ko": "40분 수업이면 차체를 미리 만들어 두고 고리 핀만 끼운 뒤 바로 실험합니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "태엽 장난감",
+      "durationMin": 4,
+      "hook": "태엽을 감으면 장난감 자동차가 혼자 달려요. 많이 감을수록 항상 더 멀리 갈까요?",
+      "showKeyQuestion": true
+    },
+    {
+      "id": "observe",
+      "kind": "observe",
+      "title": "고무줄 늘여 보기",
+      "durationMin": 6,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "hook-pin",
+          "wheel-m",
+          "axle-8"
+        ]
+      },
+      "prompts": [
+        "고무줄을 살짝 늘였다 놓아 보세요. 어떻게 되나요?",
+        "고무줄을 더 많이 늘이면 손에 느껴지는 것이 어떻게 달라지나요?"
+      ],
+      "prediction": {
+        "question": "고무줄을 2배 감으면 자동차는 어떻게 될까요?",
+        "choices": [
+          {
+            "id": "double",
+            "text": "정확히 2배 멀리 가요"
+          },
+          {
+            "id": "farther",
+            "text": "더 멀리 가지만 꼭 2배는 아니에요"
+          },
+          {
+            "id": "same",
+            "text": "똑같이 가요"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "차체 막대 놓기",
+      "durationMin": 3,
+      "instruction": "긴 막대(구멍 11개) 2개를 나란히 세워 놓아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "side-left",
+            "partId": "beam-11"
+          },
+          {
+            "instanceId": "side-right",
+            "partId": "beam-11"
+          }
+        ],
+        "connections": [],
+        "camera": "side-left"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "데굴데굴 바퀴 자동차와 같은 차체예요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "뒷바퀴 축",
+      "durationMin": 4,
+      "instruction": "축 1개를 두 막대의 1번 구멍에 끼우고, 양 끝에 바퀴를 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "rear-axle",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "wheel-rl",
+            "partId": "wheel-m"
+          },
+          {
+            "instanceId": "wheel-rr",
+            "partId": "wheel-m"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "rear-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-left",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "rear-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-right",
+              "portId": "hole-1"
+            },
+            "axialOffset": 6
+          },
+          {
+            "a": {
+              "instanceId": "rear-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "wheel-rl",
+              "portId": "hub"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "rear-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "wheel-rr",
+              "portId": "hub"
+            },
+            "axialOffset": 7
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "뒷바퀴 축에 고무줄이 감겨요. 바퀴가 축과 함께 도는지 확인해요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "앞바퀴 축",
+      "durationMin": 3,
+      "instruction": "다른 축을 11번 구멍에 끼우고, 양 끝에 바퀴를 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "front-axle",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "wheel-fl",
+            "partId": "wheel-m"
+          },
+          {
+            "instanceId": "wheel-fr",
+            "partId": "wheel-m"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "front-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-left",
+              "portId": "hole-11"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "front-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-right",
+              "portId": "hole-11"
+            },
+            "axialOffset": 6
+          },
+          {
+            "a": {
+              "instanceId": "front-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "wheel-fl",
+              "portId": "hub"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "front-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "wheel-fr",
+              "portId": "hub"
+            },
+            "axialOffset": 7
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "바퀴 4개가 모두 바닥에 닿는지 확인해요."
+        }
+      ]
+    },
+    {
+      "id": "build-04",
+      "kind": "assemble",
+      "title": "고리 핀 끼우기",
+      "durationMin": 3,
+      "instruction": "왼쪽 막대 9번 구멍에 고리 핀을 꽂아요. 고리가 위를 보게 해요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "hook",
+            "partId": "hook-pin"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "hook",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-left",
+              "portId": "hole-9"
+            }
+          }
+        ],
+        "highlight": [
+          "hook"
+        ],
+        "camera": "side-left"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "앞바퀴 쪽에 가까운 구멍이에요."
+        }
+      ]
+    },
+    {
+      "id": "build-05",
+      "kind": "assemble",
+      "title": "고무줄 걸기",
+      "durationMin": 4,
+      "optional": true,
+      "instruction": "고무줄 한쪽을 고리에, 다른 쪽을 뒷바퀴 축에 걸어요. 화면에서는 실험을 시작하면 고무줄이 보여요.",
+      "goal": {
+        "addParts": [],
+        "connections": [],
+        "highlight": [
+          "hook",
+          "rear-axle"
+        ],
+        "camera": "side-left"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "고무줄이 축에서 미끄러지면 축에 테이프를 한 바퀴 감아 주세요."
+        }
+      ]
+    },
+    {
+      "id": "exp-winds",
+      "kind": "experiment",
+      "title": "몇 번 감을까요?",
+      "durationMin": 28,
+      "question": "고무줄을 감는 횟수를 늘리면 자동차가 달린 거리는 어떻게 달라질까요?",
+      "setupInstruction": "출발선에 자동차를 놓고 뒷바퀴를 뒤로 굴려 고무줄을 감아요. 손을 떼기만 하고 밀지 않아요. 횟수마다 3번씩 재어요.",
+      "prediction": {
+        "question": "15번 감으면 5번 감을 때보다 몇 배 멀리 갈까요?",
+        "choices": [
+          {
+            "id": "three",
+            "text": "정확히 3배"
+          },
+          {
+            "id": "more",
+            "text": "더 멀리 가지만 몇 배인지는 재어 봐야 알아요"
+          },
+          {
+            "id": "same",
+            "text": "똑같아요"
+          }
+        ]
+      },
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-winds",
+            "label": "감는 횟수",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "w5",
+                "label": "5번"
+              },
+              {
+                "id": "w10",
+                "label": "10번"
+              },
+              {
+                "id": "w15",
+                "label": "15번"
+              },
+              {
+                "id": "w25",
+                "label": "25번"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-distance",
+            "label": "달린 거리(3번 평균)",
+            "kind": "number",
+            "unit": "cm"
+          },
+          {
+            "id": "dv-time",
+            "label": "걸린 시간(3번 평균)",
+            "kind": "number",
+            "unit": "초"
+          }
+        ],
+        "controlled": [
+          "같은 고무줄을 써요.",
+          "같은 바닥에서 같은 출발선에서 출발해요.",
+          "밀지 않고 손만 떼요.",
+          "거리는 출발선에서 뒷바퀴까지 재요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "a",
+          "label": "5번",
+          "setup": {
+            "iv-winds": "w5"
+          },
+          "instruction": "뒷바퀴를 5번 굴려 감고 놓아요. 3번 반복해요.",
+          "expected": [
+            {
+              "variableId": "dv-distance",
+              "description": "조금 달려요."
+            },
+            {
+              "variableId": "dv-time",
+              "description": "짧은 시간 달려요."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "10번",
+          "setup": {
+            "iv-winds": "w10"
+          },
+          "instruction": "10번 감고 놓아요. 3번 반복해요.",
+          "expected": [
+            {
+              "variableId": "dv-distance",
+              "description": "5번보다 멀리 가요. 하지만 꼭 2배는 아니에요."
+            },
+            {
+              "variableId": "dv-time",
+              "description": "5번보다 오래 달려요."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "label": "15번",
+          "setup": {
+            "iv-winds": "w15"
+          },
+          "instruction": "15번 감고 놓아요. 3번 반복해요.",
+          "expected": [
+            {
+              "variableId": "dv-distance",
+              "description": "10번보다 멀리 가요."
+            },
+            {
+              "variableId": "dv-time",
+              "description": "10번보다 오래 달려요."
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "label": "25번",
+          "extension": true,
+          "setup": {
+            "iv-winds": "w25"
+          },
+          "instruction": "25번 감고 놓아요. 고무줄이 미끄러지거나 바퀴가 헛도는지 살펴봐요.",
+          "expected": [
+            {
+              "variableId": "dv-distance",
+              "description": "15번보다 조금 더 가거나 거의 같아요. 너무 많이 감으면 고무줄이 미끄러지거나 바퀴가 헛돌아요."
+            },
+            {
+              "variableId": "dv-time",
+              "description": "15번과 비슷해요."
+            }
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "vehicle",
+        "params": {
+          "winds": 10,
+          "bandFrom": "hook",
+          "bandTo": "rear-axle"
+        },
+        "trialParams": {
+          "a": {
+            "winds": 5
+          },
+          "b": {
+            "winds": 10
+          },
+          "c": {
+            "winds": 15
+          },
+          "d": {
+            "winds": 25
+          }
+        }
+      },
+      "realVsSimNote": "화면의 거리는 모형의 칸 단위라서 교실에서 잰 cm와 다를 수 있어요. 진짜 고무줄은 늘어날수록 성질이 조금씩 바뀌고, 매번 결과가 조금씩 달라요. 그래서 3번 재어 평균을 구해요.",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "거리는 출발선에서 멈춘 뒷바퀴까지 줄자로 재요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "초시계는 손을 뗀 순간 누르고 자동차가 멈출 때 눌러요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "요약: 많이 감을수록 더 멀리 가지만 늘어나는 양은 점점 줄고, 어느 정도에서 더 늘지 않음."
+          }
+        },
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "감는 횟수가 늘면 달린 거리는 늘지만, 늘어나는 양이 정해진 배수가 아닙니다. 이상적인 고무줄이라면 저장 에너지가 늘인 길이의 제곱에 비례해 더 빨리 늘 수도 있지만, 실제 고무줄은 비선형이고 미끄러짐과 열로 에너지를 잃습니다. '2배 감으면 2배 멀리'라고 가르치지 않습니다. 화면 모형은 늘어나는 양이 점점 줄고 20번을 넘으면 고무줄이 미끄러져 더 늘지 않게 만들어져 있습니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "속력 = 달린 거리 ÷ 걸린 시간. 예: 3 m를 6초에 가면 0.5 m/s입니다. cm와 초로 재었다면 cm/s로 구해도 됩니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"고무줄에 힘이 저장된다\"는 표현이 나오면 \"감긴 고무줄에 저장된 것은 에너지\"라고 바꾸어 말해 줍니다."
+          },
+          "misconceptionId": "mc-rubber-force-stored"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "고무줄 에너지의 여행",
+      "durationMin": 9,
+      "body": [
+        "고무줄을 감아 늘이면 고무줄에 탄성 에너지가 저장돼요.",
+        "손을 떼면 고무줄이 줄어들며 뒷바퀴 축을 돌려요. 탄성 에너지가 자동차의 운동 에너지로 바뀌어요.",
+        "자동차가 달리는 동안 바닥과 공기가 자동차를 붙잡아요. 운동 에너지는 열과 소리로 바뀌고, 자동차는 느려지다가 멈춰요. 에너지가 사라진 것이 아니에요.",
+        "많이 감을수록 더 멀리 가지만, 감은 횟수만큼 똑같은 배수로 늘지는 않아요. 너무 많이 감으면 고무줄이 미끄러지거나 바퀴가 헛돌아요.",
+        "매번 결과가 조금씩 달라서 3번 재어 평균을 구해요. 속력은 달린 거리를 걸린 시간으로 나누어 구해요."
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "탄성 에너지"
+          },
+          "definition": "늘어나거나 눌린 물체가 원래 모양으로 돌아가려 하면서 가진 에너지"
+        },
+        {
+          "term": {
+            "ko": "운동 에너지"
+          },
+          "definition": "움직이는 물체가 가진 에너지"
+        },
+        {
+          "term": {
+            "ko": "속력"
+          },
+          "definition": "일정한 시간 동안 이동한 거리. 이동 거리 ÷ 걸린 시간"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-rubber-force-stored",
+        "mc-more-always-better",
+        "mc-energy-disappears",
+        "mc-motion-needs-force"
+      ],
+      "realWorld": [
+        {
+          "text": "태엽 장난감과 태엽 시계"
+        },
+        {
+          "text": "새총과 활"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 7,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "ordering",
+          "prompt": "고무줄 자동차에서 에너지가 바뀌는 순서대로 놓으세요.",
+          "items": [
+            {
+              "id": "motion",
+              "text": "자동차의 운동 에너지"
+            },
+            {
+              "id": "heat",
+              "text": "열과 소리"
+            },
+            {
+              "id": "elastic",
+              "text": "감긴 고무줄의 탄성 에너지"
+            }
+          ],
+          "answer": [
+            "elastic",
+            "motion",
+            "heat"
+          ],
+          "feedback": {
+            "correct": "잘했어요!",
+            "incorrect": "고무줄을 감는 것부터 자동차가 멈출 때까지 차례로 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "자동차가 달린 거리는 한 번만 재면 충분해요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 매번 조금씩 달라서 여러 번 재어 평균을 구해요.",
+            "incorrect": "같은 횟수로 감았는데도 3번의 결과가 똑같았나요?"
+          }
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "달리던 고무줄 자동차가 멈춘 까닭은 무엇일까요?",
+          "choices": [
+            {
+              "id": "friction",
+              "text": "바닥과 공기가 붙잡아 운동 에너지가 열과 소리로 바뀌어서"
+            },
+            {
+              "id": "gone",
+              "text": "에너지가 사라져서"
+            },
+            {
+              "id": "tired",
+              "text": "고무줄이 지쳐서"
+            }
+          ],
+          "answer": [
+            "friction"
+          ],
+          "feedback": {
+            "correct": "맞아요! 에너지는 사라지지 않고 다른 형태로 바뀌어요.",
+            "incorrect": "에너지는 사라지지 않아요. 어디로 갔을지 생각해 봐요."
+          },
+          "misconceptionId": "mc-energy-disappears"
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "자동차가 3 m를 6초 동안 달렸어요. 속력은 얼마일까요?",
+          "choices": [
+            {
+              "id": "half",
+              "text": "0.5 m/s"
+            },
+            {
+              "id": "two",
+              "text": "2 m/s"
+            },
+            {
+              "id": "eighteen",
+              "text": "18 m/s"
+            }
+          ],
+          "answer": [
+            "half"
+          ],
+          "feedback": {
+            "correct": "맞아요! 3 m ÷ 6초 = 0.5 m/s예요.",
+            "incorrect": "속력 = 이동 거리 ÷ 걸린 시간이에요."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "고무줄을 많이 감을수록 자동차는 어떻게 될까요?",
+          "choices": [
+            {
+              "id": "limit",
+              "text": "어느 정도까지는 더 멀리 가요"
+            },
+            {
+              "id": "always",
+              "text": "감은 만큼 언제나 똑같은 배수로 더 멀리 가요"
+            },
+            {
+              "id": "less",
+              "text": "덜 가요"
+            }
+          ],
+          "answer": [
+            "limit"
+          ],
+          "feedback": {
+            "correct": "맞아요! 너무 많이 감으면 미끄러지거나 헛돌아서 더 늘지 않아요.",
+            "incorrect": "25번 감았을 때를 떠올려 봐요."
+          },
+          "misconceptionId": "mc-more-always-better"
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q3",
+        "q4"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 6,
+      "takeaways": [
+        "감긴 고무줄의 탄성 에너지가 자동차의 운동 에너지로 바뀌어요.",
+        "자동차가 멈추면 운동 에너지는 열과 소리로 바뀌어요. 에너지는 사라지지 않아요.",
+        "많이 감으면 더 멀리 가지만 어느 정도까지만이고, 정확한 배수로 늘지는 않아요.",
+        "여러 번 재어 평균을 구하고, 속력은 거리 ÷ 시간으로 구해요."
+      ],
+      "reflection": "자동차가 더 멀리 가게 하려면 무엇을 바꿔 볼 수 있을까요?",
+      "homeConnection": "집에서 탄성 에너지를 쓰는 물건(태엽, 용수철)을 찾아보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/cam-toy-01"
+    }
+  ]
+}

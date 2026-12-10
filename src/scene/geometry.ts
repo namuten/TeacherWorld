@@ -1,0 +1,183 @@
+import type { BufferGeometry} from 'three';
+import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, TorusGeometry } from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { GeometryRef, PartDefinition } from '@/contracts';
+
+/**
+ * Procedural part geometry (ADR-08). One cached BufferGeometry per (primitive, params); local frames
+ * match the catalog (hubs/holes along Z, beams along +X from hole-1). Dark details (holes, tyres)
+ * use vertex colours so each part is one draw call.
+ */
+const cache = new Map<string, BufferGeometry>();
+
+const SHADE_BODY = 1;
+const SHADE_DARK = 0.32;
+
+function shade(g: BufferGeometry, s: number): BufferGeometry {
+  const n = g.getAttribute('position').count;
+  g.setAttribute('color', new Float32BufferAttribute(new Array<number>(n * 3).fill(s), 3));
+  return g;
+}
+
+/** Cylinder along Z centred at (x, y, z). */
+function cylZ(r: number, len: number, x: number, y: number, z: number, seg = 20): BufferGeometry {
+  const g = new CylinderGeometry(r, r, len, seg).toNonIndexed();
+  g.rotateX(Math.PI / 2);
+  g.translate(x, y, z);
+  return g;
+}
+
+function merge(parts: BufferGeometry[]): BufferGeometry {
+  const g = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)), false);
+  g.computeVertexNormals();
+  g.computeBoundingSphere();
+  return g;
+}
+
+/** Cylinder along Y centred at (x, y, z). */
+function cylY(r: number, len: number, x: number, y: number, z: number, seg = 14): BufferGeometry {
+  const g = new CylinderGeometry(r, r, len, seg).toNonIndexed();
+  g.translate(x, y, z);
+  return g;
+}
+
+/** Beam along +X from hole-1; `slot` = a vertical through-hole replacing the middle hole (follower guide). */
+function beam(holes: number, slot = false): BufferGeometry {
+  const body = shade(new BoxGeometry(holes, 0.9, 0.9).toNonIndexed(), SHADE_BODY);
+  body.translate((holes - 1) / 2, 0, 0);
+  const mid = (holes - 1) / 2;
+  const rings = Array.from({ length: holes }, (_, i) =>
+    slot && i === mid ? shade(cylY(0.3, 0.92, i, 0, 0), SHADE_DARK) : shade(cylZ(0.28, 0.92, i, 0, 0, 14), SHADE_DARK),
+  );
+  return merge([body, ...rings]);
+}
+
+/** Pin / weight / hook pin: shaft along −Z from the origin, optional weight head or hook behind it. */
+function pinLike(len: number, head: number, headLen: number, hook: boolean): BufferGeometry {
+  const parts = [shade(cylZ(0.2, len, 0, 0, -len / 2, 12), SHADE_BODY), shade(cylZ(0.27, 0.12, 0, 0, -Math.min(1, len), 12), SHADE_DARK)];
+  if (head > 0) parts.push(shade(cylZ(head, headLen, 0, 0, headLen / 2, 20), SHADE_BODY));
+  if (hook) {
+    const ring = new TorusGeometry(0.25, 0.07, 6, 14, Math.PI * 1.5).toNonIndexed();
+    ring.translate(0, 0.3, 0.35);
+    parts.push(shade(ring, SHADE_DARK), shade(cylZ(0.2, 0.35, 0, 0, 0.17, 10), SHADE_BODY));
+  }
+  return merge(parts);
+}
+
+/** Pulley / drum / cam disc: body cylinder, optional rope flanges, hub marks at x = 0..hubs−1. */
+function pulley(radius: number, thickness: number, flange: number, hubs: number): BufferGeometry {
+  const parts = [shade(cylZ(radius, thickness, 0, 0, 0, 28), SHADE_BODY)];
+  if (flange > radius) {
+    for (const z of [-1, 1]) parts.push(shade(cylZ(flange, 0.12, 0, 0, (z * (thickness - 0.12)) / 2, 28), SHADE_BODY));
+  }
+  for (let i = 0; i < Math.max(1, hubs); i++) parts.push(shade(cylZ(0.3, thickness + 0.02, i, 0, 0, 12), SHADE_DARK));
+  return merge(parts);
+}
+
+/** Base plate: flat foot under two raised hole rails (front at z = 0, back at z = −railGap), `rows` holes high. */
+function basePlate(width: number, depth: number, railGap: number, rows: number): BufferGeometry {
+  const foot = shade(new BoxGeometry(width, 0.5, depth).toNonIndexed(), SHADE_BODY);
+  foot.translate((width - 1) / 2, -0.75, -(depth - 1) / 2);
+  const rails = [0, -railGap].flatMap((z) => {
+    const rail = shade(new BoxGeometry(width, rows - 0.1, 0.9).toNonIndexed(), SHADE_BODY);
+    rail.translate((width - 1) / 2, (rows - 1) / 2, z);
+    const holes = Array.from({ length: width * rows }, (_, i) => shade(cylZ(0.28, 0.92, i % width, Math.floor(i / width), z, 14), SHADE_DARK));
+    return [rail, ...holes];
+  });
+  return merge([foot, ...rails]);
+}
+
+function shaft(len: number, cross: boolean): BufferGeometry {
+  if (!cross) return merge([shade(cylZ(0.2, len, 0, 0, -len / 2, 12), SHADE_BODY), shade(cylZ(0.27, 0.12, 0, 0, -1, 12), SHADE_DARK)]);
+  const a = shade(new BoxGeometry(0.42, 0.14, len).toNonIndexed(), SHADE_BODY);
+  const b = shade(new BoxGeometry(0.14, 0.42, len).toNonIndexed(), SHADE_BODY);
+  a.translate(0, 0, -len / 2);
+  b.translate(0, 0, -len / 2);
+  return merge([a, b]);
+}
+
+function gear(teeth: number, thickness: number): BufferGeometry {
+  const m = 1 / 8; // module in U: pitch radius = teeth · m / 2 = teeth / 16
+  const rp = (teeth * m) / 2;
+  const ra = rp + m;
+  const rr = rp - 1.25 * m;
+  const shape = new Shape();
+  const step = (2 * Math.PI) / teeth;
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step;
+    const pts: [number, number][] = [
+      [rr, a],
+      [rr, a + step * 0.2],
+      [ra, a + step * 0.35],
+      [ra, a + step * 0.65],
+      [rr, a + step * 0.8],
+    ];
+    pts.forEach(([r, t], k) => (i === 0 && k === 0 ? shape.moveTo(r * Math.cos(t), r * Math.sin(t)) : shape.lineTo(r * Math.cos(t), r * Math.sin(t))));
+  }
+  shape.closePath();
+  const body = shade(new ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, curveSegments: 1 }).toNonIndexed(), SHADE_BODY);
+  body.translate(0, 0, -thickness / 2);
+  const hub = shade(cylZ(Math.min(0.45, rr * 0.6), thickness + 0.04, 0, 0, 0, 16), SHADE_DARK);
+  return merge([body, hub]);
+}
+
+function wheel(radius: number, width: number): BufferGeometry {
+  const tyre = new TorusGeometry(radius - 0.35, 0.38, 10, 32).toNonIndexed();
+  tyre.scale(1, 1, width / 0.76);
+  const rim = shade(cylZ(radius - 0.45, width * 0.7, 0, 0, 0, 28), SHADE_BODY);
+  const hub = shade(cylZ(0.4, width + 0.02, 0, 0, 0, 14), SHADE_DARK);
+  return merge([shade(tyre, SHADE_DARK), rim, hub]);
+}
+
+function crank(arm: number, handle: number): BufferGeometry {
+  const a = shade(new BoxGeometry(arm + 1, 1, 0.5).toNonIndexed(), SHADE_BODY);
+  a.translate(arm / 2, 0, 0);
+  const h = shade(cylZ(0.3, handle, arm, 0, 1, 14), SHADE_BODY);
+  const hub = shade(cylZ(0.3, 0.52, 0, 0, 0, 12), SHADE_DARK);
+  return merge([a, h, hub]);
+}
+
+function plate(w: number, d: number, h: number): BufferGeometry {
+  const g = shade(new BoxGeometry(w, h, d).toNonIndexed(), SHADE_BODY);
+  g.translate((w - 1) / 2, 0, (d - 1) / 2);
+  return merge([g]);
+}
+
+function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefinition): BufferGeometry {
+  const p = ref.params;
+  const n = (k: string, d: number) => p[k] ?? d;
+  switch (ref.primitive) {
+    case 'beam':
+      return beam(n('holes', def.size[0]), n('slot', 0) > 0);
+    case 'pin':
+      return n('head', 0) > 0 || n('hook', 0) > 0 ? pinLike(n('length', 2), n('head', 0), n('headLength', 1), n('hook', 0) > 0) : shaft(n('length', 2), false);
+    case 'axle':
+      return shaft(n('length', 4), true);
+    case 'gear':
+      return gear(n('teeth', 24), n('thickness', 1));
+    case 'wheel':
+      return wheel(n('radius', 2), n('width', 1));
+    case 'pulley':
+      return pulley(n('radius', 1), n('thickness', 0.5), n('flange', 0), n('hubs', 1));
+    case 'crank':
+      return crank(n('armLength', 2), n('handleLength', 1.5));
+    case 'bush':
+      return merge([shade(cylZ(n('radius', 0.5), n('thickness', 0.5), 0, 0, 0, 16), SHADE_BODY)]);
+    case 'baseplate':
+      if (p['railGap'] !== undefined) return basePlate(n('width', def.size[0]), n('depth', def.size[2]), n('railGap', 6), n('railRows', 1));
+      return plate(n('width', def.size[0]), n('depth', def.size[2]), n('height', def.size[1]));
+    case 'plate':
+      return plate(n('width', def.size[0]), n('depth', def.size[2]), n('height', def.size[1]));
+  }
+}
+
+/** Geometry for a part; GLB parts fall back to their bounding box until a loader lands. */
+export function partGeometry(def: PartDefinition): BufferGeometry {
+  const key = def.geometry.kind === 'procedural' ? `${def.geometry.primitive}:${JSON.stringify(def.geometry.params)}` : `box:${def.size.join(',')}`;
+  let g = cache.get(key);
+  if (!g) {
+    g = def.geometry.kind === 'procedural' ? build(def.geometry, def) : merge([shade(new BoxGeometry(...def.size).toNonIndexed(), SHADE_BODY)]);
+    cache.set(key, g);
+  }
+  return g;
+}

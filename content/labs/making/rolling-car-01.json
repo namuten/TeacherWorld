@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "id": "making/rolling-car-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-09",
+  "title": "데굴데굴 바퀴 자동차",
+  "keyQuestion": "바퀴가 있으면 왜 옮기기가 쉬울까요?",
+  "summary": "막대와 바퀴로 자동차를 만들고, 바닥에 따라 굴러가는 거리가 어떻게 달라지는지 비교해요.",
+  "gradeBands": [
+    "g1-2"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-surface": 20,
+        "explain": 6,
+        "wrap": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "바퀴와 막대 축이 함께 돌며 굴러가는 것을 봐요."
+    },
+    {
+      "id": "o2",
+      "text": "바닥에 따라 굴러간 거리를 막대 개수로 비교해요."
+    }
+  ],
+  "concepts": [
+    "wheel-axle",
+    "friction",
+    "measurement",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "탐구·관찰 활동. 성취기준 코드 미확인(교사 검토 필요)."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "즐거운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "만들기·놀이 활동. 성취기준 코드 미확인."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-motion-needs-force",
+      "belief": {
+        "ko": "움직이던 물체는 힘이 다 떨어져서 멈춘다."
+      },
+      "correction": {
+        "ko": "움직이던 물체가 느려지는 것은 바닥과 공기가 움직임을 방해하기(마찰) 때문이다. 방해가 없으면 계속 움직인다."
+      }
+    },
+    {
+      "id": "mc-friction-bad",
+      "belief": {
+        "ko": "마찰은 항상 나쁘다."
+      },
+      "correction": {
+        "ko": "마찰 덕분에 바퀴가 바닥을 밀고 나아가며 우리가 걸을 수 있다. 마찰이 너무 작으면 바퀴가 헛돈다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "pair",
+    "parts": [
+      {
+        "partId": "beam-11",
+        "qty": 2
+      },
+      {
+        "partId": "axle-8",
+        "qty": 2
+      },
+      {
+        "partId": "wheel-m",
+        "qty": 4
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "책(경사로용)"
+        },
+        "qty": "2권"
+      },
+      {
+        "name": {
+          "ko": "얇은 판자나 두꺼운 종이(경사면)"
+        },
+        "qty": "1장"
+      },
+      {
+        "name": {
+          "ko": "수건"
+        },
+        "qty": "1장"
+      },
+      {
+        "name": {
+          "ko": "마스킹 테이프(출발선)"
+        }
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "자동차는 바닥에서만 굴려요. 친구 쪽으로 굴리지 않아요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "경사면은 책 2권 위에 판자를 걸쳐 만듭니다. 모든 모둠이 같은 높이를 쓰도록 미리 맞춥니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "이 차체는 톱니바퀴 자동차(gear-car-01)의 차체와 같습니다. 3–4학년에서 이어서 쓸 수 있습니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "무거운 상자 옮기기",
+      "durationMin": 3,
+      "hook": "무거운 상자를 그냥 밀까요, 수레에 실을까요? 어느 쪽이 쉬울까요?",
+      "showKeyQuestion": true
+    },
+    {
+      "id": "observe-roll",
+      "kind": "observe",
+      "title": "밀어 보기, 굴려 보기",
+      "durationMin": 4,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "wheel-m",
+          "beam-11",
+          "axle-8"
+        ]
+      },
+      "prompts": [
+        "막대를 책상 위에서 살짝 밀어 보세요. 어떻게 움직이나요?",
+        "바퀴를 똑같이 살짝 밀어 보세요. 무엇이 다른가요?"
+      ],
+      "prediction": {
+        "question": "똑같이 살짝 밀면 어느 것이 더 멀리 갈까요?",
+        "choices": [
+          {
+            "id": "beam",
+            "text": "막대"
+          },
+          {
+            "id": "wheel",
+            "text": "바퀴"
+          },
+          {
+            "id": "same",
+            "text": "똑같아요"
+          }
+        ]
+      },
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "막대는 바닥에 문질러지며 금방 멈추고, 바퀴는 굴러서 멀리 갑니다. 예상은 맞고 틀림이 없습니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "차체 막대 놓기",
+      "durationMin": 2,
+      "instruction": "긴 막대(구멍 11개) 2개를 나란히 세워 놓아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "side-left",
+            "partId": "beam-11"
+          },
+          {
+            "instanceId": "side-right",
+            "partId": "beam-11"
+          }
+        ],
+        "connections": [],
+        "camera": "side-left"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "두 막대의 끝을 나란히 맞춰요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "뒷바퀴 막대 축",
+      "durationMin": 3,
+      "instruction": "막대 축 1개를 두 막대의 맨 끝 구멍에 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "rear-axle",
+            "partId": "axle-8"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "rear-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-left",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "rear-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-right",
+              "portId": "hole-1"
+            },
+            "axialOffset": 6
+          }
+        ],
+        "camera": "side-left"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "축은 두 막대를 꿰뚫고 지나가요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "양쪽 막대 모두 맨 끝 구멍이에요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "앞바퀴 막대 축",
+      "durationMin": 3,
+      "instruction": "다른 막대 축을 반대쪽 맨 끝 구멍에 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "front-axle",
+            "partId": "axle-8"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "front-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-left",
+              "portId": "hole-11"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "front-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "side-right",
+              "portId": "hole-11"
+            },
+            "axialOffset": 6
+          }
+        ],
+        "camera": "side-left"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "첫 번째 축과 반대쪽 끝이에요."
+        }
+      ]
+    },
+    {
+      "id": "build-04",
+      "kind": "assemble",
+      "title": "바퀴 끼우기",
+      "durationMin": 4,
+      "instruction": "막대 축 양 끝에 바퀴를 하나씩 꽉 끼워요. 바퀴 4개를 끼우면 완성이에요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "wheel-rl",
+            "partId": "wheel-m"
+          },
+          {
+            "instanceId": "wheel-rr",
+            "partId": "wheel-m"
+          },
+          {
+            "instanceId": "wheel-fl",
+            "partId": "wheel-m"
+          },
+          {
+            "instanceId": "wheel-fr",
+            "partId": "wheel-m"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "rear-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "wheel-rl",
+              "portId": "hub"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "rear-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "wheel-rr",
+              "portId": "hub"
+            },
+            "axialOffset": 7
+          },
+          {
+            "a": {
+              "instanceId": "front-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "wheel-fl",
+              "portId": "hub"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "front-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "wheel-fr",
+              "portId": "hub"
+            },
+            "axialOffset": 7
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "바퀴가 막대에 딱 붙으면 잘 안 굴러가요. 손톱만큼 띄워 주세요."
+        }
+      ],
+      "commonErrors": [
+        {
+          "text": "바퀴가 잘 안 돌아요.",
+          "fix": "바퀴를 막대에서 조금 떼어 보세요."
+        }
+      ]
+    },
+    {
+      "id": "exp-surface",
+      "kind": "experiment",
+      "title": "어디서 더 멀리 갈까요?",
+      "durationMin": 10,
+      "question": "바닥이 다르면 자동차가 굴러가는 거리가 어떻게 달라질까요?",
+      "setupInstruction": "경사면 위 출발선에 자동차를 놓아요. 손을 떼기만 하고 밀지 않아요.",
+      "prediction": {
+        "question": "책상과 수건 중 어디에서 더 멀리 갈까요?",
+        "choices": [
+          {
+            "id": "desk",
+            "text": "책상"
+          },
+          {
+            "id": "towel",
+            "text": "수건"
+          },
+          {
+            "id": "same",
+            "text": "똑같아요"
+          }
+        ]
+      },
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-surface",
+            "label": "바닥",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "desk",
+                "label": "매끈한 책상"
+              },
+              {
+                "id": "towel",
+                "label": "수건"
+              },
+              {
+                "id": "no-wheels",
+                "label": "바퀴 없이(책상)"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-distance",
+            "label": "굴러간 거리(막대 몇 개)",
+            "kind": "count",
+            "unit": "막대"
+          }
+        ],
+        "controlled": [
+          "같은 경사면에서 출발해요.",
+          "같은 출발선에서 손을 떼요.",
+          "자동차를 밀지 않아요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "a",
+          "label": "매끈한 책상",
+          "setup": {
+            "iv-surface": "desk"
+          },
+          "instruction": "책상 위로 굴려 보세요. 멈춘 곳까지 막대 몇 개인지 세어요.",
+          "expected": [
+            {
+              "variableId": "dv-distance",
+              "description": "멀리 굴러가요."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "수건",
+          "setup": {
+            "iv-surface": "towel"
+          },
+          "instruction": "경사면 끝에 수건을 깔고 똑같이 굴려 보세요.",
+          "expected": [
+            {
+              "variableId": "dv-distance",
+              "description": "책상보다 짧게 가다가 멈춰요."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "label": "바퀴 없이",
+          "extension": true,
+          "setup": {
+            "iv-surface": "no-wheels"
+          },
+          "instruction": "바퀴 4개를 빼고 막대만 경사면에서 미끄러뜨려 보세요.",
+          "setupGoal": {
+            "removeParts": [
+              "wheel-rl",
+              "wheel-rr",
+              "wheel-fl",
+              "wheel-fr"
+            ],
+            "addParts": [],
+            "connections": [],
+            "camera": "iso"
+          },
+          "expected": [
+            {
+              "variableId": "dv-distance",
+              "description": "거의 움직이지 않거나 조금만 가요."
+            }
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "vehicle",
+        "params": {
+          "driver": "rear-axle",
+          "inputRpm": 30
+        }
+      },
+      "realVsSimNote": "화면은 바닥이 자동차를 붙잡는 힘을 계산하지 않아요. 그래서 바닥에 따른 차이는 진짜 자동차로 확인해요.",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "멈춘 곳에 손가락을 대고 막대를 하나씩 이어 놓아 세어요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "출발할 때 손으로 밀면 공평하지 않아요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "거리는 구멍 11개짜리 막대를 이어 놓아 셉니다(비표준 단위). 시간이 있으면 모둠마다 2번씩 굴려 봅니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"힘이 다 떨어져서 멈췄다\"가 나오면 \"무엇이 자동차를 붙잡았을까?\"라고 되묻습니다. 수건이 더 많이 붙잡는다는 것을 이끌어 냅니다."
+          },
+          "misconceptionId": "mc-motion-needs-force"
+        },
+        {
+          "kind": "timing",
+          "text": {
+            "ko": "'바퀴 없이' 실험은 60분 수업이나 빨리 끝난 모둠의 확장 활동입니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "바퀴의 비밀",
+      "durationMin": 4,
+      "body": [
+        "바퀴는 바닥 위를 굴러가요. 그래서 문질러지는 것보다 훨씬 쉽게 움직여요.",
+        "바닥은 자동차를 붙잡아요. 수건처럼 거친 바닥은 더 많이 붙잡아요.",
+        "그래서 수건 위에서는 더 빨리 멈춰요.",
+        "바닥이 붙잡아 주는 것도 필요해요. 그래야 바퀴가 헛돌지 않고 앞으로 가요."
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "막대 축"
+          },
+          "definition": "바퀴 가운데를 꿰뚫어 바퀴와 함께 도는 막대"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-motion-needs-force",
+        "mc-friction-bad",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "마트 카트, 여행 가방 바퀴"
+        },
+        {
+          "text": "눈길에서 자동차 바퀴가 헛도는 까닭"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 4,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "가장 잘 굴러가는 바퀴 모양은 무엇일까요?",
+          "choices": [
+            {
+              "id": "circle",
+              "text": "동그라미"
+            },
+            {
+              "id": "square",
+              "text": "네모"
+            },
+            {
+              "id": "triangle",
+              "text": "세모"
+            }
+          ],
+          "answer": [
+            "circle"
+          ],
+          "feedback": {
+            "correct": "맞아요! 동그란 바퀴는 데굴데굴 잘 굴러가요.",
+            "incorrect": "네모 바퀴가 굴러가는 모습을 떠올려 봐요. 덜컹거리지 않을까요?"
+          }
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "자동차는 수건 위에서 더 멀리 굴러가요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 수건은 자동차를 더 많이 붙잡아서 금방 멈춰요.",
+            "incorrect": "실험에서 책상과 수건 중 어디서 더 멀리 갔는지 기록표를 봐요."
+          }
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "굴러가던 자동차가 멈춘 까닭은 무엇일까요?",
+          "choices": [
+            {
+              "id": "floor",
+              "text": "바닥이 자동차를 붙잡아서"
+            },
+            {
+              "id": "tired",
+              "text": "바퀴가 지쳐서"
+            },
+            {
+              "id": "gone",
+              "text": "힘이 다 없어져서"
+            }
+          ],
+          "answer": [
+            "floor"
+          ],
+          "feedback": {
+            "correct": "맞아요! 바닥이 붙잡아서 점점 느려지다가 멈춰요.",
+            "incorrect": "수건 위에서 왜 더 빨리 멈췄는지 떠올려 봐요.",
+            "perChoice": {
+              "gone": "그렇게 생각하기 쉬워요. 그런데 수건 위에서는 더 빨리 멈췄어요. 바닥이 붙잡기 때문이에요."
+            }
+          },
+          "misconceptionId": "mc-motion-needs-force"
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "무거운 상자를 옮기기 가장 쉬운 방법은 무엇일까요?",
+          "choices": [
+            {
+              "id": "cart",
+              "text": "바퀴 달린 수레에 싣기"
+            },
+            {
+              "id": "push",
+              "text": "바닥에서 밀기"
+            },
+            {
+              "id": "drag",
+              "text": "끈으로 끌기"
+            }
+          ],
+          "answer": [
+            "cart"
+          ],
+          "feedback": {
+            "correct": "맞아요! 바퀴가 굴러가서 쉽게 옮길 수 있어요.",
+            "incorrect": "막대와 바퀴를 밀어 본 관찰을 떠올려 봐요."
+          }
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 3,
+      "takeaways": [
+        "바퀴는 굴러가서 물건을 쉽게 옮겨 줘요.",
+        "바닥은 자동차를 붙잡아요. 거친 바닥은 더 많이 붙잡아요.",
+        "그래서 수건 위에서는 더 빨리 멈춰요."
+      ],
+      "reflection": "우리 주변에서 바퀴가 달린 물건을 찾아볼까요?",
+      "homeConnection": "집에서 바퀴 달린 물건 3개를 찾아보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/seesaw-01"
+    }
+  ]
+}

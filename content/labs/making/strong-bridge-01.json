@@ -1,0 +1,870 @@
+{
+  "schemaVersion": 1,
+  "id": "making/strong-bridge-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-09",
+  "title": "튼튼한 다리 만들기",
+  "keyQuestion": "같은 막대로 더 튼튼한 다리를 만들려면 어떻게 해야 할까요?",
+  "summary": "빔을 핀으로 이어 평평한 다리와 세모 뼈대(트러스) 다리를 만들고, 가운데를 눌렀을 때 어느 쪽이 모양을 지키는지 비교해요.",
+  "gradeBands": [
+    "g3-4"
+  ],
+  "defaultMinutes": 60,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": [
+        "observe-bridges"
+      ],
+      "durationOverrides": {
+        "exp-bridge": 10,
+        "explain": 5,
+        "quiz": 4,
+        "wrap": 3
+      }
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 80,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-bridge": 28,
+        "explain": 9,
+        "wrap": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "다리 위에서 누르는 무게(하중)를 말할 수 있어요."
+    },
+    {
+      "id": "o2",
+      "text": "평평한 다리와 세모 뼈대 다리를 눌러 모양이 어떻게 되는지 비교해요."
+    },
+    {
+      "id": "o3",
+      "text": "다리의 어느 빔이 눌리고 어느 빔이 당겨지는지 설명해요."
+    }
+  ],
+  "concepts": [
+    "structure-load",
+    "triangle-rigidity",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "운동과 에너지",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "[4과01-01] 물체를 밀거나 당길 때 나타나는 현상 관찰과 연계(2차 자료로 확인, 원문 확인 필요). 구조는 심화 내용."
+      }
+    }
+  ],
+  "prerequisites": [
+    "making/stable-tower-01"
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-shape-material",
+      "belief": {
+        "ko": "재료가 단단해서 튼튼한 것이다."
+      },
+      "correction": {
+        "ko": "모양이 중요하다. 핀 하나로 이은 이음새는 돌 수 있어, 삼각형으로 묶지 않으면 구조가 접히거나 찌그러진다."
+      }
+    },
+    {
+      "id": "mc-heavy-strong",
+      "belief": {
+        "ko": "두꺼운 재료를 많이 쓸수록 무조건 튼튼하다."
+      },
+      "correction": {
+        "ko": "같은 재료라도 삼각형으로 묶어야 무게를 받아도 모양이 변하지 않는다. 재료의 양보다 연결 모양이 중요하다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "group",
+    "parts": [
+      {
+        "partId": "beam-9",
+        "qty": 2
+      },
+      {
+        "partId": "beam-7",
+        "qty": 1
+      },
+      {
+        "partId": "beam-11",
+        "qty": 2
+      },
+      {
+        "partId": "pin",
+        "qty": 2
+      },
+      {
+        "partId": "pin-long",
+        "qty": 2
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "같은 높이의 책 더미"
+        },
+        "qty": "2개"
+      },
+      {
+        "name": {
+          "ko": "종이컵과 실(무게 매달기)"
+        },
+        "qty": "1세트"
+      },
+      {
+        "name": {
+          "ko": "100원 동전"
+        },
+        "qty": "10개"
+      },
+      {
+        "name": {
+          "ko": "자"
+        },
+        "qty": "1개"
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "동전을 넣을 때 다리 밑에 손을 넣지 않아요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "화면은 다리 옆면 뼈대 1개를 보여 줍니다. 실제로는 모둠이 같은 뼈대를 2개 만들고, 아래 빔 가운데 구멍(5번)끼리 축 2개로 이어 다리를 세웁니다. 이때는 위 부품 수의 2배와 축 2개가 필요합니다."
+      }
+    },
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "뼈대는 킹포스트 트러스입니다. 아래 빔 2개(가로 16칸), 가운데 기둥 1개(6칸), 비스듬한 빔 2개(10칸)로 6-8-10 직각삼각형 2개를 만듭니다. 한 핀에는 부품이 최대 3개만 겹칩니다."
+      }
+    },
+    {
+      "kind": "timing",
+      "text": {
+        "ko": "40분 수업이면 관찰 단계를 건너뛰고, 실험은 평평한 다리와 세모 다리 비교만 합니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "다리는 어떻게 버틸까?",
+      "durationMin": 4,
+      "hook": "트럭이 지나가도 다리는 무너지지 않아요. 다리 옆면을 보면 어떤 모양이 보이나요?",
+      "showKeyQuestion": true,
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "철교나 육교 사진을 떠올리게 합니다(사진 자료는 추후 추가). 세모 모양이 나오면 흔들흔들 네모 수업과 연결합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-bridges",
+      "kind": "observe",
+      "title": "부품 살펴보기",
+      "durationMin": 5,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "beam-9",
+          "beam-7",
+          "beam-11",
+          "pin",
+          "pin-long"
+        ]
+      },
+      "prompts": [
+        "빔 두 개를 핀 하나로 이어서 가운데를 눌러 보세요. 어떻게 되나요?",
+        "흔들흔들 네모 수업에서 대각선 막대를 넣었을 때를 떠올려 봐요."
+      ],
+      "prediction": {
+        "question": "평평한 다리와 세모 뼈대 다리 중 어느 쪽이 가운데를 눌러도 모양을 지킬까요?",
+        "choices": [
+          {
+            "id": "flat",
+            "text": "평평한 다리"
+          },
+          {
+            "id": "truss",
+            "text": "세모 뼈대 다리"
+          },
+          {
+            "id": "same",
+            "text": "똑같아요"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "아래 빔 잇기",
+      "durationMin": 4,
+      "instruction": "긴 빔(구멍 9개) 2개를 한 줄로 놓고, 맞닿는 끝 구멍을 긴 핀으로 이어요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "chord-left",
+            "partId": "beam-9"
+          },
+          {
+            "instanceId": "chord-right",
+            "partId": "beam-9"
+          },
+          {
+            "instanceId": "pin-mid",
+            "partId": "pin-long"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-mid",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "chord-left",
+              "portId": "hole-9"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-mid",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "chord-right",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "왼쪽 빔의 9번 구멍과 오른쪽 빔의 1번 구멍을 겹쳐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "긴 핀은 나중에 기둥도 끼울 수 있게 길게 남겨 둬요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "가운데 기둥 세우기",
+      "durationMin": 3,
+      "instruction": "짧은 빔(구멍 7개)의 1번 구멍을 가운데 긴 핀에 끼우고 위로 세워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "king-post",
+            "partId": "beam-7"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-mid",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "king-post",
+              "portId": "hole-1"
+            },
+            "axialOffset": 2,
+            "orient": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "기둥은 아래 빔과 직각이 되게 세워요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "꼭대기 핀",
+      "durationMin": 3,
+      "instruction": "기둥 꼭대기 구멍(7번)에 긴 핀을 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "pin-top",
+            "partId": "pin-long"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-top",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "king-post",
+              "portId": "hole-7"
+            },
+            "axialOffset": 2
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "이 핀에 비스듬한 빔 2개가 걸려요. 길게 남겨 둬요."
+        }
+      ]
+    },
+    {
+      "id": "build-04",
+      "kind": "assemble",
+      "title": "양 끝 핀",
+      "durationMin": 3,
+      "instruction": "아래 빔의 양쪽 맨 끝 구멍에 핀을 하나씩 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "pin-left",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-right",
+            "partId": "pin"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-left",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "chord-left",
+              "portId": "hole-1"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-right",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "chord-right",
+              "portId": "hole-9"
+            },
+            "axialOffset": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "왼쪽 빔의 1번 구멍, 오른쪽 빔의 9번 구멍이에요."
+        }
+      ]
+    },
+    {
+      "id": "build-05",
+      "kind": "assemble",
+      "title": "왼쪽 비스듬한 빔",
+      "durationMin": 4,
+      "instruction": "가장 긴 빔(구멍 11개)의 한쪽 끝을 왼쪽 끝 핀에, 다른 쪽 끝을 꼭대기 핀에 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "rafter-left",
+            "partId": "beam-11"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-left",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "rafter-left",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-top",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "rafter-left",
+              "portId": "hole-11"
+            },
+            "axialOffset": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "빔을 비스듬히 기울이면 두 핀에 딱 맞아요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "아래 6칸, 옆 8칸, 비스듬히 10칸이라 구멍이 정확히 맞아요."
+        }
+      ]
+    },
+    {
+      "id": "build-06",
+      "kind": "assemble",
+      "title": "오른쪽 비스듬한 빔",
+      "durationMin": 3,
+      "instruction": "가장 긴 빔 하나를 더 꺼내 오른쪽 끝 핀과 꼭대기 핀에 끼워요. 세모 2개가 생겼나요?",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "rafter-right",
+            "partId": "beam-11"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-right",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "rafter-right",
+              "portId": "hole-1"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-top",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "rafter-right",
+              "portId": "hole-11"
+            },
+            "axialOffset": 0
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "왼쪽과 똑같이, 거울에 비친 모양으로 끼워요."
+        }
+      ]
+    },
+    {
+      "id": "exp-bridge",
+      "kind": "experiment",
+      "title": "가운데를 눌러 보기",
+      "durationMin": 15,
+      "question": "평평한 다리와 세모 뼈대 다리의 가운데를 누르면 어떻게 될까요?",
+      "setupInstruction": "다리 양 끝을 책 더미 두 개 위에 걸쳐 놓아요. 가운데 아래 핀에 종이컵을 매달아요.",
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-bridge",
+            "label": "다리 모양",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "flat",
+                "label": "평평한 다리(빔과 핀만)"
+              },
+              {
+                "id": "truss",
+                "label": "세모 뼈대 다리"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-shape",
+            "label": "가운데를 누를 때 모양",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "changes",
+                "label": "접히거나 찌그러져요"
+              },
+              {
+                "id": "stays",
+                "label": "모양을 지켜요"
+              }
+            ],
+            "simOutput": {
+              "key": "frameShape"
+            }
+          },
+          {
+            "id": "dv-sag",
+            "label": "가운데에 무게를 매달 때",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "sags",
+                "label": "아래로 처져요"
+              },
+              {
+                "id": "holds",
+                "label": "버텨요"
+              }
+            ],
+            "simOutput": {
+              "key": "underLoad"
+            }
+          },
+          {
+            "id": "dv-coins",
+            "label": "컵에 넣은 동전 수(가운데가 1cm 내려갈 때까지)",
+            "kind": "count",
+            "unit": "개"
+          }
+        ],
+        "controlled": [
+          "책 더미 사이 간격을 같게 해요.",
+          "컵은 늘 가운데 아래 핀에 매달아요.",
+          "같은 동전을 하나씩 넣어요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "a",
+          "label": "평평한 다리",
+          "setup": {
+            "iv-bridge": "flat"
+          },
+          "instruction": "비스듬한 빔 2개, 기둥, 꼭대기 핀을 빼고 평평한 다리로 만들어 동전을 넣어 보세요.",
+          "setupGoal": {
+            "removeParts": [
+              "rafter-left",
+              "rafter-right",
+              "king-post",
+              "pin-top"
+            ],
+            "addParts": [],
+            "connections": [],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-shape",
+              "value": "changes",
+              "description": "가운데 핀에서 꺾이며 아래로 접혀요."
+            },
+            {
+              "variableId": "dv-sag",
+              "value": "sags",
+              "description": "가운데가 아래로 처져요."
+            },
+            {
+              "variableId": "dv-coins",
+              "description": "동전을 거의 넣지 못하고 처져요."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "세모 뼈대 다리",
+          "setup": {
+            "iv-bridge": "truss"
+          },
+          "instruction": "세모 뼈대를 다시 끼우고 똑같이 동전을 넣어 보세요.",
+          "expected": [
+            {
+              "variableId": "dv-shape",
+              "value": "stays",
+              "description": "세모 2개가 모양을 지켜요."
+            },
+            {
+              "variableId": "dv-sag",
+              "value": "holds",
+              "description": "가운데에 무게를 매달아도 버텨요."
+            },
+            {
+              "variableId": "dv-coins",
+              "description": "평평한 다리보다 훨씬 많이 넣을 수 있어요."
+            }
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "frame-rigidity",
+        "params": {
+          "fixed": "chord-left",
+          "push": "gentle",
+          "load": 1,
+          "supportType": "resting"
+        }
+      },
+      "realVsSimNote": "진짜 다리는 핀이 조금 헐거워서 세모 다리도 살짝 내려가요. 그래도 평평한 다리처럼 접히지는 않아요.",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "동전은 한 번에 하나씩 넣고, 다리 가운데 높이를 자로 확인해요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "평평한 다리는 가운데 핀이 경첩처럼 꺾여요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "요약: 평평한 다리는 가운데가 접혀 처지고, 세모 뼈대 다리는 모양을 지켜 버팀."
+          }
+        },
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "평평한 다리(빔 2개를 핀 하나로 이어 책 위에 올림)는 가운데 핀이 돌 수 있어 무게를 받으면 접힙니다. 세모 뼈대(킹포스트 트러스)는 삼각형으로 묶여 모양이 정해져 있습니다. 동전 개수는 실제 키트로 측정해 기록하며, 정해진 정답 수는 없습니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"빔을 더 두꺼운 것으로 바꾸면 평평한 다리도 버틸까?\"라고 묻습니다. 핀 이음새가 돌기 때문에 여전히 접힌다는 것을 확인합니다."
+          },
+          "misconceptionId": "mc-shape-material"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "세모 뼈대가 하는 일",
+      "durationMin": 7,
+      "body": [
+        "다리 위에 올라간 무게는 다리를 아래로 눌러요. 이것을 하중이라고 해요.",
+        "빔을 핀 하나로만 이으면 이음새가 돌 수 있어요. 그래서 평평한 다리는 가운데가 꺾여 접혀요.",
+        "비스듬한 빔과 기둥을 넣으면 세모 2개가 생겨요. 세모는 막대 길이가 그대로면 모양이 바뀌지 않아요.",
+        "가운데에 무게를 매달면 비스듬한 빔은 눌리고, 기둥과 아래 빔은 당겨져요. 빔들이 누르는 힘과 당기는 힘을 나누어 받아서 다리가 버텨요."
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "하중"
+          },
+          "definition": "구조물을 누르는 무게"
+        },
+        {
+          "term": {
+            "ko": "트러스"
+          },
+          "definition": "막대를 세모 모양으로 이어 만든 튼튼한 뼈대"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-shape-material",
+        "mc-heavy-strong",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "철교와 육교의 옆면 뼈대"
+        },
+        {
+          "text": "집 지붕을 받치는 세모 뼈대"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 5,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "빔 2개를 핀 하나로 이은 평평한 다리의 가운데를 누르면 어떻게 될까요?",
+          "choices": [
+            {
+              "id": "fold",
+              "text": "가운데에서 꺾여 접혀요"
+            },
+            {
+              "id": "stay",
+              "text": "그대로 버텨요"
+            },
+            {
+              "id": "rise",
+              "text": "위로 솟아요"
+            }
+          ],
+          "answer": [
+            "fold"
+          ],
+          "feedback": {
+            "correct": "맞아요! 핀 이음새가 돌아서 접혀요.",
+            "incorrect": "실험 a에서 평평한 다리가 어떻게 되었는지 떠올려 봐요."
+          },
+          "misconceptionId": "mc-shape-material"
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "다리를 튼튼하게 하려면 막대를 세모 모양으로 이으면 좋아요.",
+          "answer": true,
+          "feedback": {
+            "correct": "맞아요! 세모는 모양이 바뀌지 않아서 튼튼해요.",
+            "incorrect": "세모 뼈대 다리에 동전을 넣었을 때를 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "다리 가운데에 무게를 매달면 비스듬한 빔은 어떤 힘을 받을까요?",
+          "choices": [
+            {
+              "id": "push",
+              "text": "누르는 힘"
+            },
+            {
+              "id": "pull",
+              "text": "당기는 힘"
+            },
+            {
+              "id": "none",
+              "text": "아무 힘도 받지 않아요"
+            }
+          ],
+          "answer": [
+            "push"
+          ],
+          "feedback": {
+            "correct": "맞아요! 비스듬한 빔은 양쪽에서 눌려요.",
+            "incorrect": "무게가 꼭대기를 아래로 끌어당기면 비스듬한 빔은 어떻게 될지 생각해 봐요."
+          },
+          "explanation": "기둥과 아래 빔은 당겨져요. 기둥은 가운데를 매달아 주고, 아래 빔은 양 끝이 벌어지지 않게 잡아 줘요."
+        },
+        {
+          "id": "q4",
+          "type": "ordering",
+          "prompt": "다리를 만든 순서대로 놓아 보세요.",
+          "items": [
+            {
+              "id": "rafters",
+              "text": "비스듬한 빔 끼우기"
+            },
+            {
+              "id": "chord",
+              "text": "아래 빔 잇기"
+            },
+            {
+              "id": "post",
+              "text": "가운데 기둥 세우기"
+            }
+          ],
+          "answer": [
+            "chord",
+            "post",
+            "rafters"
+          ],
+          "feedback": {
+            "correct": "잘했어요!",
+            "incorrect": "아래 빔부터 차례대로 떠올려 봐요."
+          }
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 4,
+      "takeaways": [
+        "다리 위의 무게(하중)는 다리를 아래로 눌러요.",
+        "핀으로만 이은 평평한 다리는 가운데가 접혀요.",
+        "세모 뼈대는 모양을 지켜서 다리를 튼튼하게 해요."
+      ],
+      "reflection": "우리 동네 다리나 육교에서 세모 모양을 찾을 수 있을까요?",
+      "homeConnection": "지붕이나 다리 사진에서 세모 뼈대를 찾아보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/gear-spinner-01"
+    }
+  ]
+}

@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": 1,
+  "id": "making/stable-tower-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "published",
+  "updatedAt": "2026-12-10",
+  "title": "흔들흔들 네모, 튼튼한 세모",
+  "keyQuestion": "어떻게 하면 네모 틀이 찌그러지지 않을까요?",
+  "summary": {
+    "g1-2": "막대로 네모 틀을 만들어 밀어 보고, 대각선 막대를 넣으면 튼튼해지는 것을 알아봐요.",
+    "all": "막대로 네모 틀을 만들어 밀어 보고, 대각선 막대로 삼각형을 만들면 모양이 변하지 않는 까닭을 알아봐요."
+  },
+  "gradeBands": [
+    "g1-2",
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-push": 18,
+        "explain": 7,
+        "wrap": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "네모 틀은 밀면 모양이 바뀌고, 대각선 막대를 넣으면 바뀌지 않는 것을 관찰해요."
+    },
+    {
+      "id": "o2",
+      "text": "대각선 막대를 넣으면 네모 안에 세모가 2개 생기는 것을 말할 수 있어요."
+    },
+    {
+      "id": "o3",
+      "bands": [
+        "g3-4"
+      ],
+      "text": "세 변의 길이가 정해진 삼각형은 모양이 하나로 정해져서 튼튼하다는 것을 설명해요."
+    }
+  ],
+  "concepts": [
+    "shape-stability",
+    "triangle-rigidity",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "주변 물건의 모양 관찰·탐구. 성취기준 코드 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "즐거운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "만들기 활동."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "구조와 모양(심화). 성취기준 코드 확인 필요."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-shape-material",
+      "belief": {
+        "ko": "재료(플라스틱)가 단단해서 튼튼한 것이다."
+      },
+      "correction": {
+        "ko": "모양이 중요하다. 핀 하나로 이은 모서리는 돌 수 있어 네모는 찌그러지지만, 세 변의 길이가 정해진 삼각형은 모양이 하나로 정해져 변하지 않는다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "pair",
+    "parts": [
+      {
+        "partId": "beam-9",
+        "qty": 2
+      },
+      {
+        "partId": "beam-7",
+        "qty": 2
+      },
+      {
+        "partId": "beam-11",
+        "qty": 1
+      },
+      {
+        "partId": "pin",
+        "qty": 2
+      },
+      {
+        "partId": "pin-long",
+        "qty": 2
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "틀을 너무 세게 누르면 핀이 빠져 튈 수 있어요. 살짝 밀어요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "가로 8칸(9구멍 빔)·세로 6칸(7구멍 빔)·대각선 10칸(11구멍 빔)으로 6-8-10 직각삼각형이 되어 대각선이 구멍에 정확히 맞습니다. 정사각형 틀은 대각선이 구멍에 맞지 않으니 쓰지 않습니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "가로 빔은 아래층, 세로 빔은 위층에 겹칩니다. 왼쪽 아래와 오른쪽 위 모서리에만 긴 핀을 써서 대각선이 세 번째 층에 올라가게 합니다."
+      }
+    },
+    {
+      "kind": "materials",
+      "bands": [
+        "g3-4"
+      ],
+      "text": {
+        "ko": "확장 실험 c를 실제로 만들려면 긴 핀 2개와 가장 긴 막대(구멍 11개) 1개가 더 필요합니다. 부품이 없으면 화면으로만 확인합니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "실제 키트는 책상 위에 눕혀서 만들지만, 화면은 틀을 세워 앞에서 본 모습으로 보여 줍니다. 학생에게 \"화면은 책상 위 틀을 세워서 보여 주는 거예요\"라고 한 번 말해 줍니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "튼튼한 모양을 찾아라",
+      "durationMin": 3,
+      "hook": {
+        "g1-2": "송전탑을 본 적 있나요? 어떤 모양이 많이 보이나요?",
+        "all": "송전탑이나 철교를 떠올려 보세요. 어떤 모양이 많이 보이나요?"
+      },
+      "showKeyQuestion": true,
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "정답을 말하지 않습니다. \"세모가 보여요\"가 나오면 \"왜 세모로 만들었을까?\"로 넘깁니다. (송전탑 사진은 추후 미디어로 추가 예정)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-parts",
+      "kind": "observe",
+      "title": "부품 살펴보기",
+      "durationMin": 4,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "beam-9",
+          "beam-7",
+          "beam-11",
+          "pin",
+          "pin-long"
+        ]
+      },
+      "prompts": [
+        "막대에는 구멍이 줄지어 있어요. 구멍이 몇 개인지 세어 볼까요?",
+        "핀으로 막대 2개를 이어 보세요. 막대가 빙글 돌아가나요?"
+      ],
+      "prediction": {
+        "question": "네모 틀과 세모가 들어간 틀 중에서 어느 것이 더 튼튼할까요?",
+        "choices": [
+          {
+            "id": "square",
+            "text": "네모 틀"
+          },
+          {
+            "id": "triangle",
+            "text": "세모가 들어간 틀"
+          },
+          {
+            "id": "same",
+            "text": "똑같아요"
+          }
+        ]
+      },
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "손을 들어 예상을 고르게 하고 화면에서 수를 셉니다. 예상에는 맞고 틀림이 없습니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "아래 막대 놓기",
+      "durationMin": 2,
+      "instruction": "긴 막대(구멍 9개) 1개를 책상 위에 눕혀 놓아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "bottom",
+            "partId": "beam-9"
+          }
+        ],
+        "connections": [],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "구멍을 하나씩 손가락으로 세어 보세요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "differentiation",
+          "bands": [
+            "g1-2"
+          ],
+          "text": {
+            "ko": "1학년은 build-01~04를 선생님 화면을 따라 한 단계씩 함께 합니다. 먼저 끝낸 친구가 옆 모둠을 돕게 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "왼쪽 막대 잇기",
+      "durationMin": 3,
+      "instruction": "짧은 막대(구멍 7개)를 긴 막대 왼쪽 끝 구멍에 겹쳐요. 긴 핀으로 꾹 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "left",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "pin-bl",
+            "partId": "pin-long"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-bl",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bottom",
+              "portId": "hole-1"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-bl",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "left",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1,
+            "orient": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "막대 끝 구멍끼리 겹쳐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "긴 핀은 위로 조금 튀어나와도 괜찮아요."
+        }
+      ],
+      "commonErrors": [
+        {
+          "text": "끝이 아닌 구멍에 꽂았어요.",
+          "fix": "맨 끝 구멍인지 다시 세어 봐요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "오른쪽 막대 잇기",
+      "durationMin": 2,
+      "instruction": "짧은 막대 1개를 더 꺼내요. 긴 막대 오른쪽 끝 구멍에 겹치고 핀으로 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "right",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "pin-br",
+            "partId": "pin"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-br",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bottom",
+              "portId": "hole-9"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-br",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "right",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1,
+            "orient": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "두 짧은 막대가 같은 쪽을 보게 놓아요."
+        }
+      ]
+    },
+    {
+      "id": "build-04",
+      "kind": "assemble",
+      "title": "네모 완성하기",
+      "durationMin": 3,
+      "instruction": {
+        "g1-2": "남은 긴 막대로 위쪽을 이어요. 왼쪽은 핀, 오른쪽은 긴 핀으로 꽂아요.",
+        "all": "남은 긴 막대를 짧은 막대 두 개의 위쪽 끝에 이어요. 왼쪽 위는 핀, 오른쪽 위는 긴 핀으로 꽂아요."
+      },
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "top",
+            "partId": "beam-9"
+          },
+          {
+            "instanceId": "pin-tl",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-tr",
+            "partId": "pin-long"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-tl",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "top",
+              "portId": "hole-1"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-tl",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "left",
+              "portId": "hole-7"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-tr",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "top",
+              "portId": "hole-9"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-tr",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "right",
+              "portId": "hole-7"
+            },
+            "axialOffset": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "긴 막대를 짧은 막대 아래에 넣어요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "긴 핀은 오른쪽 위에 꽂아요."
+        }
+      ],
+      "commonErrors": [
+        {
+          "text": "긴 핀을 다른 모서리에 꽂았어요.",
+          "fix": "긴 핀은 왼쪽 아래와 오른쪽 위에 있어야 해요."
+        }
+      ]
+    },
+    {
+      "id": "exp-push",
+      "kind": "experiment",
+      "title": "밀어 보기 실험",
+      "durationMin": 9,
+      "question": "네모 틀의 모서리를 밀면 어떻게 될까요?",
+      "setupInstruction": "네모 틀을 책상 위에 눕혀 놓아요. 한 친구는 아래 긴 막대를 꾹 잡아요.",
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-diagonal",
+            "label": {
+              "g1-2": "대각선 막대(비스듬히 걸친 막대)",
+              "all": "대각선 막대"
+            },
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "none",
+                "label": "대각선 없음"
+              },
+              {
+                "id": "with",
+                "label": "대각선 있음"
+              },
+              {
+                "id": "with-other",
+                "label": "반대쪽 대각선"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-shape",
+            "label": "틀의 모양",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "changes",
+                "label": "모양이 바뀌어요"
+              },
+              {
+                "id": "stays",
+                "label": "모양이 그대로예요"
+              }
+            ],
+            "simOutput": {
+              "key": "frameShape"
+            }
+          }
+        ],
+        "controlled": [
+          "같은 틀로 해요.",
+          "오른쪽 위 모서리를 옆으로 살짝 밀어요.",
+          "미는 세기를 비슷하게 해요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "a",
+          "label": "대각선 없음",
+          "setup": {
+            "iv-diagonal": "none"
+          },
+          "instruction": "오른쪽 위 모서리를 손가락으로 옆으로 살짝 밀어 보세요. 모양이 어떻게 되나요?",
+          "expected": [
+            {
+              "variableId": "dv-shape",
+              "value": "changes",
+              "description": {
+                "g1-2": "네모가 비스듬하게 찌그러져요.",
+                "all": "네모가 평행사변형처럼 비스듬하게 찌그러져요."
+              }
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "대각선 있음",
+          "setup": {
+            "iv-diagonal": "with"
+          },
+          "instruction": {
+            "g1-2": "가장 긴 막대를 비스듬히 걸쳐요. 이것이 대각선 막대예요. 양 끝을 긴 핀에 끼우고 다시 밀어 봐요.",
+            "all": "가장 긴 막대(구멍 11개)를 대각선으로 놓고, 양쪽 끝 구멍을 튀어나온 긴 핀 2개에 끼워요. 그다음 똑같이 밀어 보세요."
+          },
+          "setupGoal": {
+            "addParts": [
+              {
+                "instanceId": "brace",
+                "partId": "beam-11"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "pin-bl",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "brace",
+                  "portId": "hole-1"
+                },
+                "axialOffset": 2
+              },
+              {
+                "a": {
+                  "instanceId": "pin-tr",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "brace",
+                  "portId": "hole-11"
+                },
+                "axialOffset": 2
+              }
+            ],
+            "highlight": [
+              "brace"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-shape",
+              "value": "stays",
+              "description": "밀어도 모양이 그대로예요."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "bands": [
+            "g3-4"
+          ],
+          "extension": true,
+          "label": "반대쪽 대각선",
+          "setup": {
+            "iv-diagonal": "with-other"
+          },
+          "instruction": "대각선을 왼쪽 위와 오른쪽 아래를 잇도록 바꾸면 어떻게 될까요? 어떤 핀이 필요한지 이야기하고 화면으로 확인해요.",
+          "expected": [
+            {
+              "variableId": "dv-shape",
+              "value": "stays",
+              "description": "어느 쪽 대각선이든 세모가 생기면 튼튼해요."
+            }
+          ],
+          "setupGoal": {
+            "removeParts": [
+              "pin-tl",
+              "pin-br"
+            ],
+            "addParts": [
+              {
+                "instanceId": "pin-br-long",
+                "partId": "pin-long"
+              },
+              {
+                "instanceId": "pin-tl-long",
+                "partId": "pin-long"
+              },
+              {
+                "instanceId": "brace-2",
+                "partId": "beam-11"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "pin-br-long",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "bottom",
+                  "portId": "hole-9"
+                },
+                "axialOffset": 0
+              },
+              {
+                "a": {
+                  "instanceId": "pin-br-long",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "right",
+                  "portId": "hole-1"
+                },
+                "axialOffset": 1
+              },
+              {
+                "a": {
+                  "instanceId": "pin-tl-long",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "top",
+                  "portId": "hole-1"
+                },
+                "axialOffset": 0
+              },
+              {
+                "a": {
+                  "instanceId": "pin-tl-long",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "left",
+                  "portId": "hole-7"
+                },
+                "axialOffset": 1
+              },
+              {
+                "a": {
+                  "instanceId": "pin-tl-long",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "brace-2",
+                  "portId": "hole-1"
+                },
+                "axialOffset": 2
+              },
+              {
+                "a": {
+                  "instanceId": "pin-br-long",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "brace-2",
+                  "portId": "hole-11"
+                },
+                "axialOffset": 2
+              }
+            ],
+            "highlight": [
+              "brace-2",
+              "pin-tl-long",
+              "pin-br-long"
+            ],
+            "camera": "front"
+          }
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "frame-rigidity",
+        "params": {
+          "fixed": "bottom",
+          "pushAt": "pin-tr",
+          "push": "gentle"
+        }
+      },
+      "realVsSimNote": {
+        "g1-2": "진짜 틀은 핀이 조금 헐거워서 살짝 흔들릴 수 있어요. 그래도 대각선이 없을 때보다 훨씬 덜 움직여요.",
+        "all": "진짜 틀은 핀이 조금 헐거워서 대각선이 있어도 살짝 흔들릴 수 있어요. 그래도 대각선이 없을 때보다 훨씬 덜 움직여요."
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "긴 핀이 튀어나온 곳이 두 군데 있어요. 찾아보세요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "가장 긴 막대의 맨 끝 구멍을 왼쪽 아래 긴 핀에 먼저 끼워요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "safety",
+          "text": {
+            "ko": "세게 누르면 핀이 빠질 수 있습니다. \"살짝\"을 강조합니다."
+          }
+        },
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "핀 1개로 이은 모서리는 돌 수 있는 관절입니다. 관절 4개인 사각형은 찌그러질 수 있고(자유도 1), 삼각형은 세 변이 정해지면 모양이 하나로 정해집니다(자유도 0)."
+          }
+        },
+        {
+          "kind": "timing",
+          "text": {
+            "ko": "'대각선 있음' 실험 앞의 대각선 조립(약 3분)이 이 시간에 포함됩니다. '반대쪽 대각선' 실험은 60분 수업이나 3–4학년용 토의 활동입니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "왜 세모가 튼튼할까요?",
+      "durationMin": 5,
+      "body": [
+        {
+          "g1-2": "네모 틀은 모서리가 빙글 돌 수 있어요. 그래서 밀면 모양이 바뀌어요.",
+          "g3-4": "핀 하나로 이은 모서리는 돌 수 있는 관절이에요. 관절이 4개인 사각형은 밀면 평행사변형처럼 찌그러져요."
+        },
+        {
+          "g1-2": "대각선 막대를 넣으면 네모가 세모 2개로 나뉘어요.",
+          "g3-4": "대각선 막대를 넣으면 사각형이 삼각형 2개로 나뉘어요."
+        },
+        {
+          "g1-2": "세모는 막대 길이가 그대로면 모양을 바꿀 수 없어요. 그래서 튼튼해요.",
+          "g3-4": "삼각형은 세 변의 길이가 정해지면 모양이 하나로 정해져요. 그래서 밀어도 모양이 변하지 않아요."
+        },
+        {
+          "g1-2": "그래서 탑이나 다리에 세모를 많이 써요.",
+          "g3-4": "그래서 송전탑, 철교, 지붕 뼈대처럼 튼튼해야 하는 곳에 삼각형을 많이 써요."
+        }
+      ],
+      "keyTerms": [
+        {
+          "bands": [
+            "g1-2"
+          ],
+          "term": {
+            "ko": "대각선 막대"
+          },
+          "definition": "네모의 한 모서리에서 반대쪽 모서리까지 비스듬히 걸친 막대"
+        },
+        {
+          "bands": [
+            "g3-4"
+          ],
+          "term": {
+            "ko": "대각선"
+          },
+          "definition": "사각형에서 마주 보는 두 꼭짓점을 잇는 선"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-shape-material",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "송전탑"
+        },
+        {
+          "text": {
+            "g1-2": "철로 만든 다리",
+            "all": "철교(트러스 다리)"
+          }
+        },
+        {
+          "text": "자전거 뼈대"
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "bands": [
+            "g1-2"
+          ],
+          "text": {
+            "ko": "'대각선'은 4학년 수학 용어입니다. 1–2학년에게는 '한 모서리에서 반대쪽 모서리까지 비스듬히 걸친 막대'를 손으로 가리키며 '대각선 막대'라는 이름으로만 씁니다. 도형 용어로 정의하지 않습니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "misconceptionId": "mc-shape-material",
+          "text": {
+            "ko": "\"막대를 더 단단한 것으로 바꾸면 네모도 안 찌그러질까요?\"라고 묻습니다. 모서리가 여전히 돌기 때문에 찌그러진다는 것을 확인합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 5,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "손가락으로 밀었을 때 모양이 쉽게 바뀌는 틀은 무엇일까요?",
+          "choices": [
+            {
+              "id": "a",
+              "text": "대각선이 없는 네모 틀"
+            },
+            {
+              "id": "b",
+              "text": "대각선이 있는 네모 틀"
+            },
+            {
+              "id": "c",
+              "text": "세모 틀"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "feedback": {
+            "correct": "맞아요! 네모 틀은 모서리가 돌아가서 쉽게 찌그러져요.",
+            "incorrect": "다시 생각해 봐요. 대각선이 없는 네모 틀을 밀었을 때 어떻게 되었나요?"
+          },
+          "misconceptionId": "mc-shape-material"
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "네모 틀에 대각선 막대를 하나 넣으면 더 튼튼해져요.",
+          "answer": true,
+          "feedback": {
+            "correct": "맞아요! 대각선이 세모를 만들어서 튼튼해졌어요.",
+            "incorrect": "실험에서 대각선을 넣고 밀었을 때를 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "대각선 막대를 넣었더니 네모 틀 안에 어떤 모양이 생겼나요?",
+          "choices": [
+            {
+              "id": "tri2",
+              "text": "세모 2개"
+            },
+            {
+              "id": "circle",
+              "text": "동그라미"
+            },
+            {
+              "id": "sq2",
+              "text": "작은 네모 2개"
+            }
+          ],
+          "answer": [
+            "tri2"
+          ],
+          "feedback": {
+            "correct": "맞아요! 세모 2개가 생겼어요.",
+            "incorrect": "대각선이 네모를 어떻게 나누었는지 화면에서 다시 봐요."
+          }
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": true,
+          "prompt": "세모 모양을 써서 튼튼하게 만든 것을 모두 골라 보세요.",
+          "choices": [
+            {
+              "id": "tower",
+              "text": "송전탑"
+            },
+            {
+              "id": "bridge",
+              "text": "철로 만든 다리"
+            },
+            {
+              "id": "bike",
+              "text": "자전거 뼈대"
+            },
+            {
+              "id": "plate",
+              "text": "동그란 접시"
+            }
+          ],
+          "answer": [
+            "tower",
+            "bridge",
+            "bike"
+          ],
+          "feedback": {
+            "correct": "잘 찾았어요! 튼튼해야 하는 곳에 세모가 숨어 있어요.",
+            "incorrect": "세모 모양이 보이는지 하나씩 살펴봐요.",
+            "perChoice": {
+              "plate": "접시는 동그란 모양이에요. 세모가 보이나요?"
+            }
+          }
+        },
+        {
+          "id": "q5",
+          "bands": [
+            "g3-4"
+          ],
+          "type": "ordering",
+          "prompt": "실험한 순서대로 놓아 보세요.",
+          "items": [
+            {
+              "id": "push2",
+              "text": "다시 밀어 보기"
+            },
+            {
+              "id": "build",
+              "text": "네모 틀 만들기"
+            },
+            {
+              "id": "brace",
+              "text": "대각선 막대 넣기"
+            },
+            {
+              "id": "push1",
+              "text": "네모 틀 밀어 보기"
+            }
+          ],
+          "answer": [
+            "build",
+            "push1",
+            "brace",
+            "push2"
+          ],
+          "feedback": {
+            "correct": "순서를 잘 기억했어요!",
+            "incorrect": "무엇을 먼저 했는지 실험 기록표를 다시 봐요."
+          }
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q4"
+      ],
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "q1·q4는 사진 고르기(imageSelect)로 바꿀 예정입니다. 사진이 준비되기 전까지는 글 보기로 진행합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 4,
+      "takeaways": [
+        "네모 틀은 밀면 모양이 바뀌어요.",
+        "대각선 막대를 넣으면 세모가 생겨서 튼튼해져요.",
+        "탑, 다리, 자전거에도 세모가 숨어 있어요."
+      ],
+      "reflection": "우리 교실에도 세모로 튼튼하게 만든 것이 있을까요?",
+      "homeConnection": "집에 가는 길에 세모가 숨어 있는 것을 하나 찾아보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/rolling-car-01"
+    }
+  ]
+}

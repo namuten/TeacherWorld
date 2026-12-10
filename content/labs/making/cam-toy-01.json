@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": 1,
+  "id": "making/cam-toy-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-09",
+  "title": "들썩들썩 캠 장난감",
+  "keyQuestion": "빙글빙글 도는 움직임을 위아래 움직임으로 바꾸려면 어떻게 할까요?",
+  "summary": "캠(구멍이 여러 개인 원판)과 안내 막대로 손잡이를 돌리면 막대가 위아래로 움직이는 장난감을 만들고, 캠을 끼우는 구멍에 따라 움직이는 높이를 비교해요.",
+  "gradeBands": [
+    "g5-6"
+  ],
+  "defaultMinutes": 60,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": [
+        "observe"
+      ],
+      "durationOverrides": {
+        "exp-offset": 10,
+        "explain": 5,
+        "quiz": 4,
+        "wrap": 3
+      }
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 80,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-offset": 25,
+        "explain": 10,
+        "wrap": 10
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "캠이 돌면 위에 얹힌 막대가 위아래로 움직이는 것을 관찰해요."
+    },
+    {
+      "id": "o2",
+      "text": "캠을 끼우는 구멍이 가운데에서 멀수록 막대가 더 높이 움직이는 것을 측정해요."
+    },
+    {
+      "id": "o3",
+      "text": "움직이는 높이가 가운데에서 떨어진 거리의 2배라는 규칙을 찾아요."
+    }
+  ],
+  "concepts": [
+    "cam-motion",
+    "measurement",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "5-6",
+      "subject": "실과",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "기계 장치·만들기 활동과 연계되는 심화 활동. 성취기준 코드 미확인."
+      }
+    }
+  ],
+  "prerequisites": [
+    "making/gear-spinner-01"
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-rotation-only",
+      "belief": {
+        "ko": "도는 물체는 도는 움직임만 만들 수 있다."
+      },
+      "correction": {
+        "ko": "캠처럼 중심에서 벗어나 도는 부품을 쓰면 도는 움직임을 위아래 움직임으로 바꿀 수 있다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "pair",
+    "parts": [
+      {
+        "partId": "beam-9",
+        "qty": 2
+      },
+      {
+        "partId": "beam-7",
+        "qty": 2
+      },
+      {
+        "partId": "pin",
+        "qty": 4
+      },
+      {
+        "partId": "pin-long",
+        "qty": 2
+      },
+      {
+        "partId": "axle-8",
+        "qty": 2
+      },
+      {
+        "partId": "cam-disc",
+        "qty": 1
+      },
+      {
+        "partId": "crank",
+        "qty": 1
+      },
+      {
+        "partId": "follower-guide",
+        "qty": 1
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "종이 인형(막대 꼭대기에 붙일 것)"
+        },
+        "qty": "1개"
+      },
+      {
+        "name": {
+          "ko": "자"
+        },
+        "qty": "1개"
+      },
+      {
+        "name": {
+          "ko": "셀로판테이프"
+        }
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "캠이 도는 곳에 손가락을 넣지 않아요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "뼈대는 아래·위 빔(구멍 9개)과 기둥 2개(구멍 7개)로 만든 네모입니다. 캠 축은 아래 빔 5번 구멍, 안내 막대는 위 빔 4·6번 구멍에 긴 핀으로 답니다. 막대(축)는 안내 막대의 가운데 홈에 세워 캠 위에 얹습니다. 실제 키트에서는 친구 한 명이 뼈대를 세워 잡아 줍니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "막대 꼭대기에 종이 인형을 붙이면 인형이 들썩들썩 움직입니다. 높이는 막대 옆에 자를 세워 가장 낮을 때와 가장 높을 때를 읽습니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "움직이는 장난감",
+      "durationMin": 4,
+      "hook": "손잡이를 돌리면 인형이 들썩들썩 뛰는 장난감이 있어요. 손잡이는 빙글빙글 도는데, 인형은 어떻게 위아래로 움직일까요?",
+      "showKeyQuestion": true
+    },
+    {
+      "id": "observe",
+      "kind": "observe",
+      "title": "캠 살펴보기",
+      "durationMin": 5,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "cam-disc",
+          "follower-guide"
+        ]
+      },
+      "prompts": [
+        "캠 원판의 구멍 3개를 찾아보세요. 가운데 구멍과 다른 구멍은 무엇이 다른가요?",
+        "가운데가 아닌 구멍에 연필을 끼우고 원판을 돌려 보세요. 원판의 가장자리가 어떻게 움직이나요?"
+      ],
+      "prediction": {
+        "question": "가운데 구멍에 캠을 끼우고 돌리면 위에 얹힌 막대는 어떻게 될까요?",
+        "choices": [
+          {
+            "id": "still",
+            "text": "움직이지 않아요"
+          },
+          {
+            "id": "up-down",
+            "text": "위아래로 움직여요"
+          },
+          {
+            "id": "spin",
+            "text": "함께 빙글빙글 돌아요"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "아래 빔과 기둥",
+      "durationMin": 3,
+      "instruction": "아래 빔(구멍 9개)의 양 끝 구멍에 핀을 꽂고, 짧은 빔(구멍 7개)을 하나씩 세워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "frame-bottom",
+            "partId": "beam-9"
+          },
+          {
+            "instanceId": "post-l",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "post-r",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "pin-bl",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-br",
+            "partId": "pin"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-bl",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "frame-bottom",
+              "portId": "hole-1"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-bl",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "post-l",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1,
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-br",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "frame-bottom",
+              "portId": "hole-9"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-br",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "post-r",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1,
+            "orient": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "두 기둥이 아래 빔과 직각이 되게 세워요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "위 빔 잇기",
+      "durationMin": 3,
+      "instruction": "두 기둥 꼭대기 구멍에 핀을 꽂고 위 빔(구멍 9개)을 이어 네모 뼈대를 만들어요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "frame-top",
+            "partId": "beam-9"
+          },
+          {
+            "instanceId": "pin-tl",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-tr",
+            "partId": "pin"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-tl",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "post-l",
+              "portId": "hole-7"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-tl",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "frame-top",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-tr",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "post-r",
+              "portId": "hole-7"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "pin-tr",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "frame-top",
+              "portId": "hole-9"
+            },
+            "axialOffset": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "위 빔의 1번과 9번 구멍이 기둥 꼭대기에 와요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "캠과 손잡이",
+      "durationMin": 4,
+      "instruction": "축에 손잡이를 끼워 아래 빔 5번 구멍에 꿰어요. 반대쪽 끝에 캠을 1칸 구멍으로 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "cam-axle",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "cam",
+            "partId": "cam-disc"
+          },
+          {
+            "instanceId": "handle",
+            "partId": "crank"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "cam-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "handle",
+              "portId": "hub"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "cam-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "frame-bottom",
+              "portId": "hole-5"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "cam-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "cam",
+              "portId": "hub-1"
+            },
+            "axialOffset": 4
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "손잡이는 뼈대 앞쪽, 캠은 뼈대 뒤쪽에 와요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "캠의 구멍 3개 중 가운데 구멍 바로 옆 구멍이에요."
+        }
+      ]
+    },
+    {
+      "id": "build-04",
+      "kind": "assemble",
+      "title": "안내 막대 달기",
+      "durationMin": 3,
+      "instruction": "위 빔의 4번과 6번 구멍에 긴 핀을 꽂고, 안내 막대의 양 끝 구멍을 끼워요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "guide",
+            "partId": "follower-guide"
+          },
+          {
+            "instanceId": "gp-1",
+            "partId": "pin-long"
+          },
+          {
+            "instanceId": "gp-2",
+            "partId": "pin-long"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "gp-1",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "frame-top",
+              "portId": "hole-4"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "gp-1",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "guide",
+              "portId": "hole-1"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "gp-2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "frame-top",
+              "portId": "hole-6"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "gp-2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "guide",
+              "portId": "hole-3"
+            },
+            "axialOffset": 1
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "안내 막대의 가운데 홈이 캠 바로 위에 와야 해요."
+        }
+      ]
+    },
+    {
+      "id": "build-05",
+      "kind": "assemble",
+      "title": "막대 세우기",
+      "durationMin": 3,
+      "instruction": "축 하나를 안내 막대의 가운데 홈에 위에서 꽂아 캠 위에 얹어요. 꼭대기에 종이 인형을 붙여요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "follower",
+            "partId": "axle-8"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "follower",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "guide",
+              "portId": "slot"
+            },
+            "axialOffset": 3
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "막대가 홈 안에서 부드럽게 위아래로 움직이는지 확인해요."
+        }
+      ],
+      "commonErrors": [
+        {
+          "text": "막대가 홈에 걸려 움직이지 않아요.",
+          "fix": "안내 막대가 기울어지지 않았는지, 막대가 캠 한가운데에 얹혔는지 확인해요."
+        }
+      ]
+    },
+    {
+      "id": "exp-offset",
+      "kind": "experiment",
+      "title": "캠 구멍 바꾸기",
+      "durationMin": 15,
+      "question": "캠을 끼우는 구멍이 가운데에서 멀어지면 막대가 움직이는 높이는 어떻게 될까요?",
+      "setupInstruction": "손잡이를 천천히 1바퀴 돌리며 막대 꼭대기가 가장 낮을 때와 가장 높을 때의 높이를 자로 재요.",
+      "prediction": {
+        "question": "캠을 2칸 구멍에 끼우면 1칸 구멍일 때보다 막대가 어떻게 움직일까요?",
+        "choices": [
+          {
+            "id": "more",
+            "text": "더 높이 움직여요"
+          },
+          {
+            "id": "less",
+            "text": "덜 움직여요"
+          },
+          {
+            "id": "same",
+            "text": "똑같아요"
+          }
+        ]
+      },
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-offset",
+            "label": "캠을 끼운 구멍",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "hub-0",
+                "label": "가운데 구멍"
+              },
+              {
+                "id": "hub-1",
+                "label": "1칸 구멍"
+              },
+              {
+                "id": "hub-2",
+                "label": "2칸 구멍"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-motion",
+            "label": "막대의 움직임",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "still",
+                "label": "움직이지 않아요"
+              },
+              {
+                "id": "up-down",
+                "label": "위아래로 움직여요"
+              }
+            ],
+            "simOutput": {
+              "key": "motion"
+            }
+          },
+          {
+            "id": "dv-travel",
+            "label": "막대가 움직인 높이(가장 높을 때 − 가장 낮을 때)",
+            "kind": "number",
+            "unit": "칸",
+            "simOutput": {
+              "key": "travel"
+            }
+          }
+        ],
+        "controlled": [
+          "같은 캠과 같은 막대를 써요.",
+          "손잡이를 천천히 1바퀴 돌려요.",
+          "자를 같은 자리에 세워 재요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "a",
+          "label": "가운데",
+          "setup": {
+            "iv-offset": "hub-0"
+          },
+          "instruction": "캠을 빼서 가운데 구멍으로 다시 끼우고 돌려 보세요.",
+          "setupGoal": {
+            "removeParts": [
+              "cam"
+            ],
+            "addParts": [
+              {
+                "instanceId": "cam-0",
+                "partId": "cam-disc"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "cam-axle",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "cam-0",
+                  "portId": "hub-0"
+                },
+                "axialOffset": 4
+              }
+            ],
+            "highlight": [
+              "cam-0"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-motion",
+              "value": "still",
+              "description": "막대가 움직이지 않아요."
+            },
+            {
+              "variableId": "dv-travel",
+              "value": 0,
+              "tolerance": 0,
+              "description": "0칸이에요."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "1칸",
+          "setup": {
+            "iv-offset": "hub-1"
+          },
+          "instruction": "1칸 구멍에 끼운 채로 돌려 보세요.",
+          "expected": [
+            {
+              "variableId": "dv-motion",
+              "value": "up-down",
+              "description": "막대가 위아래로 움직여요."
+            },
+            {
+              "variableId": "dv-travel",
+              "value": 2,
+              "tolerance": 0,
+              "description": "2칸 움직여요."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "label": "2칸",
+          "setup": {
+            "iv-offset": "hub-2"
+          },
+          "instruction": "캠을 빼서 2칸 구멍으로 다시 끼우고 돌려 보세요.",
+          "setupGoal": {
+            "removeParts": [
+              "cam"
+            ],
+            "addParts": [
+              {
+                "instanceId": "cam-2",
+                "partId": "cam-disc"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "cam-axle",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "cam-2",
+                  "portId": "hub-2"
+                },
+                "axialOffset": 4
+              }
+            ],
+            "highlight": [
+              "cam-2"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-motion",
+              "value": "up-down",
+              "description": "막대가 더 높이 위아래로 움직여요."
+            },
+            {
+              "variableId": "dv-travel",
+              "value": 4,
+              "tolerance": 0,
+              "description": "4칸 움직여요."
+            }
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "cam-follower",
+        "params": {
+          "cam": "cam",
+          "follower": "follower",
+          "rpm": 30
+        },
+        "trialParams": {
+          "a": {
+            "cam": "cam-0"
+          },
+          "c": {
+            "cam": "cam-2"
+          }
+        }
+      },
+      "realVsSimNote": "진짜 막대는 안내 막대의 홈에 조금 걸리거나, 캠이 빨리 돌면 캠에서 살짝 떨어질 수 있어요. 그래서 천천히 돌리며 재요.",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "막대 꼭대기 옆에 자를 세우고, 가장 낮을 때의 눈금부터 읽어요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "캠이 끼워진 구멍이 가운데에서 몇 칸 떨어져 있는지와 막대가 움직인 칸 수를 비교해 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "요약: 움직이는 높이 = 떨어진 거리 × 2 → 0 / 2 / 4칸. 1바퀴에 한 번 오르내림."
+          }
+        },
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "둥근 캠을 가운데에서 e만큼 벗어난 구멍에 끼우면 캠의 가장자리는 축에서 (2.5 − e)부터 (2.5 + e)까지 오르내립니다. 그래서 평평한 막대가 움직이는 높이는 2e입니다: 가운데 0칸, 1칸 구멍 2칸, 2칸 구멍 4칸. 축이 1바퀴 돌 때 막대는 한 번 올라갔다 내려옵니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"도는 것은 도는 움직임만 만든다\"는 생각은 '1칸' 실험에서 손잡이(돌기)와 막대(위아래)를 함께 가리키며 바로잡습니다."
+          },
+          "misconceptionId": "mc-rotation-only"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "캠이 하는 일",
+      "durationMin": 7,
+      "body": [
+        "캠은 축에 끼워져 함께 도는 부품이에요. 캠 위에 얹힌 막대는 캠의 가장자리를 따라 위아래로 움직여요.",
+        "캠을 가운데 구멍에 끼우면 가장자리가 축에서 늘 같은 거리에 있어요. 그래서 막대가 움직이지 않아요.",
+        "가운데가 아닌 구멍에 끼우면 캠이 돌 때 가장자리가 축에 가까워졌다 멀어졌다 해요. 그래서 막대가 오르내려요.",
+        "가운데에서 떨어진 거리의 2배만큼 막대가 움직여요. 1칸 구멍이면 2칸, 2칸 구멍이면 4칸이에요.",
+        "이렇게 캠은 도는 움직임을 위아래 움직임으로 바꿔 줘요."
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "캠"
+          },
+          "definition": "축과 함께 돌면서 닿아 있는 물체를 밀어 올렸다 내렸다 하는 부품"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-rotation-only",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "손잡이를 돌리면 움직이는 나무 인형 장난감(오토마타)"
+        },
+        {
+          "text": "자동차 엔진 속 밸브를 여닫는 캠"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 6,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "trueFalse",
+          "prompt": "캠을 가운데 구멍에 끼우면 막대가 위아래로 움직이지 않아요.",
+          "answer": true,
+          "feedback": {
+            "correct": "맞아요! 가장자리가 축에서 늘 같은 거리라서 막대가 움직이지 않아요.",
+            "incorrect": "'가운데' 실험에서 가운데 구멍일 때 막대가 어떻게 되었는지 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "캠을 1칸 구멍에 끼웠어요. 막대는 몇 칸 움직일까요?",
+          "choices": [
+            {
+              "id": "one",
+              "text": "1칸"
+            },
+            {
+              "id": "two",
+              "text": "2칸"
+            },
+            {
+              "id": "four",
+              "text": "4칸"
+            }
+          ],
+          "answer": [
+            "two"
+          ],
+          "feedback": {
+            "correct": "맞아요! 떨어진 거리의 2배예요.",
+            "incorrect": "기록표에서 1칸 구멍일 때의 높이를 확인해 봐요."
+          }
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "막대가 6칸 움직이게 하려면 캠의 구멍이 가운데에서 몇 칸 떨어져 있어야 할까요?",
+          "choices": [
+            {
+              "id": "two",
+              "text": "2칸"
+            },
+            {
+              "id": "three",
+              "text": "3칸"
+            },
+            {
+              "id": "six",
+              "text": "6칸"
+            }
+          ],
+          "answer": [
+            "three"
+          ],
+          "feedback": {
+            "correct": "맞아요! 3칸 × 2 = 6칸이에요.",
+            "incorrect": "움직이는 높이는 떨어진 거리의 2배예요."
+          }
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "손잡이를 1바퀴 돌리면 막대는 몇 번 올라갔다 내려올까요?",
+          "choices": [
+            {
+              "id": "one",
+              "text": "1번"
+            },
+            {
+              "id": "two",
+              "text": "2번"
+            },
+            {
+              "id": "zero",
+              "text": "0번"
+            }
+          ],
+          "answer": [
+            "one"
+          ],
+          "feedback": {
+            "correct": "맞아요! 캠이 1바퀴 돌 때 1번 오르내려요.",
+            "incorrect": "손잡이를 천천히 1바퀴 돌리며 막대를 다시 봐요."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "캠은 어떤 움직임을 어떤 움직임으로 바꿔 줄까요?",
+          "choices": [
+            {
+              "id": "rot-to-updown",
+              "text": "도는 움직임 → 위아래 움직임"
+            },
+            {
+              "id": "updown-to-rot",
+              "text": "위아래 움직임 → 도는 움직임"
+            },
+            {
+              "id": "none",
+              "text": "움직임을 바꾸지 않아요"
+            }
+          ],
+          "answer": [
+            "rot-to-updown"
+          ],
+          "feedback": {
+            "correct": "맞아요!",
+            "incorrect": "손잡이와 막대가 각각 어떻게 움직였는지 떠올려 봐요."
+          },
+          "misconceptionId": "mc-rotation-only"
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q5"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 5,
+      "takeaways": [
+        "캠은 도는 움직임을 위아래 움직임으로 바꿔 줘요.",
+        "캠을 가운데에서 먼 구멍에 끼울수록 막대가 더 높이 움직여요.",
+        "막대가 움직이는 높이는 가운데에서 떨어진 거리의 2배예요."
+      ],
+      "reflection": "캠을 2개 달면 인형 두 개가 번갈아 움직이게 할 수 있을까요?",
+      "homeConnection": "집에서 도는 움직임이 다른 움직임으로 바뀌는 물건을 찾아보세요.",
+      "cleanupChecklist": true
+    }
+  ]
+}

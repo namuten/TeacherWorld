@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1, "catalogId": "kit-parts", "catalogVersion": "0.1.0",
+  "portTypes": ["pin", "pin-hole"],
+  "compatibility": [{ "male": "pin", "female": "pin-hole", "joint": "revolute" }],
+  "parts": [
+    { "id": "beam-3", "schemaVersion": 1, "category": "beam",
+      "geometry": { "kind": "procedural", "primitive": "beam", "params": { "holes": 3 } },
+      "size": [3, 1, 1], "defaultColor": "red",
+      "ports": [
+        { "id": "hole-1", "type": "pin-hole", "gender": "female", "position": [-1, 0, 0], "axis": [0, 0, 1], "depth": 1, "spin": "free" },
+        { "id": "hole-3", "type": "pin-hole", "gender": "female", "position": [1, 0, 0], "axis": [0, 0, 1], "depth": 1, "spin": "free" }
+      ],
+      "portSymmetry": [["hole-1", "hole-3"]] },
+    { "id": "pin", "schemaVersion": 1, "category": "connector",
+      "geometry": { "kind": "procedural", "primitive": "pin", "params": { "length": 2 } },
+      "size": [0.5, 0.5, 2], "defaultColor": "gray",
+      "ports": [{ "id": "shaft", "type": "pin", "gender": "male", "position": [0, 0, 0], "axis": [0, 0, 1], "depth": 2, "capacity": 2, "spin": "free" }] }
+  ]
+}

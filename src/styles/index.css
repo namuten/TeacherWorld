@@ -1,0 +1,185 @@
+/* Tailwind 4 entry + design tokens (docs/ui-design-guide.md §6). Owner: A02. */
+@import 'tailwindcss';
+/* Pretendard Variable (SIL OFL 1.1), self-hosted dynamic subset: only the unicode-range chunks used are fetched. */
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+/* Presentation mode (player root has data-present="true"): classroom-distance floors, ui-design-guide §3.7 / readability R8–R10. */
+@custom-variant present (&:where([data-present="true"] *, :root:has([data-present="true"]) *));
+
+@theme {
+  /* palette (internal — components use semantic tokens below) */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f5f7fa;
+  --color-neutral-100: #eceff4;
+  --color-neutral-200: #d8dde5;
+  --color-neutral-400: #8a93a3;
+  --color-neutral-600: #4a5261;
+  --color-neutral-800: #252a33;
+  --color-neutral-900: #14171c;
+
+  /* semantic */
+  --color-surface: var(--color-neutral-0);
+  --color-surface-muted: var(--color-neutral-50);
+  --color-surface-sunken: var(--color-neutral-100);
+  --color-ink: var(--color-neutral-900);
+  --color-ink-muted: var(--color-neutral-600);
+  --color-border: var(--color-neutral-200);
+  /* Control borders (WCAG 1.4.11 / readability R12): ≥ 3:1 on surface, muted and sunken. */
+  --color-border-strong: #737c8b;
+  --color-accent: #1d5bc9;
+  --color-accent-hover: #174ba6;
+  --color-accent-soft: #e6eefb;
+  --color-accent-ink: #ffffff;
+  --color-focus: #f08c00;
+  --color-success: #17763f;
+  --color-success-soft: #e3f4ea;
+  --color-warning: #8f5100;
+  --color-warning-soft: #fdf1df;
+  --color-danger: #b42323;
+  --color-danger-soft: #fbe7e7;
+  --color-viewport-bg: #e7ebf1;
+
+  /* lab accents */
+  --color-lab-making: #c94f1c;
+  --color-lab-plant: #2a7f46;
+  --color-lab-animal: #8a5b22;
+  --color-lab-insect: #6b45b0;
+
+  /* phase colours — always paired with a text label */
+  --color-phase-intro: #7a4fc2;
+  --color-phase-observe: #1f7a8c;
+  --color-phase-assemble: #c94f1c;
+  --color-phase-experiment: #1d5bc9;
+  --color-phase-explain: #2a7f46;
+  --color-phase-quiz: #a3366b;
+  --color-phase-wrapUp: #5a6270;
+
+  /* type */
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    sans-serif;
+  /* Presentation captions ≥ 40px, titles / quiz questions ≥ 48px (ui-design-guide §3.7, §5). The rem floors
+     hold at any viewport and grow with the teacher font scale (125/150%). */
+  --text-caption-present: max(2.5rem, min(3.7vh, 3.5rem));
+  --text-title-present: max(3rem, min(5vh, 4rem));
+
+  /* sizing */
+  --spacing-target: 3rem;
+  --spacing-target-lg: 3.5rem;
+  --radius-ui: 0.75rem;
+  --radius-card: 1.25rem;
+
+  /* motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* Presentation hint card slides in from the right (§3.7); reduced motion collapses it below. */
+  --animate-slide-in-right: slide-in-right var(--duration-slow) cubic-bezier(0.2, 0, 0, 1);
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(110%);
+      opacity: 0;
+    }
+  }
+
+  /* breakpoints: md tablet portrait, lg tablet landscape, xl laptop, 2xl classroom display */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 100rem;
+}
+
+/* Projector high-contrast variant */
+:root[data-contrast='high'] {
+  --color-ink-muted: var(--color-neutral-900);
+  --color-border: var(--color-neutral-600);
+  --color-border-strong: var(--color-neutral-900);
+  --color-surface-muted: var(--color-neutral-0);
+  --color-accent: #0f3f96;
+  --color-accent-hover: #0b3075;
+  /* Phase colours carry white chip text and coloured headings: ≥ 7:1 on white here (readability R13). */
+  --color-phase-intro: #4b2a85;
+  --color-phase-observe: #0e4a56;
+  --color-phase-assemble: #8a3210;
+  --color-phase-experiment: #0f3f96;
+  --color-phase-explain: #17532c;
+  --color-phase-quiz: #6e1f46;
+  --color-phase-wrapUp: #3a3f48;
+}
+
+/* High contrast: 1px borders become 2px (ui-design-guide §8, readability R13). */
+:root[data-contrast='high'] .border { border-width: 2px; }
+:root[data-contrast='high'] .border-t { border-top-width: 2px; }
+:root[data-contrast='high'] .border-b { border-bottom-width: 2px; }
+:root[data-contrast='high'] .border-l { border-left-width: 2px; }
+:root[data-contrast='high'] .border-r { border-right-width: 2px; }
+
+/* Teacher font scale (rem-based sizing scales with it) */
+:root[data-scale='125'] {
+  font-size: 125%;
+}
+:root[data-scale='150'] {
+  font-size: 150%;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-surface-muted);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-weight: 500;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(20 23 28 / 0.55);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/*
+ * Reduced motion: no transitions at all (nothing listens for transitionend), and near-zero
+ * animations (animationend still fires). Only setting a 0.01ms transition-duration made *every*
+ * property transition (the initial transition-property is `all`), and a transition starts on the
+ * next frame — so under load, positioned callouts kept painting at their previous spot for a frame
+ * (Stage 6: stage5-insect geometry check flaked with 6 workers).
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) *,
+  :root:not([data-motion='full']) *::before,
+  :root:not([data-motion='full']) *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  transition: none !important;
+  animation-duration: 0.01ms !important;
+}

@@ -1,0 +1,951 @@
+{
+  "schemaVersion": 1,
+  "id": "making/pulley-crane-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-09",
+  "title": "도르래 기중기",
+  "keyQuestion": "도르래를 쓰면 무엇이 편해질까요?",
+  "summary": "고정도르래와 움직도르래로 기중기를 만들고, 직접 들 때와 비교해 당기는 힘, 당기는 줄의 길이, 당기는 방향을 알아봐요.",
+  "gradeBands": [
+    "g5-6"
+  ],
+  "defaultMinutes": 60,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": [
+        "observe"
+      ],
+      "durationOverrides": {
+        "exp-pulley": 12,
+        "explain": 5,
+        "quiz": 4,
+        "wrap": 3
+      }
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 80,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-pulley": 30,
+        "explain": 10,
+        "wrap": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "고정도르래는 힘의 방향을 바꾸지만 드는 힘은 거의 같다는 것을 측정해요."
+    },
+    {
+      "id": "o2",
+      "text": "움직도르래는 드는 힘을 약 절반으로 줄이지만 줄을 2배 당겨야 한다는 것을 측정해요."
+    },
+    {
+      "id": "o3",
+      "text": "세 번 재어 평균을 구하고 결과를 비교해요."
+    }
+  ],
+  "concepts": [
+    "pulley",
+    "speed-force-tradeoff",
+    "measurement",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "5-6",
+      "subject": "과학",
+      "area": "운동과 에너지",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "도르래는 2022 개정 3–6학년 성취기준에 직접 나오지 않는 것으로 확인(미확정). [4과01-03] 도구를 이용하면 드는 힘이 달라짐을 배경으로 연계."
+      }
+    }
+  ],
+  "prerequisites": [
+    "making/crank-winch-01"
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-fixed-pulley-halves",
+      "belief": {
+        "ko": "고정도르래를 쓰면 힘이 절반만 든다."
+      },
+      "correction": {
+        "ko": "고정도르래는 힘의 방향만 바꾼다. 드는 힘은 짐의 무게와 거의 같다. 힘이 줄어드는 것은 움직도르래이다."
+      }
+    },
+    {
+      "id": "mc-free-lunch",
+      "belief": {
+        "ko": "도구를 쓰면 힘도 덜 들고 움직이는 거리도 줄어든다."
+      },
+      "correction": {
+        "ko": "도구로 힘을 덜 들이면 그만큼 더 긴 거리를 움직여야 한다. 힘과 거리를 함께 줄일 수는 없다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "group",
+    "parts": [
+      {
+        "partId": "base-plate",
+        "qty": 1
+      },
+      {
+        "partId": "pin",
+        "qty": 4
+      },
+      {
+        "partId": "beam-7",
+        "qty": 3
+      },
+      {
+        "partId": "axle-8",
+        "qty": 2
+      },
+      {
+        "partId": "pulley-m",
+        "qty": 2
+      },
+      {
+        "partId": "bushing",
+        "qty": 1
+      },
+      {
+        "partId": "weight-1",
+        "qty": 1
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "실(약 1 m)"
+        },
+        "qty": "1가닥"
+      },
+      {
+        "name": {
+          "ko": "용수철저울(없으면 고무줄과 자)"
+        },
+        "qty": "1개"
+      },
+      {
+        "name": {
+          "ko": "짐(100 g 정도)"
+        },
+        "qty": "1개"
+      },
+      {
+        "name": {
+          "ko": "자"
+        },
+        "qty": "1개"
+      },
+      {
+        "name": {
+          "ko": "마스킹 테이프"
+        }
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "짐 아래에 손이나 발을 두지 않아요."
+    },
+    {
+      "ko": "줄을 갑자기 놓지 않아요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "받침대는 시소·윈치 수업과 같습니다. 고정도르래는 꼭대기 축 가운데(3칸)에 끼웁니다. 움직도르래 덩어리는 짧은 축에 도르래를 끼우고, 짧은 빔의 1번 구멍을 같은 축에, 7번 구멍에 추를 꽂아 만듭니다. 줄은 시뮬레이션이 그립니다. 실제로는 줄 한쪽 끝을 받침대 꼭대기에 묶고, 움직도르래 아래로 돌린 뒤 고정도르래 위로 넘겨 당깁니다."
+      }
+    },
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "용수철저울이 없으면 고무줄 한쪽을 실에 걸고 당길 때 늘어난 길이를 자로 재어 힘을 비교합니다(상대적인 비교만 가능합니다)."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "공사장 기중기",
+      "durationMin": 4,
+      "hook": "공사장 기중기는 무거운 철근을 높이 들어 올려요. 기중기 끝에 달린 바퀴 모양 부품은 무슨 일을 할까요?",
+      "showKeyQuestion": true
+    },
+    {
+      "id": "observe",
+      "kind": "observe",
+      "title": "도르래 살펴보기",
+      "durationMin": 5,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "pulley-m"
+        ]
+      },
+      "prompts": [
+        "도르래의 홈에 실을 걸고 돌려 보세요.",
+        "국기 게양대나 커튼 줄에서 도르래를 본 적이 있나요?"
+      ],
+      "prediction": {
+        "question": "도르래를 쓰면 짐을 드는 힘은 어떻게 될까요?",
+        "choices": [
+          {
+            "id": "less",
+            "text": "줄어들어요"
+          },
+          {
+            "id": "same",
+            "text": "똑같아요"
+          },
+          {
+            "id": "depends",
+            "text": "도르래를 거는 방법에 따라 달라요"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "받침대 기둥 세우기",
+      "durationMin": 4,
+      "instruction": "앞뒤 레일에 짧은 빔을 하나씩 세워요. 빔마다 핀 2개로 레일의 3번 구멍에 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "base",
+            "partId": "base-plate"
+          },
+          {
+            "instanceId": "pin-l",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-l2",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "tower-l",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "pin-r",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-r2",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "tower-r",
+            "partId": "beam-7"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-l",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "a-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-l",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-1"
+            },
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-l2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "a2-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-l2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-2"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "b-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-1"
+            },
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-r2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "b2-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-2"
+            }
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "두 기둥이 마주 보고 서 있어야 해요."
+        },
+        {
+          "id": "h2b",
+          "level": 2,
+          "text": "핀을 하나만 꽂으면 기둥이 돌아가 쓰러져요. 꼭 2개씩 꽂아요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "고정도르래 달기",
+      "durationMin": 4,
+      "instruction": "기둥 꼭대기 구멍에 축을 끼우면서 멈춤 고리와 도르래를 차례로 꿰어요. 도르래는 두 기둥 사이 가운데에 와요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "top-axle",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "stop",
+            "partId": "bushing"
+          },
+          {
+            "instanceId": "top-pulley",
+            "partId": "pulley-m"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-7"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-7"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "stop",
+              "portId": "hub"
+            },
+            "axialOffset": 1
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "top-pulley",
+              "portId": "hub"
+            },
+            "axialOffset": 3
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "이 도르래는 받침대에 붙어 있어서 제자리에서 돌기만 해요. 그래서 고정도르래라고 해요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "움직도르래 만들기",
+      "durationMin": 5,
+      "instruction": "짧은 축에 도르래를 끼우고, 짧은 빔(구멍 7개)의 1번 구멍을 같은 축에 꿰어요. 빔의 7번 구멍에 추를 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "m-axle",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "m-pulley",
+            "partId": "pulley-m"
+          },
+          {
+            "instanceId": "m-side",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "m-load",
+            "partId": "weight-1"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "m-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "m-pulley",
+              "portId": "hub"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "m-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "m-side",
+              "portId": "hole-1"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "m-load",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "m-side",
+              "portId": "hole-7"
+            }
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "이 도르래는 짐과 함께 위아래로 움직여요. 그래서 움직도르래라고 해요."
+        }
+      ]
+    },
+    {
+      "id": "exp-pulley",
+      "kind": "experiment",
+      "title": "직접 들기, 고정도르래, 움직도르래",
+      "durationMin": 18,
+      "question": "도르래를 쓰는 방법에 따라 당기는 힘, 당긴 줄의 길이, 당기는 방향은 어떻게 달라질까요?",
+      "setupInstruction": "짐을 10 cm 들어 올리면서 용수철저울 눈금과 당긴 줄의 길이를 재요. 방법마다 3번씩 재어 평균을 구해요.",
+      "prediction": {
+        "question": "세 방법 중 당기는 힘이 가장 적게 드는 것은 무엇일까요?",
+        "choices": [
+          {
+            "id": "direct",
+            "text": "직접 들기"
+          },
+          {
+            "id": "fixed",
+            "text": "고정도르래"
+          },
+          {
+            "id": "movable",
+            "text": "움직도르래"
+          }
+        ]
+      },
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-setup",
+            "label": "드는 방법",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "direct",
+                "label": "직접 들기"
+              },
+              {
+                "id": "fixed",
+                "label": "고정도르래"
+              },
+              {
+                "id": "movable",
+                "label": "움직도르래(+고정도르래)"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-force",
+            "label": "당기는 힘(짐 무게 1일 때)",
+            "kind": "number",
+            "unit": "배",
+            "simOutput": {
+              "key": "force"
+            }
+          },
+          {
+            "id": "dv-rope",
+            "label": "짐을 10 cm 올릴 때 당긴 줄의 길이",
+            "kind": "number",
+            "unit": "cm",
+            "simOutput": {
+              "key": "ropePulled"
+            }
+          },
+          {
+            "id": "dv-direction",
+            "label": "줄을 당기는 방향",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "up",
+                "label": "위로 당겨요"
+              },
+              {
+                "id": "down",
+                "label": "아래로 당겨요"
+              }
+            ],
+            "simOutput": {
+              "key": "pullDirection"
+            }
+          }
+        ],
+        "controlled": [
+          "같은 짐을 써요.",
+          "짐을 같은 높이(10 cm)만큼 올려요.",
+          "천천히 일정하게 당기며 눈금을 읽어요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "a",
+          "label": "직접 들기",
+          "setup": {
+            "iv-setup": "direct"
+          },
+          "instruction": "도르래를 모두 빼고 용수철저울에 짐을 걸어 위로 10 cm 들어 올려요.",
+          "setupGoal": {
+            "removeParts": [
+              "top-pulley",
+              "m-axle",
+              "m-pulley",
+              "m-side",
+              "m-load"
+            ],
+            "addParts": [],
+            "connections": [],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-force",
+              "value": 1,
+              "tolerance": 0,
+              "description": "짐의 무게만큼 힘이 들어요."
+            },
+            {
+              "variableId": "dv-rope",
+              "value": 10,
+              "tolerance": 0,
+              "description": "10 cm 당겨요."
+            },
+            {
+              "variableId": "dv-direction",
+              "value": "up",
+              "description": "위로 당겨요."
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "고정도르래",
+          "setup": {
+            "iv-setup": "fixed"
+          },
+          "instruction": "움직도르래 덩어리를 빼요. 짐을 실에 매달아 고정도르래 위로 넘기고, 반대쪽을 당겨요.",
+          "setupGoal": {
+            "removeParts": [
+              "m-axle",
+              "m-pulley",
+              "m-side",
+              "m-load"
+            ],
+            "addParts": [],
+            "connections": [],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-force",
+              "value": 1,
+              "tolerance": 0,
+              "description": "직접 들 때와 거의 같아요. 마찰 때문에 조금 더 들 수도 있어요."
+            },
+            {
+              "variableId": "dv-rope",
+              "value": 10,
+              "tolerance": 0,
+              "description": "10 cm 당겨요."
+            },
+            {
+              "variableId": "dv-direction",
+              "value": "down",
+              "description": "아래로 당기면 짐이 올라가요. 방향이 바뀌어요."
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "label": "움직도르래",
+          "setup": {
+            "iv-setup": "movable"
+          },
+          "instruction": "움직도르래에 짐을 달고, 줄을 움직도르래 아래로 돌려 고정도르래 위로 넘겨 당겨요.",
+          "expected": [
+            {
+              "variableId": "dv-force",
+              "value": 0.55,
+              "tolerance": 0,
+              "description": "(짐 1 + 움직도르래 0.1) ÷ 2 = 0.55, 약 절반이에요."
+            },
+            {
+              "variableId": "dv-rope",
+              "value": 20,
+              "tolerance": 0,
+              "description": "20 cm, 2배를 당겨야 해요."
+            },
+            {
+              "variableId": "dv-direction",
+              "value": "down",
+              "description": "고정도르래를 함께 쓰면 아래로 당겨요."
+            }
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "pulley-lift",
+        "params": {
+          "load": 1,
+          "pulleyWeight": 0.1,
+          "lift": 10
+        }
+      },
+      "realVsSimNote": "화면은 마찰이 없는 도르래예요. 진짜 도르래는 축과 줄의 마찰 때문에 힘이 화면보다 조금 더 들어요. 그래서 3번 재어 평균을 구해요.",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "용수철저울은 짐이 천천히 움직이는 동안 눈금을 읽어요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "움직도르래는 줄 두 가닥이 함께 짐을 들어 줘요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "요약: 힘 1 / 1 / 0.55, 당긴 줄 10 / 10 / 20 cm, 방향 위 / 아래 / 아래."
+          }
+        },
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "마찰이 없을 때: 직접 F = W, 고정도르래 F = W(방향만 바뀜), 움직도르래 F = (W + w) ÷ 2. 짐 W = 1, 움직도르래 무게 w = 0.1이면 0.55입니다. 줄은 움직도르래에서 2배(10 cm 올리려면 20 cm) 당깁니다. 힘은 줄지만 당기는 거리가 늘어 한 일은 같습니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"고정도르래도 힘이 절반이다\"가 나오면 '고정도르래' 실험의 측정값을 직접 들기와 나란히 놓고 비교합니다."
+          },
+          "misconceptionId": "mc-fixed-pulley-halves"
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "100 g 짐은 약 1 N입니다. 용수철저울 눈금이 g이면 그대로 비교해도 됩니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "고정도르래와 움직도르래",
+      "durationMin": 7,
+      "body": [
+        "고정도르래는 받침대에 붙어 제자리에서 돌아요. 힘의 방향을 바꿔 주어 아래로 당겨 짐을 올릴 수 있지만, 드는 힘은 직접 들 때와 거의 같아요.",
+        "움직도르래는 짐과 함께 움직여요. 줄 두 가닥이 짐을 나누어 들기 때문에 드는 힘이 약 절반으로 줄어요.",
+        "그 대신 짐을 10 cm 올리려면 줄을 20 cm 당겨야 해요. 힘을 덜 쓰는 만큼 더 긴 거리를 당겨야 해요.",
+        "움직도르래 자체의 무게도 함께 들어야 해서, 힘은 정확히 절반보다 조금 더 들어요."
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "고정도르래"
+          },
+          "definition": "한자리에 고정되어 돌며 힘의 방향을 바꾸는 도르래"
+        },
+        {
+          "term": {
+            "ko": "움직도르래"
+          },
+          "definition": "짐과 함께 움직이며 드는 힘을 줄여 주는 도르래"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-fixed-pulley-halves",
+        "mc-free-lunch",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "국기 게양대(고정도르래)"
+        },
+        {
+          "text": "공사장 기중기의 갈고리 도르래(움직도르래)"
+        },
+        {
+          "text": "블라인드 줄"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 6,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "같은 짐을 들 때 당기는 힘이 가장 적게 드는 방법은 무엇일까요?",
+          "choices": [
+            {
+              "id": "direct",
+              "text": "직접 들기"
+            },
+            {
+              "id": "fixed",
+              "text": "고정도르래"
+            },
+            {
+              "id": "movable",
+              "text": "움직도르래"
+            }
+          ],
+          "answer": [
+            "movable"
+          ],
+          "feedback": {
+            "correct": "맞아요! 움직도르래는 힘을 약 절반으로 줄여 줘요.",
+            "incorrect": "기록표에서 당기는 힘을 비교해 봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "고정도르래를 쓰면 힘이 절반만 들어요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 고정도르래는 힘의 방향만 바꿔요.",
+            "incorrect": "'고정도르래' 실험에서 고정도르래와 직접 들기의 힘을 비교해 봐요."
+          },
+          "misconceptionId": "mc-fixed-pulley-halves"
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "짐을 10 cm 올릴 때 줄을 가장 길게 당겨야 하는 방법은 무엇일까요?",
+          "choices": [
+            {
+              "id": "direct",
+              "text": "직접 들기"
+            },
+            {
+              "id": "fixed",
+              "text": "고정도르래"
+            },
+            {
+              "id": "movable",
+              "text": "움직도르래"
+            }
+          ],
+          "answer": [
+            "movable"
+          ],
+          "feedback": {
+            "correct": "맞아요! 움직도르래는 힘이 덜 드는 대신 줄을 2배 당겨요.",
+            "incorrect": "기록표에서 당긴 줄의 길이를 비교해 봐요."
+          },
+          "misconceptionId": "mc-free-lunch"
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "움직도르래로 짐을 30 cm 올리려면 줄을 얼마나 당겨야 할까요?",
+          "choices": [
+            {
+              "id": "15",
+              "text": "15 cm"
+            },
+            {
+              "id": "30",
+              "text": "30 cm"
+            },
+            {
+              "id": "60",
+              "text": "60 cm"
+            }
+          ],
+          "answer": [
+            "60"
+          ],
+          "feedback": {
+            "correct": "맞아요! 움직도르래는 줄을 2배 당겨요.",
+            "incorrect": "10 cm 올릴 때 줄을 몇 cm 당겼는지 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "국기 게양대에서 줄을 아래로 당기면 국기가 올라가요. 꼭대기에 있는 도르래는 무엇일까요?",
+          "choices": [
+            {
+              "id": "fixed",
+              "text": "고정도르래"
+            },
+            {
+              "id": "movable",
+              "text": "움직도르래"
+            }
+          ],
+          "answer": [
+            "fixed"
+          ],
+          "feedback": {
+            "correct": "맞아요! 꼭대기에 고정되어 방향을 바꿔 줘요.",
+            "incorrect": "그 도르래는 국기와 함께 움직이나요?"
+          }
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q4"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 5,
+      "takeaways": [
+        "고정도르래는 힘의 방향을 바꿔 줘요. 드는 힘은 거의 같아요.",
+        "움직도르래는 드는 힘을 약 절반으로 줄여 주지만, 줄을 2배 당겨야 해요.",
+        "힘을 덜 쓰면 그만큼 더 긴 거리를 움직여야 해요."
+      ],
+      "reflection": "움직도르래를 2개 쓰면 힘과 줄의 길이는 어떻게 될까요?",
+      "homeConnection": "우리 주변에서 도르래를 찾아 고정도르래인지 움직도르래인지 말해 보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/rubber-car-01"
+    }
+  ]
+}

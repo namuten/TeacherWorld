@@ -1,0 +1,1115 @@
+{
+  "schemaVersion": 1,
+  "id": "making/seesaw-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "published",
+  "updatedAt": "2026-12-10",
+  "title": "균형 잡는 시소",
+  "keyQuestion": {
+    "g1-2": "시소 양쪽에 추를 올리면 어느 쪽이 내려갈까요?",
+    "g3-4": "무거운 친구와 시소를 탈 때 나는 어디에 앉아야 할까요?"
+  },
+  "summary": "받침대 위에 시소를 만들고 추를 올려 수평을 잡아 봐요.",
+  "gradeBands": [
+    "g1-2",
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-balance": 20,
+        "explain": 8,
+        "wrap": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "시소 양쪽에 올린 추의 개수에 따라 어느 쪽이 내려가는지 관찰해요.",
+      "bands": [
+        "g1-2"
+      ]
+    },
+    {
+      "id": "o2",
+      "text": "거리가 같으면 무거운 쪽이 내려가는 것을 말해요.",
+      "bands": [
+        "g1-2"
+      ]
+    },
+    {
+      "id": "o3",
+      "text": "수평잡기로 물체의 무게를 비교해요.",
+      "bands": [
+        "g3-4"
+      ]
+    },
+    {
+      "id": "o4",
+      "text": "무게와 받침점까지의 거리를 바꾸며 수평이 되는 자리를 찾아요.",
+      "bands": [
+        "g3-4"
+      ]
+    }
+  ],
+  "concepts": [
+    "balance",
+    "lever",
+    "fair-test"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "놀이 속 탐구 활동. 성취기준 코드 미확인."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "운동과 에너지",
+      "alignment": "core",
+      "note": {
+        "ko": "[4과01-02] 수평잡기 활동으로 물체의 무게 비교(2차 자료로 확인, 원문 확인 필요)."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-lever-heavier-side",
+      "belief": {
+        "ko": "시소는 언제나 무거운 쪽이 내려간다."
+      },
+      "correction": {
+        "ko": "무게뿐 아니라 받침점에서 얼마나 멀리 있는지도 중요하다. 가벼운 쪽이 더 멀리 있으면 균형을 이루거나 가벼운 쪽이 내려갈 수도 있다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "pair",
+    "parts": [
+      {
+        "partId": "base-plate",
+        "qty": 1
+      },
+      {
+        "partId": "pin",
+        "qty": 4
+      },
+      {
+        "partId": "beam-7",
+        "qty": 2
+      },
+      {
+        "partId": "axle-8",
+        "qty": 1
+      },
+      {
+        "partId": "beam-11",
+        "qty": 1
+      },
+      {
+        "partId": "weight-1",
+        "qty": 3
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "똑같은 동전과 집게(추 대신 쓸 때)"
+        },
+        "qty": "3세트"
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "시소 끝을 세게 내리치지 않아요. 추가 튀어 나갈 수 있어요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "받침대는 바닥판 앞뒤 레일의 3번 구멍 두 줄(a-3·a2-3, b-3·b2-3)에 핀 2개씩으로 기둥 2개를 단단히 세우고, 기둥 꼭대기를 축으로 잇습니다. 시소 막대는 가운데(6번) 구멍에 축을 끼워 빈 채로 수평이 됩니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "실제 키트는 축의 마찰 때문에 조금 기울어도 멈출 수 있습니다. '거의 수평'도 수평으로 기록하게 합니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "놀이터 시소",
+      "durationMin": 3,
+      "hook": {
+        "g1-2": "놀이터에서 시소를 타 본 적 있나요? 친구와 시소가 수평이 되려면 어떻게 해야 할까요?",
+        "g3-4": "몸무게가 다른 두 친구가 시소를 타요. 수평이 되려면 누가 어디로 옮겨 앉아야 할까요?"
+      },
+      "showKeyQuestion": true
+    },
+    {
+      "id": "observe",
+      "kind": "observe",
+      "title": "막대 균형 잡기",
+      "durationMin": 4,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "beam-11",
+          "weight-1"
+        ]
+      },
+      "prompts": [
+        "긴 막대의 가운데를 손가락 위에 올려 보세요. 수평이 되나요?",
+        "막대 한쪽 끝에 추를 올리면 어떻게 될까요?"
+      ],
+      "prediction": {
+        "question": "막대 한쪽 끝에 추를 하나 올리면 어떻게 될까요?",
+        "choices": [
+          {
+            "id": "down",
+            "text": "추를 올린 쪽이 내려가요"
+          },
+          {
+            "id": "up",
+            "text": "추를 올린 쪽이 올라가요"
+          },
+          {
+            "id": "same",
+            "text": "그대로 수평이에요"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "받침대 기둥 세우기",
+      "durationMin": 3,
+      "instruction": "바닥판 앞뒤 레일에 짧은 막대를 하나씩 세워요. 막대마다 핀 2개로 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "base",
+            "partId": "base-plate"
+          },
+          {
+            "instanceId": "pin-l",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-l2",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "tower-l",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "pin-r",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-r2",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "tower-r",
+            "partId": "beam-7"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-l",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "a-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-l",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-1"
+            },
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-l2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "a2-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-l2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-2"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "b-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-1"
+            },
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-r2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "b2-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-2"
+            }
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "두 기둥이 마주 보고 서 있어야 해요."
+        },
+        {
+          "id": "h2b",
+          "level": 2,
+          "text": "핀을 하나만 꽂으면 기둥이 돌아가 쓰러져요. 꼭 2개씩 꽂아요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "시소 막대 걸기",
+      "durationMin": 3,
+      "instruction": "축을 기둥 꼭대기 구멍에 끼워요. 긴 막대의 가운데 6번 구멍도 함께 꿰어요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "top-axle",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "bar",
+            "partId": "beam-11"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-7"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-7"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bar",
+              "portId": "hole-6"
+            }
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "가운데 구멍은 양쪽 끝에서 똑같이 6번째예요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "추를 올리기 전에 막대가 수평인지 확인해요."
+        }
+      ],
+      "commonErrors": [
+        {
+          "text": "추를 안 올렸는데 한쪽으로 기울어요.",
+          "fix": "막대의 6번 구멍에 축이 끼워졌는지 확인해요."
+        }
+      ]
+    },
+    {
+      "id": "build-03a",
+      "kind": "assemble",
+      "bands": [
+        "g1-2"
+      ],
+      "title": "추 올리기",
+      "durationMin": 3,
+      "instruction": "왼쪽 2번 구멍과 오른쪽 10번 구멍에 추를 하나씩 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "left-a",
+            "partId": "weight-1"
+          },
+          {
+            "instanceId": "right-a",
+            "partId": "weight-1"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "left-a",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bar",
+              "portId": "hole-2"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "right-a",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bar",
+              "portId": "hole-10"
+            }
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "양쪽 모두 끝에서 두 번째 구멍이에요."
+        }
+      ]
+    },
+    {
+      "id": "build-03b",
+      "kind": "assemble",
+      "bands": [
+        "g3-4"
+      ],
+      "title": "추 올리기",
+      "durationMin": 3,
+      "instruction": "오른쪽 8번 구멍에 추 2개를 겹쳐 꽂고, 왼쪽 2번 구멍에 추 1개를 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "right-b",
+            "partId": "weight-1"
+          },
+          {
+            "instanceId": "right-b2",
+            "partId": "weight-1"
+          },
+          {
+            "instanceId": "left-b",
+            "partId": "weight-1"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "right-b",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bar",
+              "portId": "hole-8"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "right-b2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "right-b",
+              "portId": "stack"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "left-b",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bar",
+              "portId": "hole-2"
+            }
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "두 번째 추는 첫 번째 추 뒤에 겹쳐 꽂아요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "8번 구멍은 가운데(6번)에서 2칸, 2번 구멍은 4칸 떨어져 있어요."
+        }
+      ]
+    },
+    {
+      "id": "exp-balance",
+      "kind": "experiment",
+      "title": {
+        "g1-2": "어느 쪽이 내려갈까요?",
+        "g3-4": "수평이 되는 자리 찾기"
+      },
+      "durationMin": 12,
+      "question": {
+        "g1-2": "추의 개수가 다르면 시소는 어떻게 될까요?",
+        "g3-4": "오른쪽에 추 2개가 있을 때, 왼쪽 추 1개를 어디에 놓아야 수평이 될까요?"
+      },
+      "setupInstruction": {
+        "g1-2": "시소를 수평으로 잡았다가 살짝 손을 떼요.",
+        "g3-4": "오른쪽 추 2개(8번 구멍)는 그대로 두고, 왼쪽 추 1개의 자리만 바꿔요."
+      },
+      "prediction": {
+        "question": {
+          "g1-2": "오른쪽에 추를 하나 더 올리면 어느 쪽이 내려갈까요?",
+          "g3-4": "왼쪽 추 1개를 가운데에서 5칸 떨어진 곳에 놓으면 어떻게 될까요?"
+        },
+        "choices": [
+          {
+            "id": "left",
+            "text": "왼쪽이 내려가요"
+          },
+          {
+            "id": "right",
+            "text": "오른쪽이 내려가요"
+          },
+          {
+            "id": "level",
+            "text": "수평이 돼요"
+          }
+        ]
+      },
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-right-count",
+            "label": "오른쪽 추 개수",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "one",
+                "label": "1개"
+              },
+              {
+                "id": "two",
+                "label": "2개"
+              }
+            ],
+            "bands": [
+              "g1-2"
+            ]
+          },
+          {
+            "id": "iv-left-hole",
+            "label": "왼쪽 추 1개의 자리(가운데에서)",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "d3",
+                "label": "3칸(3번 구멍)"
+              },
+              {
+                "id": "d4",
+                "label": "4칸(2번 구멍)"
+              },
+              {
+                "id": "d5",
+                "label": "5칸(1번 구멍)"
+              }
+            ],
+            "bands": [
+              "g3-4"
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-tilt",
+            "label": "시소 모양",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "level",
+                "label": "수평이에요"
+              },
+              {
+                "id": "left-down",
+                "label": "왼쪽이 내려가요"
+              },
+              {
+                "id": "right-down",
+                "label": "오른쪽이 내려가요"
+              }
+            ],
+            "simOutput": {
+              "key": "tilt"
+            }
+          }
+        ],
+        "controlled": [
+          {
+            "g1-2": "왼쪽 추는 1개 그대로 두어요.",
+            "g3-4": "오른쪽 추 2개는 8번 구멍(가운데에서 2칸)에 그대로 두어요."
+          },
+          {
+            "g1-2": "추를 꽂는 구멍은 그대로 두어요.",
+            "g3-4": "같은 추를 써요."
+          }
+        ]
+      },
+      "trials": [
+        {
+          "id": "one",
+          "label": "1개 : 1개",
+          "setup": {
+            "iv-right-count": "one"
+          },
+          "instruction": "양쪽에 추가 1개씩일 때 시소를 봐요.",
+          "expected": [
+            {
+              "variableId": "dv-tilt",
+              "value": "level",
+              "description": "수평이 돼요."
+            }
+          ],
+          "bands": [
+            "g1-2"
+          ]
+        },
+        {
+          "id": "two",
+          "label": "1개 : 2개",
+          "setup": {
+            "iv-right-count": "two"
+          },
+          "instruction": "오른쪽 추 뒤에 추를 하나 더 겹쳐 꽂아요.",
+          "setupGoal": {
+            "addParts": [
+              {
+                "instanceId": "right-a2",
+                "partId": "weight-1"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "right-a2",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "right-a",
+                  "portId": "stack"
+                }
+              }
+            ],
+            "highlight": [
+              "right-a2"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-tilt",
+              "value": "right-down",
+              "description": "추가 많은 오른쪽이 내려가요."
+            }
+          ],
+          "bands": [
+            "g1-2"
+          ]
+        },
+        {
+          "id": "d4",
+          "label": "4칸",
+          "setup": {
+            "iv-left-hole": "d4"
+          },
+          "instruction": "왼쪽 추를 2번 구멍(가운데에서 4칸)에 두고 봐요.",
+          "expected": [
+            {
+              "variableId": "dv-tilt",
+              "value": "level",
+              "description": "수평이 돼요. 1개 × 4칸 = 2개 × 2칸이에요."
+            }
+          ],
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "id": "d3",
+          "label": "3칸",
+          "setup": {
+            "iv-left-hole": "d3"
+          },
+          "instruction": "왼쪽 추를 3번 구멍(가운데에서 3칸)으로 옮겨요.",
+          "setupGoal": {
+            "removeParts": [
+              "left-b"
+            ],
+            "addParts": [
+              {
+                "instanceId": "left-b3",
+                "partId": "weight-1"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "left-b3",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "bar",
+                  "portId": "hole-3"
+                }
+              }
+            ],
+            "highlight": [
+              "left-b3"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-tilt",
+              "value": "right-down",
+              "description": "오른쪽이 내려가요."
+            }
+          ],
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "id": "d5",
+          "label": "5칸",
+          "setup": {
+            "iv-left-hole": "d5"
+          },
+          "instruction": "왼쪽 추를 1번 구멍(가운데에서 5칸)으로 옮겨요.",
+          "setupGoal": {
+            "removeParts": [
+              "left-b"
+            ],
+            "addParts": [
+              {
+                "instanceId": "left-b5",
+                "partId": "weight-1"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "left-b5",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "bar",
+                  "portId": "hole-1"
+                }
+              }
+            ],
+            "highlight": [
+              "left-b5"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-tilt",
+              "value": "left-down",
+              "description": "가벼운 왼쪽이 내려가요."
+            }
+          ],
+          "bands": [
+            "g3-4"
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "lever-balance",
+        "params": {
+          "beam": "bar"
+        }
+      },
+      "realVsSimNote": "진짜 시소는 축이 뻑뻑해요. 조금 기울면 그대로 멈출 수 있어요.",
+      "hints": [
+        {
+          "id": "h1a",
+          "level": 1,
+          "text": "내려간 쪽을 손가락으로 가리켜 봐요.",
+          "bands": [
+            "g1-2"
+          ]
+        },
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "추 개수와 가운데에서 떨어진 칸 수를 곱해 양쪽을 비교해 봐요.",
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "오른쪽은 2개 × 2칸 = 4예요. 왼쪽도 4가 되려면 1개가 몇 칸에 있어야 할까요?",
+          "bands": [
+            "g3-4"
+          ]
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "1–2학년은 거리를 바꾸지 않고 개수만 바꿉니다. 거리와 무게의 관계는 3–4학년에서 다룹니다."
+          }
+        },
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "(추 개수 × 가운데에서 떨어진 칸 수)가 양쪽에서 같으면 수평입니다. 1 × 4 = 2 × 2이므로 4칸에서 수평, 3칸이면 오른쪽(3 < 4), 5칸이면 왼쪽(5 > 4)이 내려갑니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"무거운 쪽이 항상 내려간다\"는 생각은 '5칸' 실험에서 가벼운 왼쪽이 내려가는 것을 보여 주며 바로잡습니다."
+          },
+          "misconceptionId": "mc-lever-heavier-side"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "시소의 균형",
+      "durationMin": 5,
+      "body": [
+        "시소 가운데를 받쳐 주는 곳을 받침점이라고 해요.",
+        {
+          "g1-2": "받침점에서 거리가 같으면 무거운 쪽이 내려가요.",
+          "g3-4": "시소가 어느 쪽으로 기울지는 무게와 받침점까지의 거리로 정해져요."
+        },
+        {
+          "g1-2": "양쪽 무게가 같으면 시소는 수평이 돼요.",
+          "g3-4": "가벼운 쪽도 받침점에서 더 멀리 있으면 무거운 쪽과 수평을 이룰 수 있어요."
+        },
+        {
+          "g1-2": "놀이터 시소도 똑같아요. 무거운 쪽이 내려가요.",
+          "g3-4": "추 1개 × 4칸과 추 2개 × 2칸처럼 양쪽의 (무게 × 거리)가 같으면 수평이 돼요."
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "받침점"
+          },
+          "definition": "시소나 지레를 받쳐 주어 그 둘레로 도는 점"
+        },
+        {
+          "term": {
+            "ko": "수평"
+          },
+          "definition": "한쪽으로 기울지 않고 평평한 상태"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-lever-heavier-side",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "놀이터 시소"
+        },
+        {
+          "text": "윗접시저울과 양팔저울"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 4,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "같은 거리에 왼쪽은 추 1개, 오른쪽은 추 2개를 놓았어요. 어느 쪽이 내려갈까요?",
+          "choices": [
+            {
+              "id": "left",
+              "text": "왼쪽(1개)"
+            },
+            {
+              "id": "right",
+              "text": "오른쪽(2개)"
+            },
+            {
+              "id": "level",
+              "text": "수평이에요"
+            }
+          ],
+          "answer": [
+            "right"
+          ],
+          "feedback": {
+            "correct": "맞아요! 같은 거리에서는 무거운 쪽이 내려가요.",
+            "incorrect": "실험에서 추가 많은 쪽이 어떻게 되었는지 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "시소가 수평이 되려면 어떻게 해야 할까요?",
+          "choices": [
+            {
+              "id": "same",
+              "text": "양쪽에 같은 무게를 같은 거리에 놓아요"
+            },
+            {
+              "id": "one",
+              "text": "한쪽에만 추를 올려요"
+            },
+            {
+              "id": "jump",
+              "text": "한쪽을 세게 눌러요"
+            }
+          ],
+          "answer": [
+            "same"
+          ],
+          "feedback": {
+            "correct": "맞아요!",
+            "incorrect": "실험에서 수평이 되었을 때를 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q3",
+          "type": "trueFalse",
+          "bands": [
+            "g1-2"
+          ],
+          "prompt": "시소 가운데를 받쳐 주는 곳을 받침점이라고 해요.",
+          "answer": true,
+          "feedback": {
+            "correct": "맞아요!",
+            "incorrect": "시소가 가운데를 중심으로 도는 것을 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q3b",
+          "type": "trueFalse",
+          "bands": [
+            "g3-4"
+          ],
+          "prompt": "시소에서는 무거운 쪽이 항상 내려가요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 가벼운 쪽도 받침점에서 더 멀리 있으면 내려갈 수 있어요.",
+            "incorrect": "실험에서 왼쪽 추 1개를 5칸에 놓았을 때를 떠올려 봐요."
+          },
+          "misconceptionId": "mc-lever-heavier-side"
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "bands": [
+            "g3-4"
+          ],
+          "prompt": "오른쪽에 추 3개가 받침점에서 2칸 떨어져 있어요. 왼쪽 추 1개를 몇 칸에 놓아야 수평이 될까요?",
+          "choices": [
+            {
+              "id": "2",
+              "text": "2칸"
+            },
+            {
+              "id": "3",
+              "text": "3칸"
+            },
+            {
+              "id": "6",
+              "text": "6칸"
+            }
+          ],
+          "answer": [
+            "6"
+          ],
+          "feedback": {
+            "correct": "맞아요! 3개 × 2칸 = 1개 × 6칸이에요.",
+            "incorrect": "양쪽의 (추 개수 × 칸 수)가 같아야 해요. 3 × 2는 얼마일까요?"
+          }
+        },
+        {
+          "id": "q5",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "bands": [
+            "g3-4"
+          ],
+          "prompt": "나보다 무거운 형과 시소를 타요. 수평이 되려면 형은 어디에 앉아야 할까요?",
+          "choices": [
+            {
+              "id": "near",
+              "text": "받침점에 더 가까이"
+            },
+            {
+              "id": "far",
+              "text": "받침점에서 더 멀리"
+            },
+            {
+              "id": "same",
+              "text": "나와 같은 거리"
+            }
+          ],
+          "answer": [
+            "near"
+          ],
+          "feedback": {
+            "correct": "맞아요! 무거운 사람은 받침점에 가까이 앉아요.",
+            "incorrect": "실험에서 추 2개는 받침점에서 2칸, 추 1개는 4칸에 있었어요."
+          }
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q3",
+        "q3b"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 3,
+      "takeaways": [
+        {
+          "g1-2": "받침점에서 같은 거리에 있으면 무거운 쪽이 내려가요.",
+          "g3-4": "시소가 기우는 쪽은 무게와 받침점까지의 거리로 정해져요."
+        },
+        {
+          "g1-2": "양쪽 무게가 같으면 시소는 수평이 돼요.",
+          "g3-4": "양쪽의 (무게 × 거리)가 같으면 수평이 돼요."
+        },
+        {
+          "g1-2": "시소 가운데를 받쳐 주는 곳이 받침점이에요.",
+          "g3-4": "무거운 쪽은 받침점에 가까이 두면 균형을 잡을 수 있어요."
+        }
+      ],
+      "reflection": "친구와 시소 수평을 맞추는 방법을 말해 볼까요?",
+      "homeConnection": "옷걸이와 집게로 작은 저울을 만들어 보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/strong-bridge-01"
+    }
+  ]
+}

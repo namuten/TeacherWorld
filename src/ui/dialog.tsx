@@ -1,0 +1,88 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Button } from './button';
+import { cn } from './cn';
+
+export interface DialogProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children?: ReactNode;
+  footer?: ReactNode;
+  className?: string;
+}
+
+/**
+ * Native <dialog> (focus trap, Esc, top layer). Focus returns to the opener on close.
+ * Title and footer stay fixed; only the body scrolls, and it opens at the top — so focusing a footer
+ * button never scrolls the title and first rows away (Stage 4 QA minor, HelpOverlay).
+ */
+export function Dialog({ open, onClose, title, children, footer, className }: DialogProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (open && !el.open) {
+      if (typeof el.showModal === 'function') el.showModal();
+      else el.setAttribute('open', '');
+      el.scrollTop = 0;
+      if (bodyRef.current) bodyRef.current.scrollTop = 0;
+    } else if (!open && el.open) {
+      if (typeof el.close === 'function') el.close();
+      else el.removeAttribute('open');
+    }
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      aria-label={title}
+      onClose={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      className={cn('m-auto max-h-[calc(100dvh-2rem)] w-[min(92vw,40rem)] overflow-hidden rounded-card bg-surface p-0 text-ink shadow-2xl', className)}
+    >
+      {open && (
+        <div className="flex max-h-[calc(100dvh-2rem)] flex-col gap-4 p-6">
+          <h2 className="shrink-0 text-2xl present:text-[1.75rem]" data-testid="dialog-title">
+            {title}
+          </h2>
+          <div ref={bodyRef} className="min-h-0 overflow-y-auto" data-testid="dialog-body">
+            {children}
+          </div>
+          {footer && <div className="mt-2 flex shrink-0 flex-wrap justify-end gap-3">{footer}</div>}
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+export interface ConfirmDialogProps {
+  open: boolean;
+  title: string;
+  body?: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, onConfirm, onCancel }: ConfirmDialogProps) {
+  return (
+    <Dialog
+      open={open}
+      onClose={onCancel}
+      title={title}
+      footer={
+        <>
+          <Button onClick={onCancel}>{cancelLabel}</Button>
+          <Button variant="primary" onClick={onConfirm} autoFocus>
+            {confirmLabel}
+          </Button>
+        </>
+      }
+    >
+      {body && <p className="text-lg present:text-2xl">{body}</p>}
+    </Dialog>
+  );
+}
