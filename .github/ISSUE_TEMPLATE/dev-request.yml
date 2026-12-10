@@ -1,0 +1,47 @@
+name: 개발 요청
+description: 새 부품, 새 시뮬레이션, 사진, 새 표본이나 실험실처럼 수업 설계만으로는 만들 수 없는 것을 요청해요.
+title: "[개발 요청] "
+labels: ["개발 요청"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        어떤 것이 개발 작업이 필요한지는 [수업 콘텐츠 만들기 가이드 1.6](https://github.com/namuten/TeacherWorld/blob/main/docs/content-authoring-guide.ko.md#16-개발-작업이-필요한-것)에 있어요. 요청을 남겨 주시면 개발팀이 범위와 일정을 알려 드려요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 요청 종류
+      options:
+        - 새 부품
+        - 새 시뮬레이션
+        - 사진·동영상·소리
+        - 새 3D 모형·표본
+        - 새 실험실
+        - 새 단계 종류나 퀴즈 종류
+        - 기타
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 무엇이 필요한가요?
+      placeholder: 예) 기울기를 바꿀 수 있는 빗면 판
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 어떤 수업에, 왜 필요한가요?
+      description: "관련된 수업 제안 이슈가 있으면 번호를 적어 주세요. 예) #12"
+    validations:
+      required: true
+  - type: textarea
+    id: science
+    attributes:
+      label: 과학적으로 보여 줘야 할 것 (선택)
+      description: 시뮬레이션이라면 무엇을 바꾸고 무엇을 관찰하는지, 예상 결과를 적어 주세요.
+  - type: textarea
+    id: media
+    attributes:
+      label: 참고 자료 (선택)
+      description: 사진이나 영상은 출처와 사용 허락 여부도 함께 적어 주세요.

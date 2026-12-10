@@ -1,0 +1,94 @@
+name: 수업 제안
+description: 새 수업을 제안해요. 아는 만큼만 적어도 괜찮아요.
+title: "[수업 제안] "
+labels: ["수업 제안"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        새 수업을 제안해 주셔서 고마워요. 작성 방법과 이후 절차는 [수업 콘텐츠 만들기 가이드](https://github.com/namuten/TeacherWorld/blob/main/docs/content-authoring-guide.ko.md)에 있어요.
+        - 처음에는 **필수 칸만** 채워도 돼요. 단계별 내용은 설계 단계에서 콘텐츠 팀과 함께 채워요.
+        - 설계서를 이미 써 두셨다면(가이드 부록 A) 맨 아래 칸에 붙여 넣거나 파일로 첨부해 주세요.
+        - 학생 이름 같은 개인 정보는 적지 마세요. 이 저장소는 공개되어 있어요.
+  - type: dropdown
+    id: lab
+    attributes:
+      label: 실험실
+      options:
+        - 만들기 실험실
+        - 곤충 실험실
+        - 새 실험실 (개발 요청이 필요해요)
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 수업 제목
+      placeholder: 예) 흔들흔들 네모, 튼튼한 세모
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 핵심 질문
+      description: 학생이 수업 끝에 답할 수 있어야 하는 질문이에요. 수준마다 다르면 나누어 써 주세요.
+      placeholder: 예) 왜 세모는 네모보다 튼튼할까?
+    validations:
+      required: true
+  - type: checkboxes
+    id: bands
+    attributes:
+      label: 수준 (학년군)
+      options:
+        - label: 1–2학년
+        - label: 3–4학년
+        - label: 5–6학년
+  - type: dropdown
+    id: duration
+    attributes:
+      label: 기본 수업 시간
+      options:
+        - 40분
+        - 60분
+        - 80분
+  - type: textarea
+    id: goals
+    attributes:
+      label: 학습 목표
+      placeholder: |
+        1. 
+        2. 
+  - type: textarea
+    id: curriculum
+    attributes:
+      label: 교육과정 연결
+      description: 교과, 영역, 성취기준 코드를 적어 주세요. 코드를 모르면 "미확인"이라고 써도 돼요.
+  - type: textarea
+    id: materials
+    attributes:
+      label: 쓰고 싶은 부품·표본·시뮬레이션
+      description: 가이드 1.5의 목록에서 골라 주세요. 목록에 없는 부품이나 실험이 필요하면 "개발 요청"으로 따로 남겨 주세요.
+      placeholder: 예) 9구멍 빔 4개, 연결 핀 4개, 뼈대 튼튼함 시뮬레이션
+  - type: textarea
+    id: misconceptions
+    attributes:
+      label: 학생들이 자주 하는 오개념 (선택)
+      placeholder: "잘못된 생각 → 바른 설명"
+  - type: textarea
+    id: flow
+    attributes:
+      label: 수업 흐름 아이디어 (선택)
+      description: 도입 → 관찰 → 조립 → 실험 → 정리 → 확인 문제 → 마무리 중에서 떠오르는 대로 적어 주세요.
+  - type: textarea
+    id: design
+    attributes:
+      label: 수업 설계서 (선택)
+      description: 가이드 부록 A 템플릿을 채웠다면 여기에 붙여 넣어 주세요.
+      render: markdown
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 확인
+      options:
+        - label: 학생 개인 정보나 저작권이 확인되지 않은 사진·영상은 넣지 않았어요.
+          required: true

@@ -6,6 +6,8 @@ Schema: `docs/content-schema.md` · Rationale: `docs/stage0-reports/03-science-d
 
 > **Kit assumption (to confirm with the real kit).** Part IDs below are placeholders until the 3D Engineer publishes `content/catalogs/making-parts.json`. Exemplars assume: odd-hole beams (`beam-7`, `beam-9`, `beam-11`), standard and long pins (`pin`, `pin-long`), cross axles (`axle-6`, `axle-8`, `axle-10`), wheels whose radius is ≥ 2.5 hole-spacings (`wheel-m`), gears with **8 / 24 / 40 teeth** whose pairs 24+24 and 40+8 mesh at the **same 3-hole axle distance**, bushings (`bushing`), a crank handle (`crank`). If the kit differs, ratios and hole numbers must be recomputed and re-tested.
 
+Teacher-facing guides (Korean): `docs/teacher-guide.ko.md` (using the app) · `docs/content-authoring-guide.ko.md` (proposing and authoring new lessons; restates §11–13 for teachers).
+
 Structure: §1 sequence overview · §2 lesson outlines (10) · §3 Exemplar A (g1-2) · §4 Exemplar B (g3-4 / g5-6).
 
 ---
