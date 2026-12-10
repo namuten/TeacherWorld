@@ -5,6 +5,8 @@ import { timerRemaining, useSessionStore } from '../lesson-player/session-store'
 import { usePlayerUi } from '../lesson-player/ui-store';
 import { usePrefsStore } from '../shared/prefs-store';
 import { ShortcutTable } from './ShortcutTable';
+import { ExternalLink } from '../shared/ExternalLink';
+import { HELP_LINKS } from '../shared/help-links';
 import { usePinRequired } from './use-pin';
 
 /** B / . — blanks the display (presenter-remote "blank" button). Click to dismiss. */
@@ -39,15 +41,30 @@ export function Spotlight() {
 export function HelpOverlay() {
   const open = usePlayerUi((s) => s.help);
   const set = usePlayerUi((s) => s.set);
+  // Student mode: no way out to another site from the classroom screen.
+  const locked = useSessionStore((s) => s.locked);
   return (
     <Dialog
       open={open}
       onClose={() => set({ help: false })}
       title={t('help.title')}
       className="present:w-[min(96vw,110rem)]"
-      footer={<Button onClick={() => set({ help: false })}>{t('help.close')}</Button>}
+      // Focus stays on 닫기 (showModal would otherwise focus the manual link, and Enter would leave).
+      footer={
+        <Button onClick={() => set({ help: false })} data-autofocus>
+          {t('help.close')}
+        </Button>
+      }
     >
       <ShortcutTable twoColumn />
+      {!locked && (
+        <p className="mt-4 text-lg present:text-2xl" data-testid="help-guide">
+          {t('help.more')}{' '}
+          <ExternalLink href={HELP_LINKS.teacherGuide} className="font-bold text-accent underline underline-offset-4">
+            {t('nav.guide')}
+          </ExternalLink>
+        </p>
+      )}
     </Dialog>
   );
 }

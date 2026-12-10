@@ -1,4 +1,4 @@
-import { ArrowRight, Play, Settings } from 'lucide-react';
+import { ArrowRight, BookOpen, Play, Settings } from 'lucide-react';
 import { Link } from 'react-router';
 import { resolveText } from '@/contracts';
 import { getLesson } from '@/content-loader';
@@ -8,6 +8,8 @@ import { prepareResume, resumePath } from '../shared/resume';
 import { Card, buttonClasses, cn, t } from '@/ui';
 import { LAB_CARDS } from '../shared/labs';
 import { labPath } from '../shared/lesson-urls';
+import { ExternalLink } from '../shared/ExternalLink';
+import { HELP_LINKS } from '../shared/help-links';
 
 export default function LabPickerPage() {
   const index = useContent();
@@ -18,11 +20,15 @@ export default function LabPickerPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-[110rem] flex-col gap-8 px-6 py-8 2xl:px-12 2xl:py-12">
-      <header className="flex items-start gap-4">
+      <header className="flex flex-wrap items-start gap-4">
         <div className="flex-1">
           <h1 className="text-4xl font-extrabold 2xl:text-5xl">{t('app.title')}</h1>
           <p className="mt-2 text-xl text-ink-muted 2xl:text-2xl">{t('app.tagline')}</p>
         </div>
+        <ExternalLink href={HELP_LINKS.teacherGuide} className={buttonClasses('secondary', 'lg')} data-testid="home-guide-link">
+          <BookOpen aria-hidden className="size-6" />
+          {t('nav.guide')}
+        </ExternalLink>
         <Link to="/settings" className={buttonClasses('secondary', 'lg')}>
           <Settings aria-hidden className="size-6" />
           {t('nav.settings')}

@@ -12,7 +12,8 @@ export interface DialogProps {
 }
 
 /**
- * Native <dialog> (focus trap, Esc, top layer). Focus returns to the opener on close.
+ * Native <dialog> (focus trap, Esc, top layer). Focus returns to the opener on close. Mark the control
+ * that should get focus on open with `data-autofocus`.
  * Title and footer stay fixed; only the body scrolls, and it opens at the top — so focusing a footer
  * button never scrolls the title and first rows away (Stage 4 QA minor, HelpOverlay).
  */
@@ -27,6 +28,9 @@ export function Dialog({ open, onClose, title, children, footer, className }: Di
       else el.setAttribute('open', '');
       el.scrollTop = 0;
       if (bodyRef.current) bodyRef.current.scrollTop = 0;
+      // React's autoFocus runs before the dialog is open (a no-op), after which showModal focuses the
+      // first focusable element; a `data-autofocus` control wins instead (e.g. 닫기 over a link).
+      el.querySelector<HTMLElement>('[data-autofocus]')?.focus();
     } else if (!open && el.open) {
       if (typeof el.close === 'function') el.close();
       else el.removeAttribute('open');
@@ -48,7 +52,9 @@ export function Dialog({ open, onClose, title, children, footer, className }: Di
           <h2 className="shrink-0 text-2xl present:text-[1.75rem]" data-testid="dialog-title">
             {title}
           </h2>
-          <div ref={bodyRef} className="min-h-0 overflow-y-auto" data-testid="dialog-body">
+          {/* relative: absolutely positioned content (sr-only text) stays inside the scroller instead of
+              overflowing the dialog itself (Stage 5 R16 on the help overlay). */}
+          <div ref={bodyRef} className="relative min-h-0 overflow-y-auto" data-testid="dialog-body">
             {children}
           </div>
           {footer && <div className="mt-2 flex shrink-0 flex-wrap justify-end gap-3">{footer}</div>}

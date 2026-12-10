@@ -1,11 +1,20 @@
+import { ExternalLink as ExternalLinkIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { version } from '../../../package.json';
 import { usePrefsStore, type Prefs } from '../shared/prefs-store';
-import { Button, Card, ConfirmDialog, SegmentedControl, t, toast } from '@/ui';
+import { Button, Card, ConfirmDialog, SegmentedControl, t, toast, type StringKey } from '@/ui';
 import { clearAllData } from '../shared/clear-data';
 import { useResolvedQuality } from '../shared/resolved-quality';
 import { PageHeader } from '../shared/PageHeader';
 import { ShortcutTable } from '../presentation/ShortcutTable';
+import { ExternalLink } from '../shared/ExternalLink';
+import { HELP_LINKS, type HelpLinkId } from '../shared/help-links';
+
+const HELP_ITEMS: readonly { id: HelpLinkId; label: StringKey; desc: StringKey }[] = [
+  { id: 'teacherGuide', label: 'settings.help.guide', desc: 'settings.help.guideDesc' },
+  { id: 'authoringGuide', label: 'settings.help.authoring', desc: 'settings.help.authoringDesc' },
+  { id: 'proposeLesson', label: 'settings.help.propose', desc: 'settings.help.proposeDesc' },
+];
 
 
 
@@ -105,6 +114,20 @@ export default function SettingsPage() {
             </form>
           )}
           <p className="text-base text-ink-muted">{t('settings.pinNote')}</p>
+        </Card>
+        <Card className="flex flex-col gap-4 p-6" data-testid="settings-help">
+          <h2 className="text-2xl">{t('settings.help')}</h2>
+          <ul className="flex flex-col gap-3">
+            {HELP_ITEMS.map((item) => (
+              <li key={item.id} className="flex flex-col gap-1">
+                <ExternalLink href={HELP_LINKS[item.id]} className="inline-flex min-h-12 items-center gap-2 self-start text-xl font-bold text-accent underline underline-offset-4">
+                  {t(item.label)}
+                  <ExternalLinkIcon aria-hidden className="size-5" />
+                </ExternalLink>
+                <span className="text-lg text-ink-muted">{t(item.desc)}</span>
+              </li>
+            ))}
+          </ul>
         </Card>
         <Card className="flex flex-col gap-4 p-6">
           <h2 className="text-2xl">{t('settings.shortcuts')}</h2>
