@@ -14,6 +14,7 @@ const HELP_ITEMS: readonly { id: HelpLinkId; label: StringKey; desc: StringKey }
   { id: 'teacherGuide', label: 'settings.help.guide', desc: 'settings.help.guideDesc' },
   { id: 'authoringGuide', label: 'settings.help.authoring', desc: 'settings.help.authoringDesc' },
   { id: 'proposeLesson', label: 'settings.help.propose', desc: 'settings.help.proposeDesc' },
+  { id: 'designExamples', label: 'settings.help.designs', desc: 'settings.help.designsDesc' },
 ];
 
 

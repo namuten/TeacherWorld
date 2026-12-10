@@ -24,3 +24,4 @@ export { useContent, INCLUDE_DRAFTS } from './shared/content';
 export { useSessionStore, SESSION_STORAGE_KEY } from './lesson-player/session-store';
 export { usePlayerUi } from './lesson-player/ui-store';
 export { useDocumentPrefs, useReducedMotion } from './shared/use-document-prefs';
+export { HELP_LINKS, lessonDesignUrl } from './shared/help-links';
