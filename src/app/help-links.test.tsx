@@ -1,0 +1,72 @@
+// @vitest-environment jsdom
+/** Teacher guides reachable from the site: home header, settings "도움말", and the `?` overlay. */
+import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { DEFAULT_PREFS, usePlayerUi, usePrefsStore, useSessionStore } from '@/features';
+import { routes } from './routes';
+
+const GUIDE = 'https://github.com/namuten/TeacherWorld/blob/main/docs/teacher-guide.ko.md';
+const AUTHORING = 'https://github.com/namuten/TeacherWorld/blob/main/docs/content-authoring-guide.ko.md';
+const PROPOSE = 'https://github.com/namuten/TeacherWorld/issues/new/choose';
+const LOAD = { timeout: 10_000 };
+
+function renderAt(path: string) {
+  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
+}
+const expectNewTab = (a: HTMLElement, href: string) => {
+  expect(a).toHaveAttribute('href', href);
+  expect(a).toHaveAttribute('target', '_blank');
+  expect(a).toHaveAttribute('rel', 'noopener noreferrer');
+  expect(a).toHaveAccessibleName(/새 창에서 열림/);
+};
+
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  usePrefsStore.setState({ ...DEFAULT_PREFS });
+  useSessionStore.setState({ lessons: {}, locked: false, timer: { durationSec: 180, endsAt: null, remainingSec: 180 } });
+  usePlayerUi.setState({ help: false, blank: false, spotlight: false, timerOpen: false, confirmReset: false, timeUp: false, pinOpen: false });
+});
+afterEach(cleanup);
+
+describe('teacher guide links', { timeout: 20_000 }, () => {
+  it('home header has 사용 설명서 next to 설정, opening the manual in a new tab', async () => {
+    renderAt('/');
+    const link = await screen.findByRole('link', { name: /사용 설명서/ }, LOAD);
+    expectNewTab(link, GUIDE);
+    // Same header, same button styling as 설정.
+    const settings = screen.getByRole('link', { name: '설정' });
+    expect(link.closest('header')).toBe(settings.closest('header'));
+    expect(link.className).toBe(settings.className);
+  });
+
+  it('settings lists all three help links, each with a description', async () => {
+    renderAt('/settings');
+    const section = await screen.findByTestId('settings-help', undefined, LOAD);
+    expect(within(section).getByRole('heading', { name: '도움말' })).toBeInTheDocument();
+    const links = within(section).getAllByRole('link');
+    expect(links).toHaveLength(3);
+    expectNewTab(within(section).getByRole('link', { name: /사용 설명서/ }), GUIDE);
+    expectNewTab(within(section).getByRole('link', { name: /수업 만들기 가이드/ }), AUTHORING);
+    expectNewTab(within(section).getByRole('link', { name: /수업 제안하기/ }), PROPOSE);
+    expect(within(section).getAllByRole('listitem').every((li) => li.querySelector('span.text-ink-muted')?.textContent)).toBe(true);
+  });
+
+  it('the ? overlay ends with the manual link when unlocked, and hides it in student mode', async () => {
+    renderAt('/labs/making/lessons/gear-car-01/intro?band=g5-6');
+    await screen.findByTestId('player', undefined, LOAD);
+    act(() => {
+      usePlayerUi.setState({ help: true });
+    });
+    const line = await screen.findByTestId('help-guide');
+    expect(line).toHaveTextContent('자세한 사용법:');
+    expectNewTab(within(line).getByRole('link', { name: /사용 설명서/ }), GUIDE);
+    expect(screen.getByRole('button', { name: '닫기' })).toHaveFocus(); // not the link: Enter must not leave
+    act(() => {
+      useSessionStore.setState({ locked: true });
+    });
+    expect(screen.queryByTestId('help-guide')).toBeNull();
+    expect(screen.queryByRole('link', { name: /사용 설명서/ })).toBeNull();
+  });
+});
