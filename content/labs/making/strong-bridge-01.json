@@ -4,7 +4,7 @@
   "labId": "making",
   "version": "0.1.0",
   "status": "draft",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "title": "튼튼한 다리 만들기",
   "keyQuestion": "같은 막대로 더 튼튼한 다리를 만들려면 어떻게 해야 할까요?",
   "summary": "빔을 핀으로 이어 평평한 다리와 세모 뼈대(트러스) 다리를 만들고, 가운데를 눌렀을 때 어느 쪽이 모양을 지키는지 비교해요.",
@@ -774,7 +774,7 @@
           ],
           "feedback": {
             "correct": "맞아요! 핀 이음새가 돌아서 접혀요.",
-            "incorrect": "실험 a에서 평평한 다리가 어떻게 되었는지 떠올려 봐요."
+            "incorrect": "'평평한 다리' 실험에서 평평한 다리가 어떻게 되었는지 떠올려 봐요."
           },
           "misconceptionId": "mc-shape-material"
         },

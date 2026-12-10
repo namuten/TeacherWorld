@@ -52,6 +52,7 @@ export const ko = {
   'overview.start': '수업 시작',
   'overview.startPresent': '발표 모드로 시작',
   'overview.restart': '수업 다시 시작',
+  'overview.design': '이 수업의 설계서 보기',
   'overview.notFound': '레슨을 찾을 수 없어요.',
   'overview.buildUnit.student': '1인 1세트',
   'overview.buildUnit.pair': '2인 1세트',
@@ -309,6 +310,8 @@ export const ko = {
   'settings.help.authoringDesc': '새 수업을 만들어 앱에 추가하는 방법',
   'settings.help.propose': '수업 제안하기',
   'settings.help.proposeDesc': '만들고 싶은 수업이나 고칠 점을 GitHub에 남기기',
+  'settings.help.designs': '수업 설계 예시',
+  'settings.help.designsDesc': '공개된 수업을 템플릿으로 채운 예시',
   'settings.version': '버전 {v}',
   'settings.clearConfirm': '저장된 위치, 설정, 수업 기록을 모두 지울까요?',
 

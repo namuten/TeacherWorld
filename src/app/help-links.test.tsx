@@ -5,10 +5,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { DEFAULT_PREFS, usePlayerUi, usePrefsStore, useSessionStore } from '@/features';
 import { routes } from './routes';
+import { lessonDesignUrl } from '@/features';
 
 const GUIDE = 'https://github.com/namuten/TeacherWorld/blob/main/docs/teacher-guide.ko.md';
 const AUTHORING = 'https://github.com/namuten/TeacherWorld/blob/main/docs/content-authoring-guide.ko.md';
 const PROPOSE = 'https://github.com/namuten/TeacherWorld/issues/new/choose';
+const DESIGNS = 'https://github.com/namuten/TeacherWorld/blob/main/docs/lesson-designs/README.md';
+const SEESAW_DESIGN = 'https://github.com/namuten/TeacherWorld/blob/main/docs/lesson-designs/seesaw-01.md';
 const LOAD = { timeout: 10_000 };
 
 function renderAt(path: string) {
@@ -41,15 +44,17 @@ describe('teacher guide links', { timeout: 20_000 }, () => {
     expect(link.className).toBe(settings.className);
   });
 
-  it('settings lists all three help links, each with a description', async () => {
+  it('settings lists all four help links, each with a description', async () => {
     renderAt('/settings');
     const section = await screen.findByTestId('settings-help', undefined, LOAD);
     expect(within(section).getByRole('heading', { name: '도움말' })).toBeInTheDocument();
     const links = within(section).getAllByRole('link');
-    expect(links).toHaveLength(3);
+    expect(links).toHaveLength(4);
     expectNewTab(within(section).getByRole('link', { name: /사용 설명서/ }), GUIDE);
     expectNewTab(within(section).getByRole('link', { name: /수업 만들기 가이드/ }), AUTHORING);
     expectNewTab(within(section).getByRole('link', { name: /수업 제안하기/ }), PROPOSE);
+    expectNewTab(within(section).getByRole('link', { name: /수업 설계 예시/ }), DESIGNS);
+    expect(section).toHaveTextContent('공개된 수업을 템플릿으로 채운 예시');
     expect(within(section).getAllByRole('listitem').every((li) => li.querySelector('span.text-ink-muted')?.textContent)).toBe(true);
   });
 
@@ -68,5 +73,44 @@ describe('teacher guide links', { timeout: 20_000 }, () => {
     });
     expect(screen.queryByTestId('help-guide')).toBeNull();
     expect(screen.queryByRole('link', { name: /사용 설명서/ })).toBeNull();
+  });
+
+  it('the seesaw-01 overview links its design example in a new tab, below the start buttons', async () => {
+    renderAt('/labs/making/lessons/seesaw-01?band=g5-6');
+    const link = await screen.findByTestId('lesson-design-link', undefined, LOAD);
+    expect(link).toHaveTextContent('이 수업의 설계서 보기');
+    expectNewTab(link, SEESAW_DESIGN);
+    const start = screen.getByRole('link', { name: '수업 시작' });
+    expect(start.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(link.className).not.toContain('bg-accent'); // a text link, not a second primary button
+  });
+
+  it('a lesson without a design file has no design link', async () => {
+    renderAt('/labs/making/lessons/gear-car-01?band=g5-6');
+    await screen.findByRole('link', { name: '수업 시작' }, LOAD);
+    expect(screen.queryByTestId('lesson-design-link')).toBeNull();
+    expect(screen.queryByRole('link', { name: /설계서/ })).toBeNull();
+  });
+
+  it('the player never shows the design link, even for a lesson that has one', async () => {
+    renderAt('/labs/making/lessons/seesaw-01/intro?band=g5-6');
+    await screen.findByTestId('player', undefined, LOAD);
+    act(() => {
+      usePlayerUi.setState({ help: true });
+    });
+    await screen.findByTestId('help-guide');
+    expect(screen.queryByTestId('lesson-design-link')).toBeNull();
+    expect(screen.queryByRole('link', { name: /설계서/ })).toBeNull();
+  });
+});
+
+describe('lessonDesignUrl', () => {
+  it('returns the design file only for the four designed lessons', () => {
+    expect(lessonDesignUrl('making/seesaw-01')).toBe(SEESAW_DESIGN);
+    for (const id of ['making/stable-tower-01', 'making/gear-spinner-01', 'insect/insect-body-01']) {
+      expect(lessonDesignUrl(id)).toMatch(/\/docs\/lesson-designs\/[a-z0-9-]+\.md$/);
+    }
+    expect(lessonDesignUrl('making/gear-car-01')).toBeUndefined();
+    expect(lessonDesignUrl('making/seesaw-02')).toBeUndefined();
   });
 });

@@ -1,4 +1,4 @@
-import { History, Maximize, Play, RotateCcw, ShieldAlert } from 'lucide-react';
+import { ExternalLink as ExternalLinkIcon, FileText, History, Maximize, Play, RotateCcw, ShieldAlert } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { resolveText, type GradeBand } from '@/contracts';
 import { getCatalogForLab, getLesson, partName, stepsForBand } from '@/content-loader';
@@ -11,6 +11,8 @@ import { chooseBand, labPath, lessonIdFrom, stepPath } from '../shared/lesson-ur
 import { useSessionStore } from '../lesson-player/session-store';
 import { prepareResume, resumePath } from '../shared/resume';
 import { disposeLessonRuntimes } from '../lesson-player/lesson-runtime';
+import { ExternalLink } from '../shared/ExternalLink';
+import { lessonDesignUrl } from '../shared/help-links';
 
 export default function LessonOverviewPage() {
   const { labId = '', lessonSlug = '' } = useParams();
@@ -22,6 +24,7 @@ export default function LessonOverviewPage() {
   const lessonId = lessonIdFrom(labId, lessonSlug);
   const lesson = getLesson(index, lessonId);
   const saved = usePrefsStore((s) => s.positions[lessonId]);
+  const designUrl = lessonDesignUrl(lessonId);
 
   if (!lesson) {
     return (
@@ -148,23 +151,26 @@ export default function LessonOverviewPage() {
 
           {first && (
             <div className="flex flex-wrap gap-3">
+              {/* Labels never wrap; buttons size to their label (basis auto) and grow, so a button that
+                  doesn't fit moves to the next row instead of squeezing 수업 시작 onto two lines. */}
               {saved && saved.stepNumber > 1 && (
-                <Link to={resumePath(saved)} onClick={() => prepareResume(lessonId, saved)} className={buttonClasses('primary', 'xl', 'basis-full')} data-testid="resume-offer">
+                <Link to={resumePath(saved)} onClick={() => prepareResume(lessonId, saved)} className={buttonClasses('primary', 'xl', 'basis-full whitespace-nowrap')} data-testid="resume-offer">
                   <History aria-hidden className="size-7" />
                   {t('resume.action')} · {t('home.resumeStep', { step: saved.stepNumber })}
                 </Link>
               )}
-              <Link to={stepPath(labId, lessonSlug, first.id, { band })} className={buttonClasses(saved && saved.stepNumber > 1 ? 'secondary' : 'primary', 'xl', 'flex-1')}>
+              <Link to={stepPath(labId, lessonSlug, first.id, { band })} className={buttonClasses(saved && saved.stepNumber > 1 ? 'secondary' : 'primary', 'xl', 'grow whitespace-nowrap')}>
                 <Play aria-hidden className="size-7" />
                 {t('overview.start')}
               </Link>
-              <Link to={stepPath(labId, lessonSlug, first.id, { band, present: true })} className={buttonClasses('secondary', 'xl')}>
+              <Link to={stepPath(labId, lessonSlug, first.id, { band, present: true })} className={buttonClasses('secondary', 'xl', 'grow whitespace-nowrap')}>
                 <Maximize aria-hidden className="size-7" />
                 {t('overview.startPresent')}
               </Link>
               <Button
                 size="xl"
                 variant="ghost"
+                className="whitespace-nowrap"
                 icon={<RotateCcw aria-hidden className="size-6" />}
                 onClick={() => {
                   clearLesson(lessonId);
@@ -176,6 +182,19 @@ export default function LessonOverviewPage() {
                 {t('overview.restart')}
               </Button>
             </div>
+          )}
+
+          {/* Teacher-only, below the CTAs: a quiet text link, never inside the player. */}
+          {designUrl && (
+            <ExternalLink
+              href={designUrl}
+              className="inline-flex min-h-12 items-center gap-2 self-start rounded-ui px-1 text-lg font-semibold text-accent underline underline-offset-4"
+              data-testid="lesson-design-link"
+            >
+              <FileText aria-hidden className="size-5" />
+              {t('overview.design')}
+              <ExternalLinkIcon aria-hidden className="size-4" />
+            </ExternalLink>
           )}
         </div>
       </main>
