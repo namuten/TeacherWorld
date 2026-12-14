@@ -329,6 +329,8 @@ export const ko = {
   'webtoon.zoomHint': '그림을 누르면 크게 볼 수 있어요',
   'webtoon.close': '닫기',
   'webtoon.pageLabel': '{n}쪽',
+  'webtoon.cardButton': '웹툰',
+  'webtoon.cardButtonLabel': '{title} 웹툰 보기',
   'small.title': '큰 화면에서 사용해 주세요',
   'small.body': '이 실험실은 컴퓨터, 전자칠판, 태블릿 화면에 맞춰져 있어요.',
 } as const;

@@ -1,4 +1,5 @@
 import { BookOpen, ExternalLink as ExternalLinkIcon, FileText, History, Maximize, Play, RotateCcw, ShieldAlert } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { resolveText, type GradeBand } from '@/contracts';
 import { getCatalogForLab, getLesson, partName, stepsForBand } from '@/content-loader';
@@ -7,7 +8,8 @@ import { usePrefsStore } from '../shared/prefs-store';
 import { Badge, Button, Card, SegmentedControl, StateMessage, buttonClasses, t, toast } from '@/ui';
 import { PageHeader } from '../shared/PageHeader';
 import { KIND_COLOR, KIND_LABEL } from '../shared/kind';
-import { chooseBand, labPath, lessonIdFrom, stepPath, webtoonPath } from '../shared/lesson-urls';
+import { chooseBand, labPath, lessonIdFrom, stepPath } from '../shared/lesson-urls';
+import { WebtoonDialog } from '../webtoon/WebtoonDialog';
 import { useSessionStore } from '../lesson-player/session-store';
 import { prepareResume, resumePath } from '../shared/resume';
 import { disposeLessonRuntimes } from '../lesson-player/lesson-runtime';
@@ -24,6 +26,7 @@ export default function LessonOverviewPage() {
   const lessonId = lessonIdFrom(labId, lessonSlug);
   const lesson = getLesson(index, lessonId);
   const saved = usePrefsStore((s) => s.positions[lessonId]);
+  const [webtoonOpen, setWebtoonOpen] = useState(false);
   const designUrl = lessonDesignUrl(lessonId);
 
   if (!lesson) {
@@ -50,12 +53,11 @@ export default function LessonOverviewPage() {
         backTo={labPath(labId, lastGrade)}
         backLabel={t('nav.lessonList')}
         actions={
-          // Review webtoon for students at home (CR-7), opened from the header next to the title.
+          // Review webtoon (CR-7): opens as a layer popup over the overview; students use the /webtoon route.
           lesson.webtoon && (
-            <Link to={webtoonPath(labId, lessonSlug)} className={buttonClasses('secondary', 'md', 'whitespace-nowrap')} data-testid="webtoon-link">
-              <BookOpen aria-hidden className="size-6" />
+            <Button variant="secondary" className="whitespace-nowrap" icon={<BookOpen aria-hidden className="size-6" />} onClick={() => setWebtoonOpen(true)} data-testid="webtoon-link">
               {t('webtoon.open')}
-            </Link>
+            </Button>
           )
         }
       />
@@ -211,6 +213,7 @@ export default function LessonOverviewPage() {
           )}
         </div>
       </main>
+      <WebtoonDialog lesson={lesson} band={band} open={webtoonOpen} onClose={() => setWebtoonOpen(false)} />
     </>
   );
 }

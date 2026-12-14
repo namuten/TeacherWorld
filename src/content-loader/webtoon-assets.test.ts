@@ -22,8 +22,8 @@ describe('webtoon assets', () => {
   const index = readContent();
   const withWebtoon = [...index.lessons.values()].filter((l) => l.webtoon);
 
-  it('has a 5-page webtoon for making/gear-spinner-01', () => {
-    expect(index.lessons.get('making/gear-spinner-01')?.webtoon?.pages).toHaveLength(5);
+  it.each(['making/gear-spinner-01', 'making/seesaw-01'])('has a 5-page webtoon for %s', (id) => {
+    expect(index.lessons.get(id)?.webtoon?.pages).toHaveLength(5);
   });
 
   it('every webtoon page file exists under public/', () => {

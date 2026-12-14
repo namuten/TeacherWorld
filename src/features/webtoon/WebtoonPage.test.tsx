@@ -44,7 +44,7 @@ describe('WebtoonPage', () => {
   });
 
   it('shows the empty state for a lesson without a webtoon', async () => {
-    renderWebtoon('seesaw-01');
+    renderWebtoon('gear-car-01'); // no webtoon
     expect(await screen.findByText('이 수업에는 웹툰이 없어요')).toBeInTheDocument();
     expect(screen.queryAllByRole('img')).toHaveLength(0);
   });

@@ -12,3 +12,4 @@ docs/qa/runs/
 __pycache__/
 *.pyc
 /*.pdf
+/webtoon-sources/*.pdf
