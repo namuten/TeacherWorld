@@ -1,12 +1,14 @@
-import { CheckCircle2, Clock, ListOrdered } from 'lucide-react';
+import { BookOpen, CheckCircle2, Clock, ListOrdered } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { resolveText } from '@/contracts';
 import { GRADES, getLesson, gradeToBand, listLessons, stepsForBand } from '@/content-loader';
 import { INCLUDE_DRAFTS, useContent } from '../shared/content';
 import { usePrefsStore } from '../shared/prefs-store';
-import { Badge, Card, SegmentedControl, StateMessage, buttonClasses, t } from '@/ui';
+import { Badge, Button, Card, SegmentedControl, StateMessage, buttonClasses, t } from '@/ui';
 import { PageHeader } from '../shared/PageHeader';
 import { lessonPath, lessonSlug, parseGrade } from '../shared/lesson-urls';
+import { WebtoonDialog } from '../webtoon/WebtoonDialog';
 
 export default function LessonListPage() {
   const { labId = '' } = useParams();
@@ -17,6 +19,8 @@ export default function LessonListPage() {
   const setPref = usePrefsStore((s) => s.setPref);
   const lab = index.labs.get(labId);
   const grade = params.has('grade') ? parseGrade(params.get('grade')) : lastGrade;
+  // Kept after closing so the dialog closes natively (focus returns to the card button) instead of unmounting.
+  const [webtoon, setWebtoon] = useState<{ id: string; open: boolean } | null>(null);
 
   if (!lab || (lab.status !== 'published' && !INCLUDE_DRAFTS)) {
     return (
@@ -29,6 +33,7 @@ export default function LessonListPage() {
 
   const lessons = listLessons(index, { labId, grade: grade ?? undefined, includeDrafts: INCLUDE_DRAFTS });
   const band = grade ? gradeToBand(grade) : undefined;
+  const webtoonLesson = webtoon ? getLesson(index, webtoon.id) : undefined;
   const setGrade = (g: number) => {
     const next = g === 0 ? null : g;
     setPref('lastGrade', next);
@@ -58,7 +63,7 @@ export default function LessonListPage() {
               const b = band && l.gradeBands.includes(band) ? band : l.gradeBands[0] ?? 'g3-4';
               const stepCount = lesson ? stepsForBand(lesson, b).length : 0;
               return (
-                <li key={l.id}>
+                <li key={l.id} className="relative">
                   <Link to={lessonPath(labId, lessonSlug(l.id), band)} className="block h-full rounded-card">
                     <Card className="flex h-full flex-col gap-3 p-6 transition-shadow hover:shadow-lg">
                       <div className="flex flex-wrap gap-2">
@@ -75,18 +80,33 @@ export default function LessonListPage() {
                       </div>
                       <h2 className="text-2xl">{resolveText(l.title, b)}</h2>
                       <p className="flex-1 text-lg text-ink-muted">{resolveText(l.summary, b)}</p>
-                      <p className="flex gap-4 text-base font-semibold text-ink-muted">
+                      <p className={`flex gap-4 text-base font-semibold text-ink-muted${lesson?.webtoon ? ' pr-28' : ''}`}>
                         <span className="inline-flex items-center gap-1"><Clock aria-hidden className="size-5" />{t('list.minutes', { n: l.defaultMinutes })}</span>
                         <span className="inline-flex items-center gap-1"><ListOrdered aria-hidden className="size-5" />{t('list.steps', { n: stepCount })}</span>
                       </p>
                     </Card>
                   </Link>
+                  {/* Sibling of the card link (not inside it), so it never triggers the card's navigation. */}
+                  {lesson?.webtoon && (
+                    <Button
+                      variant="secondary"
+                      className="absolute right-4 bottom-4 whitespace-nowrap"
+                      icon={<BookOpen aria-hidden className="size-5" />}
+                      aria-label={t('webtoon.cardButtonLabel', { title: resolveText(l.title, b) })}
+                      onClick={() => setWebtoon({ id: l.id, open: true })}
+                    >
+                      {t('webtoon.cardButton')}
+                    </Button>
+                  )}
                 </li>
               );
             })}
           </ul>
         )}
       </main>
+      {webtoonLesson && webtoon && (
+        <WebtoonDialog key={webtoon.id} lesson={webtoonLesson} band={band} open={webtoon.open} onClose={() => setWebtoon({ ...webtoon, open: false })} />
+      )}
     </>
   );
 }

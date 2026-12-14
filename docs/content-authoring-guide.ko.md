@@ -265,9 +265,9 @@
 
 | 단계 | 할 일 | 하는 사람 |
 |---|---|---|
-| 1. 원본 만들기 | NotebookLM에 **수업 설계서 주소**를 소스로 넣고 웹툰을 만들어 PDF로 받습니다. 예: `https://github.com/namuten/TeacherWorld/blob/main/docs/lesson-designs/stable-tower-01.md`. 학년 눈높이는 지시문에 적습니다(예: "1–2학년 눈높이로"). | 제안 교사 |
+| 1. 원본 만들기 | NotebookLM에 **수업 설계서 주소**를 소스로 넣고 웹툰을 만들어 PDF로 받습니다. 예: `https://github.com/namuten/TeacherWorld/blob/main/docs/lesson-designs/stable-tower-01.md`. 학년 눈높이는 지시문에 적습니다. 기본 프롬프트: [`webtoon-sources/README.md`](../webtoon-sources/README.md#notebooklm-기본-프롬프트) | 제안 교사 |
 | 2. 과학 내용 점검 | 컷마다 방향·개수·결과가 수업과 맞는지 봅니다(2.3 점검표). 틀린 컷은 다시 만들거나, 3단계에서 고칠 곳을 적어 둡니다. | 제안 교사, 과학 검토자 |
-| 3. 이미지 만들기 | PDF를 저장소 맨 위 폴더에 두고(저장소에는 올라가지 않음) 아래 명령을 실행합니다. 쪽마다 웹용 이미지(너비 1600px)로 바꾸고, 오른쪽 아래 생성 도구 표시를 지우고, 용량(쪽당 400KB, 전체 2MB 이하)을 검사합니다. | 콘텐츠 팀 |
+| 3. 이미지 만들기 | PDF를 [`webtoon-sources/`](../webtoon-sources/README.md) 폴더에 `<수업>.pdf` 이름으로 넣고(저장소에는 올라가지 않음) 아래 명령을 실행합니다. 쪽마다 웹용 이미지(너비 1600px)로 바꾸고, 오른쪽 아래 생성 도구 표시를 지우고, 용량(쪽당 400KB, 전체 2MB 이하)을 검사합니다. | 콘텐츠 팀 |
 | 4. 레슨 파일에 넣기 | 레슨 JSON에 `webtoon` 항목을 넣습니다. 쪽마다 `alt`에 **그 쪽의 대사와 설명 전부**를 읽는 순서대로 적습니다(화면 낭독기용). 형식: [`docs/content-schema.md`](content-schema.md) | 콘텐츠 팀 |
 | 5. 확인 | 남은 표시가 없는지 검토용 이미지로 확인하고, `pnpm verify`를 통과시킨 뒤 휴대폰 크기 화면으로 웹툰 주소를 열어 봅니다. | 콘텐츠 팀 → 제안 교사 |
 
@@ -278,7 +278,7 @@
 **3단계 명령** (Pillow가 설치된 파이썬이 필요합니다. 프로젝트 의존성에는 넣지 않습니다.)
 ```bash
 python3 -m venv /tmp/webtoon-venv && /tmp/webtoon-venv/bin/pip install pillow
-PYTHON=/tmp/webtoon-venv/bin/python scripts/webtoon/build-webtoon.sh ./<원본>.pdf making/stable-tower-01
+PYTHON=/tmp/webtoon-venv/bin/python scripts/webtoon/build-webtoon.sh webtoon-sources/stable-tower-01.pdf making/stable-tower-01
 ```
 - 결과: `public/assets/content/making/stable-tower-01/webtoon/p1.webp … pN.webp`
 - 쪽 수는 PDF에서 자동으로 읽습니다. 명령이 끝나면 쪽별 용량, 검토용 이미지 폴더(쪽마다 오른쪽 아래 구석의 전·후 비교), 레슨 JSON에 붙여 넣을 `pages` 틀(`alt`는 비어 있음)을 출력합니다.

@@ -3,7 +3,7 @@
 #
 # Usage: scripts/webtoon/build-webtoon.sh <pdf> <lab>/<slug> [--fixes <file.py>]
 #   e.g. PYTHON=/path/to/venv/bin/python scripts/webtoon/build-webtoon.sh \
-#          ./세_번째_톱니바퀴는_왜_같은_쪽으로_돌까_.pdf making/gear-spinner-01 \
+#          webtoon-sources/gear-spinner-01.pdf making/gear-spinner-01 \
 #          --fixes scripts/webtoon/fixes/gear-spinner-01.py
 #
 # Writes public/assets/content/<lab>/<slug>/webtoon/p1.webp .. pN.webp

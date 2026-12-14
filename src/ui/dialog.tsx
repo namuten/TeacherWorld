@@ -8,6 +8,8 @@ export interface DialogProps {
   title: string;
   children?: ReactNode;
   footer?: ReactNode;
+  /** Controls shown at the end of the title row (e.g. a 닫기 button that stays visible while the body scrolls). */
+  actions?: ReactNode;
   className?: string;
 }
 
@@ -17,7 +19,7 @@ export interface DialogProps {
  * Title and footer stay fixed; only the body scrolls, and it opens at the top — so focusing a footer
  * button never scrolls the title and first rows away (Stage 4 QA minor, HelpOverlay).
  */
-export function Dialog({ open, onClose, title, children, footer, className }: DialogProps) {
+export function Dialog({ open, onClose, title, children, footer, actions, className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -40,18 +42,33 @@ export function Dialog({ open, onClose, title, children, footer, className }: Di
     <dialog
       ref={ref}
       aria-label={title}
-      onClose={onClose}
+      // React bubbles synthetic cancel/close through the component tree: stop them so Esc or closing a
+      // nested dialog (webtoon zoom inside the webtoon popup) never closes the dialog around it.
+      onClose={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
       onCancel={(e) => {
         e.preventDefault();
+        e.stopPropagation();
         onClose();
       }}
       className={cn('m-auto max-h-[calc(100dvh-2rem)] w-[min(92vw,40rem)] overflow-hidden rounded-card bg-surface p-0 text-ink shadow-2xl', className)}
     >
       {open && (
         <div className="flex max-h-[calc(100dvh-2rem)] flex-col gap-4 p-6">
-          <h2 className="shrink-0 text-2xl present:text-[1.75rem]" data-testid="dialog-title">
-            {title}
-          </h2>
+          {actions ? (
+            <div className="flex shrink-0 items-center gap-3">
+              <h2 className="min-w-0 flex-1 text-2xl present:text-[1.75rem]" data-testid="dialog-title">
+                {title}
+              </h2>
+              {actions}
+            </div>
+          ) : (
+            <h2 className="shrink-0 text-2xl present:text-[1.75rem]" data-testid="dialog-title">
+              {title}
+            </h2>
+          )}
           {/* relative: absolutely positioned content (sr-only text) stays inside the scroller instead of
               overflowing the dialog itself (Stage 5 R16 on the help overlay). */}
           <div ref={bodyRef} className="relative min-h-0 overflow-y-auto" data-testid="dialog-body">
