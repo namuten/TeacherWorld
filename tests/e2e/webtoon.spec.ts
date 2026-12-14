@@ -4,7 +4,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // Lesson webtoon pages (plans 2026-12-14-lesson-webtoon + seesaw webtoon). Student-facing, opened at home on phones.
 // Title, page count and credit come from the lesson JSON so the checks follow the content.
-const WEBTOON_LESSONS = ['gear-spinner-01', 'seesaw-01', 'stable-tower-01'] as const;
+const WEBTOON_LESSONS = ['gear-spinner-01', 'seesaw-01', 'stable-tower-01', 'lever-lift-01'] as const;
 
 interface WebtoonCase {
   slug: string;
@@ -167,8 +167,8 @@ test('lesson list webtoon buttons open the popup and the card still links to the
     await page.keyboard.press('Escape');
     await expect(dlg).toBeHidden();
   }
-  // Exactly the three lessons with a webtoon get a button (gear-car-01 has none).
-  await expect(page.getByRole('button', { name: /웹툰 보기$/ })).toHaveCount(3);
+  // Exactly the four lessons with a webtoon get a button (gear-car-01 has none).
+  await expect(page.getByRole('button', { name: /웹툰 보기$/ })).toHaveCount(4);
   // The card itself still navigates to the overview.
   await page.getByRole('link', { name: /빙글빙글 톱니바퀴/ }).first().click();
   await expect(page).toHaveURL(/#\/labs\/making\/lessons\/gear-spinner-01$/);
