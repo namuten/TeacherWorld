@@ -1,0 +1,991 @@
+{
+  "schemaVersion": 1,
+  "id": "plant/bean-life-01",
+  "labId": "plant",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-14",
+  "title": "강낭콩이 자라요",
+  "keyQuestion": {
+    "g1-2": "작은 강낭콩이 어떻게 변할까요?",
+    "g3-4": "강낭콩은 어떤 과정을 거쳐 자랄까요?"
+  },
+  "summary": "강낭콩의 3D 모형을 단계별로 돌려 보며 씨에서 뿌리, 떡잎, 본잎, 꽃, 꼬투리가 되는 과정을 살펴봐요.",
+  "gradeBands": [
+    "g1-2",
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "intro": 5,
+        "observe-seed": 6,
+        "observe-germinating": 6,
+        "observe-sprout": 7,
+        "observe-seedling": 7,
+        "observe-flowering": 7,
+        "observe-fruiting": 7,
+        "explain": 7,
+        "quiz": 5,
+        "wrap": 3
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": {
+        "g1-2": "강낭콩이 씨에서 자라 꼬투리가 되는 순서를 말해요.",
+        "all": "강낭콩이 씨에서 자라 꽃이 피고 꼬투리를 맺는 순서를 말해요."
+      }
+    },
+    {
+      "id": "o2",
+      "text": "씨에서 뿌리가 가장 먼저 나오는 것을 확인해요."
+    },
+    {
+      "id": "o3",
+      "text": "떡잎과 본잎을 구별해요.",
+      "bands": [
+        "g3-4"
+      ]
+    },
+    {
+      "id": "o4",
+      "text": "꼬투리 속 씨가 새 강낭콩이라는 것을 알아요."
+    }
+  ],
+  "concepts": [
+    "plant-life-cycle"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "생명",
+      "alignment": "core",
+      "note": {
+        "ko": "식물의 한살이(씨가 싹 터서 자라고 꽃이 피어 열매를 맺는 과정). 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "주변의 식물을 기르고 자라는 모습 관찰하기. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-leaf-first",
+      "belief": {
+        "ko": "씨에서 잎이 먼저 나온다."
+      },
+      "correction": {
+        "ko": "강낭콩 씨에서는 뿌리가 가장 먼저 나와 아래로 자란다. 떡잎은 그다음에 흙 위로 올라온다."
+      }
+    },
+    {
+      "id": "mc-cotyledon-is-leaf",
+      "belief": {
+        "ko": "떡잎과 본잎은 같다."
+      },
+      "correction": {
+        "ko": "떡잎은 씨 속에 들어 있던 잎이고, 본잎은 떡잎 다음에 새로 나오는 잎이다. 강낭콩의 떡잎은 두툼하고 점점 시들어 떨어진다."
+      }
+    },
+    {
+      "id": "mc-flower-no-job",
+      "belief": {
+        "ko": "꽃은 보기만 좋고 하는 일이 없다."
+      },
+      "correction": {
+        "ko": "꽃은 씨를 만드는 일을 한다. 강낭콩 꽃이 진 자리에서 꼬투리가 자라고, 그 속에 씨가 생긴다."
+      }
+    },
+    {
+      "id": "mc-new-seed-different",
+      "belief": {
+        "ko": "열매 속 씨는 처음 심은 씨와 다르다. 그 씨는 심을 수 없다."
+      },
+      "correction": {
+        "ko": "꼬투리 속 씨는 새 강낭콩이다. 잘 익어 마른 씨를 심으면 다시 강낭콩이 자란다."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ko": "진짜 강낭콩으로 실험할 때는 씨를 입에 넣거나 날것으로 먹지 않아요."
+    },
+    {
+      "ko": "흙을 만진 뒤에는 손을 깨끗이 씻어요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "3D 모형만으로 진행할 수 있습니다. 가능하면 물에 하루 불린 강낭콩, 싹이 튼 강낭콩, 화분에서 기른 강낭콩을 함께 보여 줍니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "관찰 단계마다 다른 모형이 나옵니다. 모든 모형은 왼쪽 옆에서 보는 시점으로 시작하며, 흙은 반투명하게 그려 뿌리가 보이게 했습니다."
+      }
+    },
+    {
+      "kind": "timing",
+      "text": {
+        "ko": "실제 강낭콩은 싹이 트고 꼬투리를 맺기까지 몇 달이 걸립니다. 모형은 그 과정을 단계별로 잘라 보여 줍니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "강낭콩 씨를 만나요",
+      "durationMin": 3,
+      "hook": "작은 강낭콩 한 알을 흙에 심으면 어떻게 될까요?",
+      "showKeyQuestion": true,
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "씨를 심으면 무엇이 먼저 나올지 학생들의 생각을 먼저 들어 봅니다. 다음 관찰 단계에서 다시 확인합니다."
+          },
+          "misconceptionId": "mc-leaf-first"
+        }
+      ]
+    },
+    {
+      "id": "observe-seed",
+      "kind": "observe",
+      "title": "강낭콩 씨",
+      "durationMin": 4,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "bean-seed",
+          "kind": "model",
+          "src": "procedural:bean?stage=seed",
+          "alt": {
+            "ko": "강낭콩 씨 3D 모형. 매끈한 씨껍질과 한쪽의 오목한 배꼽이 보여요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "seed",
+            "label": "씨",
+            "description": "강낭콩의 씨예요. 이 씨를 흙에 심어요.",
+            "anchor": "node:seed"
+          },
+          {
+            "id": "seed-coat",
+            "label": "씨껍질",
+            "description": "씨의 바깥을 감싸서 지켜 줘요.",
+            "anchor": "node:seed-coat"
+          },
+          {
+            "id": "hilum",
+            "label": "배꼽",
+            "description": {
+              "g1-2": "씨에 있는 작은 자국이에요.",
+              "all": "씨가 꼬투리에 붙어 있던 자리예요."
+            },
+            "anchor": "node:hilum"
+          }
+        ]
+      },
+      "prompts": [
+        "씨는 어떤 모양인가요?",
+        "씨에서 오목하게 들어간 곳을 찾아보세요."
+      ],
+      "prediction": {
+        "question": "씨에서 무엇이 먼저 나올까요?",
+        "choices": [
+          {
+            "id": "root",
+            "text": "뿌리"
+          },
+          {
+            "id": "leaf",
+            "text": "잎"
+          },
+          {
+            "id": "flower",
+            "text": "꽃"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "모형을 돌려 씨의 옆면을 살펴봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "배꼽은 씨의 오목한 쪽에 있어요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "예상의 답은 다음 단계에서 확인합니다. 강낭콩 씨에서는 뿌리가 가장 먼저 나옵니다."
+          },
+          "misconceptionId": "mc-leaf-first"
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "씨를 물에 불리면 물을 빨아들여 커지고 씨껍질에 주름이 생깁니다. 실물이 있으면 불리기 전과 후를 비교합니다."
+          },
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "씨의 색깔은 이름표를 켜기 전이나 '이름표 모두 숨기기'를 누른 뒤에 살펴봅니다. 이름표를 켜면 그 부분이 노랗게 강조됩니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "씨껍질은 씨의 겉면입니다. 1–2학년에게는 '씨를 감싼 옷'이라고 설명합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-germinating",
+      "kind": "observe",
+      "title": "뿌리가 나와요",
+      "durationMin": 4,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "bean-germinating",
+          "kind": "model",
+          "src": "procedural:bean?stage=germinating",
+          "alt": {
+            "ko": "흙 속의 강낭콩 3D 모형. 씨껍질이 갈라지고 뿌리가 아래로 나와 있어요. 아직 싹은 없어요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "seed-coat",
+            "label": "씨껍질",
+            "description": "씨가 물을 머금고 부풀어 씨껍질이 갈라졌어요.",
+            "anchor": "node:seed-coat"
+          },
+          {
+            "id": "root",
+            "label": "뿌리",
+            "description": {
+              "g1-2": "씨에서 가장 먼저 나왔어요.",
+              "all": "씨에서 가장 먼저 나와 흙 속 아래로 자라요."
+            },
+            "anchor": "node:root"
+          },
+          {
+            "id": "soil",
+            "label": "흙",
+            "description": "씨는 흙 속에서 싹이 터요.",
+            "anchor": "node:soil"
+          }
+        ]
+      },
+      "prompts": [
+        "씨에서 무엇이 먼저 나왔나요?",
+        "뿌리는 어느 쪽으로 자라나요?"
+      ],
+      "prediction": {
+        "question": "뿌리 다음에는 무엇이 흙 위로 나올까요?",
+        "choices": [
+          {
+            "id": "leaf",
+            "text": "잎"
+          },
+          {
+            "id": "flower",
+            "text": "꽃"
+          },
+          {
+            "id": "pod",
+            "text": "꼬투리"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "씨에서 아래로 뻗은 것을 찾아봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "앞 단계 예상의 답은 '뿌리'입니다. 다음 단계에서 떡잎이 흙 위로 올라옵니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"잎이 먼저 나온다\"고 예상한 학생과 함께 흙 속을 보며 뿌리가 먼저 나온 것을 확인합니다."
+          },
+          "misconceptionId": "mc-leaf-first"
+        }
+      ]
+    },
+    {
+      "id": "observe-sprout",
+      "kind": "observe",
+      "title": "싹이 터요",
+      "durationMin": 5,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "bean-sprout",
+          "kind": "model",
+          "src": "procedural:bean?stage=sprout",
+          "alt": {
+            "ko": "싹이 튼 강낭콩 3D 모형. 줄기가 흙 위로 떡잎 2장을 올렸고, 흙 속에는 뿌리가 보여요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "cotyledons",
+            "label": "떡잎",
+            "description": {
+              "g1-2": "흙 위로 처음 나온 잎 2장이에요.",
+              "all": "씨 속에 있던 두툼한 잎 2장이 흙 위로 올라왔어요."
+            },
+            "anchor": "node:cotyledons"
+          },
+          {
+            "id": "stem",
+            "label": "줄기",
+            "description": "떡잎을 흙 위로 들어 올려요.",
+            "anchor": "node:stem"
+          },
+          {
+            "id": "seed-coat",
+            "label": "씨껍질",
+            "description": "씨를 감싸고 있던 껍질이에요.",
+            "anchor": "node:seed-coat"
+          },
+          {
+            "id": "root",
+            "label": "뿌리",
+            "description": "흙 속에서 더 길게 자랐어요.",
+            "anchor": "node:root"
+          },
+          {
+            "id": "soil",
+            "label": "흙",
+            "description": "뿌리는 흙 속에, 떡잎은 흙 위에 있어요.",
+            "anchor": "node:soil"
+          }
+        ]
+      },
+      "prompts": [
+        "흙 위로 올라온 것은 무엇인가요?",
+        "떡잎은 몇 장인가요?",
+        "뿌리는 어떻게 달라졌나요?"
+      ],
+      "prediction": {
+        "question": "떡잎 사이에서 무엇이 자랄까요?",
+        "choices": [
+          {
+            "id": "new-leaves",
+            "text": "새 잎"
+          },
+          {
+            "id": "flower",
+            "text": "꽃"
+          },
+          {
+            "id": "root",
+            "text": "뿌리"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "흙 위와 흙 속을 나누어 살펴봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "줄기 끝에 달린 두툼한 잎을 세어 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "앞 단계 예상의 답은 '잎(떡잎)'입니다. 강낭콩은 떡잎이 흙 위로 올라오는 식물입니다. 떡잎 사이에서 본잎이 자랍니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "완두처럼 떡잎이 흙 속에 남는 식물도 있습니다. 이 수업에서는 강낭콩만 다룹니다."
+          },
+          "bands": [
+            "g3-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observe-seedling",
+      "kind": "observe",
+      "title": "떡잎과 본잎",
+      "durationMin": 5,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "bean-seedling",
+          "kind": "model",
+          "src": "procedural:bean?stage=seedling",
+          "alt": {
+            "ko": "어린 강낭콩 3D 모형. 시들어 가는 떡잎 2장 위로 본잎 한 쌍이 나와 있어요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "leaves",
+            "label": "본잎",
+            "description": {
+              "g1-2": "떡잎 다음에 새로 나온 잎이에요.",
+              "all": "떡잎 다음에 새로 나온 잎이에요. 떡잎보다 얇고 끝이 뾰족해요."
+            },
+            "anchor": "node:leaves"
+          },
+          {
+            "id": "cotyledons",
+            "label": "떡잎",
+            "description": {
+              "g1-2": "점점 작아지고 시들어요.",
+              "all": "속에 담긴 양분을 내주고 점점 시들어요."
+            },
+            "anchor": "node:cotyledons"
+          },
+          {
+            "id": "stem",
+            "label": "줄기",
+            "description": "위로 자라며 잎을 받쳐 줘요.",
+            "anchor": "node:stem"
+          },
+          {
+            "id": "root",
+            "label": "뿌리",
+            "description": "흙 속으로 더 깊이 자랐어요.",
+            "anchor": "node:root"
+          },
+          {
+            "id": "soil",
+            "label": "흙",
+            "description": "뿌리가 흙을 붙잡아 식물이 쓰러지지 않아요.",
+            "anchor": "node:soil"
+          }
+        ]
+      },
+      "prompts": [
+        "떡잎과 본잎은 어떻게 다른가요?",
+        "떡잎은 어떻게 변하고 있나요?"
+      ],
+      "prediction": {
+        "question": "떡잎은 앞으로 어떻게 될까요?",
+        "choices": [
+          {
+            "id": "grow",
+            "text": "계속 커져요"
+          },
+          {
+            "id": "wither",
+            "text": "시들어 떨어져요"
+          },
+          {
+            "id": "flower",
+            "text": "꽃이 돼요"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "아래쪽 잎과 위쪽 잎의 모양과 두께를 비교해 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "앞 단계 예상의 답은 '새 잎(본잎)'입니다. 떡잎은 씨 속에 있던 잎으로 양분을 담고 있고, 본잎이 자라면 시들어 떨어집니다. 예상의 답은 '시들어 떨어져요'입니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "모형의 첫 본잎은 홑잎 한 쌍입니다. 그다음에 나오는 본잎은 작은 잎 3장이 모인 잎(세겹잎)이며, 꽃 단계 모형에서 볼 수 있습니다. 둘 다 본잎입니다."
+          },
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"떡잎과 본잎은 같다\"가 나오면 두 잎의 모양, 두께, 나온 순서를 핫스폿으로 비교합니다."
+          },
+          "misconceptionId": "mc-cotyledon-is-leaf"
+        }
+      ]
+    },
+    {
+      "id": "observe-flowering",
+      "kind": "observe",
+      "title": "꽃이 펴요",
+      "durationMin": 5,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "bean-flowering",
+          "kind": "model",
+          "src": "procedural:bean?stage=flowering",
+          "alt": {
+            "ko": "꽃이 핀 강낭콩 3D 모형. 줄기에 잎이 많이 달렸고, 작은 꽃이 여러 송이 피어 있어요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "flowers",
+            "label": "꽃",
+            "description": "작은 꽃이 여러 송이 피었어요.",
+            "anchor": "node:flowers"
+          },
+          {
+            "id": "leaves",
+            "label": "본잎",
+            "description": {
+              "g1-2": "잎이 많아지고 커졌어요.",
+              "all": "잎이 세 장씩 모여 있어요."
+            },
+            "anchor": "node:leaves"
+          },
+          {
+            "id": "stem",
+            "label": "줄기",
+            "description": "키가 크고 굵어졌어요.",
+            "anchor": "node:stem"
+          },
+          {
+            "id": "root",
+            "label": "뿌리",
+            "description": "흙 속에서 식물을 붙잡아 줘요.",
+            "anchor": "node:root"
+          },
+          {
+            "id": "soil",
+            "label": "흙",
+            "description": "흙이 식물을 받쳐 줘요.",
+            "anchor": "node:soil"
+          }
+        ]
+      },
+      "prompts": [
+        "꽃은 어디에 피어 있나요?",
+        {
+          "g1-2": "어린 강낭콩과 비교해 무엇이 달라졌나요?",
+          "all": "본잎을 살펴보세요. 잎이 몇 장씩 모여 있나요?"
+        }
+      ],
+      "prediction": {
+        "question": "꽃이 진 자리에는 무엇이 생길까요?",
+        "choices": [
+          {
+            "id": "pod",
+            "text": "꼬투리"
+          },
+          {
+            "id": "root",
+            "text": "새 뿌리"
+          },
+          {
+            "id": "nothing",
+            "text": "아무것도 안 생겨요"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "모형을 돌려 잎 사이에 숨은 꽃을 찾아봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "앞 단계 예상의 답은 '시들어 떨어져요'입니다. 꽃이 핀 뒤 꽃가루받이가 되면 꽃이 진 자리에서 꼬투리가 자랍니다. 강낭콩은 주로 한 꽃 안에서 꽃가루받이가 일어납니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"꽃은 보기만 좋다\"는 생각을 꺼내고, 다음 단계에서 꽃이 진 자리를 확인하게 합니다."
+          },
+          "misconceptionId": "mc-flower-no-job"
+        }
+      ]
+    },
+    {
+      "id": "observe-fruiting",
+      "kind": "observe",
+      "title": "꼬투리가 생겨요",
+      "durationMin": 5,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "bean-fruiting",
+          "kind": "model",
+          "src": "procedural:bean?stage=fruiting",
+          "alt": {
+            "ko": "꼬투리가 달린 강낭콩 3D 모형. 꼬투리 하나가 열려 있어 속의 씨가 보여요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "pods",
+            "label": "꼬투리",
+            "description": "꽃이 진 자리에서 자랐어요.",
+            "anchor": "node:pods"
+          },
+          {
+            "id": "seeds",
+            "label": "씨",
+            "description": "꼬투리 속에 새 강낭콩이 들어 있어요.",
+            "anchor": "node:seeds"
+          },
+          {
+            "id": "leaves",
+            "label": "본잎",
+            "description": "잎이 세 장씩 모여 달려 있어요.",
+            "anchor": "node:leaves"
+          },
+          {
+            "id": "stem",
+            "label": "줄기",
+            "description": "꼬투리가 줄기에 달려 있어요.",
+            "anchor": "node:stem"
+          },
+          {
+            "id": "soil",
+            "label": "흙",
+            "description": "뿌리는 여전히 흙 속에 있어요.",
+            "anchor": "node:soil"
+          }
+        ]
+      },
+      "prompts": [
+        "꼬투리는 어디에 달려 있나요?",
+        "열린 꼬투리 속에 씨가 몇 개 있나요?",
+        "처음 심은 씨와 비교해 보세요."
+      ],
+      "prediction": {
+        "question": "꼬투리 속 씨는 처음 심은 씨와 같은 강낭콩일까요?",
+        "choices": [
+          {
+            "id": "same",
+            "text": "같은 강낭콩이에요"
+          },
+          {
+            "id": "different",
+            "text": "다른 식물의 씨예요"
+          },
+          {
+            "id": "unsure",
+            "text": "잘 모르겠어요"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "씨 단계의 모형을 떠올리며 모양을 비교해 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "앞 단계 예상의 답은 '꼬투리'입니다. 꼬투리는 강낭콩의 열매이고, 속의 씨는 새 강낭콩입니다. 이 씨를 심으면 다시 강낭콩이 자랍니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "덜 익은 초록 꼬투리 속 씨는 심어도 잘 싹트지 않습니다. 꼬투리가 누렇게 마른 뒤 씨를 거두어 심습니다."
+          },
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"열매 속 씨는 심을 수 없다\"가 나오면 이름표를 숨기고 씨 단계 모형과 꼬투리 속 씨를 번갈아 보며 같은 강낭콩임을 확인합니다."
+          },
+          "misconceptionId": "mc-new-seed-different"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "강낭콩의 한살이",
+      "durationMin": 4,
+      "body": [
+        {
+          "g1-2": "강낭콩은 씨, 뿌리, 떡잎, 본잎, 꽃, 꼬투리 순서로 자라요.",
+          "g3-4": "강낭콩은 씨 → 뿌리 → 떡잎 → 본잎 → 꽃 → 꼬투리(열매) 순서로 자라요."
+        },
+        "씨에서는 뿌리가 가장 먼저 나와요. 그다음 떡잎이 흙 위로 올라와요.",
+        {
+          "g1-2": "떡잎 다음에 본잎이 나와요. 떡잎은 점점 시들어요.",
+          "g3-4": "떡잎은 씨 속에 있던 잎이고, 본잎은 떡잎 다음에 새로 나온 잎이에요. 떡잎은 양분을 내주고 시들어요."
+        },
+        "꽃이 진 자리에 꼬투리가 생겨요. 꽃은 씨를 만드는 일을 해요.",
+        {
+          "g1-2": "꼬투리 속 씨는 새 강낭콩이에요. 다시 심으면 또 자라요.",
+          "g3-4": "꼬투리 속 씨는 새 강낭콩이에요. 씨가 싹 터서 자라고, 꽃이 피고 열매를 맺어 다시 씨를 만드는 과정을 식물의 한살이라고 해요."
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "떡잎"
+          },
+          "definition": "씨 속에 들어 있다가 싹이 틀 때 처음 나오는 잎"
+        },
+        {
+          "term": {
+            "ko": "본잎"
+          },
+          "definition": "떡잎 다음에 새로 나와 자라는 잎"
+        },
+        {
+          "term": {
+            "ko": "꼬투리"
+          },
+          "definition": "강낭콩의 열매. 속에 씨가 들어 있어요."
+        },
+        {
+          "term": {
+            "ko": "한살이"
+          },
+          "definition": "씨가 싹 터서 자라고 꽃이 피어 열매를 맺어 다시 씨를 만드는 과정",
+          "bands": [
+            "g3-4"
+          ]
+        }
+      ],
+      "misconceptionIds": [
+        "mc-leaf-first",
+        "mc-cotyledon-is-leaf",
+        "mc-flower-no-job",
+        "mc-new-seed-different"
+      ],
+      "realWorld": [
+        {
+          "text": "한살이를 관찰하기 좋은 식물: 강낭콩, 봉숭아, 나팔꽃"
+        },
+        {
+          "text": "우리가 먹는 콩, 쌀, 옥수수도 식물의 씨예요."
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 3,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "강낭콩 씨에서 가장 먼저 나오는 것은 무엇일까요?",
+          "choices": [
+            {
+              "id": "root",
+              "text": "뿌리"
+            },
+            {
+              "id": "cotyledons",
+              "text": "떡잎"
+            },
+            {
+              "id": "flower",
+              "text": "꽃"
+            }
+          ],
+          "answer": [
+            "root"
+          ],
+          "feedback": {
+            "correct": "맞아요! 뿌리가 가장 먼저 나와 아래로 자라요.",
+            "incorrect": "다시 생각해 봐요. '뿌리가 나와요' 모형을 떠올려 봐요.",
+            "perChoice": {
+              "cotyledons": "떡잎은 뿌리가 나온 다음에 흙 위로 올라와요."
+            }
+          },
+          "misconceptionId": "mc-leaf-first"
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "떡잎과 본잎은 같은 잎이에요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 떡잎은 씨 속에 있던 잎이고, 본잎은 그다음에 나온 잎이에요.",
+            "incorrect": "다시 생각해 봐요. 떡잎과 본잎 중 어느 잎이 먼저 나왔나요?"
+          },
+          "misconceptionId": "mc-cotyledon-is-leaf"
+        },
+        {
+          "id": "q3",
+          "type": "trueFalse",
+          "prompt": "꽃이 진 자리에 꼬투리가 생겨요.",
+          "answer": true,
+          "feedback": {
+            "correct": "맞아요! 꽃은 씨를 만드는 일을 해요.",
+            "incorrect": "다시 생각해 봐요. 꼬투리는 어디에서 자랐나요?"
+          },
+          "misconceptionId": "mc-flower-no-job"
+        },
+        {
+          "id": "q4",
+          "type": "ordering",
+          "bands": [
+            "g3-4"
+          ],
+          "prompt": "강낭콩이 자라는 순서대로 놓아 보세요.",
+          "items": [
+            {
+              "id": "flower",
+              "text": "꽃이 펴요"
+            },
+            {
+              "id": "seed",
+              "text": "씨를 심어요"
+            },
+            {
+              "id": "pod",
+              "text": "꼬투리가 생겨요"
+            },
+            {
+              "id": "cotyledons",
+              "text": "떡잎이 나와요"
+            },
+            {
+              "id": "root",
+              "text": "뿌리가 나와요"
+            }
+          ],
+          "answer": [
+            "seed",
+            "root",
+            "cotyledons",
+            "flower",
+            "pod"
+          ],
+          "feedback": {
+            "correct": "잘했어요! 씨, 뿌리, 떡잎, 꽃, 꼬투리 순서예요.",
+            "incorrect": "다시 생각해 봐요. 관찰한 모형의 순서를 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "꼬투리 속 씨를 심으면 무엇이 자랄까요?",
+          "choices": [
+            {
+              "id": "bean",
+              "text": "강낭콩"
+            },
+            {
+              "id": "other",
+              "text": "다른 꽃"
+            },
+            {
+              "id": "nothing",
+              "text": "아무것도 안 자라요"
+            }
+          ],
+          "answer": [
+            "bean"
+          ],
+          "feedback": {
+            "correct": "맞아요! 꼬투리 속 씨는 새 강낭콩이에요.",
+            "incorrect": "다시 생각해 봐요. 꼬투리 속 씨와 처음 심은 씨를 비교해 봐요.",
+            "perChoice": {
+              "nothing": "잘 익은 씨를 심으면 다시 싹이 터요."
+            }
+          },
+          "misconceptionId": "mc-new-seed-different"
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q3",
+        "q5"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 2,
+      "takeaways": [
+        "강낭콩 씨에서는 뿌리가 가장 먼저 나와요.",
+        {
+          "g1-2": "떡잎이 나온 뒤 본잎이 나와요.",
+          "g3-4": "떡잎이 흙 위로 나온 뒤 본잎이 나오고, 떡잎은 시들어요."
+        },
+        "꽃이 진 자리에 꼬투리가 생기고, 그 속에 새 씨가 있어요."
+      ],
+      "reflection": "꼬투리 속 씨를 다시 심으면 어떻게 될까요?",
+      "homeConnection": "강낭콩을 물에 불려 심고, 뿌리와 떡잎이 나온 날을 적어 봐요.",
+      "cleanupChecklist": false
+    }
+  ]
+}

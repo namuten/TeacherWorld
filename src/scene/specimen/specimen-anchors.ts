@@ -1,5 +1,5 @@
 import { Box3, Color, Mesh, MeshStandardMaterial, Sphere, Vector3, type Camera, type Object3D } from 'three';
-import { anchorNode } from './specimen-src';
+import { anchorNode, type SpecimenBackdrop } from './specimen-src';
 
 /** Minimum focus radius (U) on a specimen: a single eye is not framed at absurdly close zoom. */
 export const SPECIMEN_MIN_RADIUS = 1.2;
@@ -102,6 +102,17 @@ export function applyHighlights(root: Object3D, anchors: readonly string[]): voi
     o.material.emissive.copy(on ? HIGHLIGHT : NONE);
     o.material.emissiveIntensity = on ? 0.45 : 1;
   });
+}
+
+/**
+ * Holder offset that places a specimen in the workspace, centred on the origin in X/Z: `floor` rests
+ * its lowest point on y = 0 (the work plane); `water` (fish) floats it clear of where the floor
+ * was, by half its height (at least 0.5 U). Framing is unaffected (box fits are translation-free).
+ */
+export function specimenRestOffset(box: Box3, backdrop: SpecimenBackdrop, out = new Vector3()): Vector3 {
+  if (box.isEmpty()) return out.set(0, 0, 0);
+  const lift = backdrop === 'water' ? Math.max(0.5, (box.max.y - box.min.y) * 0.5) : 0;
+  return out.set(-(box.min.x + box.max.x) / 2, -box.min.y + lift, -(box.min.z + box.max.z) / 2);
 }
 
 /** CSS-px insets of the canvas covered by UI (presentation hotspot rail, caption, dock). */

@@ -13,9 +13,9 @@ import { watchContextLoss } from '../context-loss';
 import { hasWebGL } from '../webgl';
 import { WorkspaceApiContext, type AnchorScreen } from '../workspace-context';
 import { WorkspaceScene } from '../WorkspaceScene';
-import { anchorBounds, anchorLabelPoint, applyHighlights, projectBoxRect, insetViewOffset, missingAnchors, specimenBoxFit, specimenFocusSphere, type ViewInsets } from './specimen-anchors';
+import { anchorBounds, anchorLabelPoint, applyHighlights, projectBoxRect, insetViewOffset, missingAnchors, specimenBoxFit, specimenFocusSphere, specimenRestOffset, type ViewInsets } from './specimen-anchors';
 import { buildSpecimen } from './specimen-geometry';
-import { parseSpecimenSrc } from './specimen-src';
+import { parseSpecimenSrc, specimenBackdrop } from './specimen-src';
 import type { SpecimenApi, SpecimenEvent, SpecimenWorkspaceProps } from './types';
 
 const FOV = 40;
@@ -139,6 +139,8 @@ const SpecimenWorkspace = forwardRef<SpecimenApi, SpecimenWorkspaceProps>(functi
   const invalidate = useCallback(() => root.current?.invalidate(), []);
 
   const spec = useMemo(() => parseSpecimenSrc(model.src), [model.src]);
+  // Fish float in water (no floor, grid or shadow); every other specimen rests on the work plane.
+  const backdrop = specimenBackdrop(spec);
   const procedural = useMemo(() => buildSpecimen(spec), [spec]);
   const object = useCallback(() => procedural ?? loaded, [procedural, loaded]);
 
@@ -163,17 +165,16 @@ const SpecimenWorkspace = forwardRef<SpecimenApi, SpecimenWorkspaceProps>(functi
     emit({ type: 'qualityResolved', setting: quality, quality: resolved, ...(autoDrop ? { fps: autoDrop.fps } : {}) });
   }, [emit, quality, resolved, autoDrop]);
 
-  // Rest the specimen on the floor (lowest point at y = 0), centred on the origin in X/Z.
+  // Rest the specimen on the floor (lowest point at y = 0), or float it (water), centred in X/Z.
   useEffect(() => {
     const g = holder.current;
     const o = object();
     if (!g || !o) return;
     g.position.set(0, 0, 0);
     g.updateWorldMatrix(true, true);
-    const b = new Box3().setFromObject(o);
-    if (!b.isEmpty()) g.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
+    specimenRestOffset(new Box3().setFromObject(o), backdrop, g.position);
     invalidate();
-  }, [object, ready, invalidate]);
+  }, [object, ready, invalidate, backdrop]);
 
   // Content check: hotspot anchors the specimen does not provide.
   const anchorKey = (anchors ?? []).join('|');
@@ -310,7 +311,7 @@ const SpecimenWorkspace = forwardRef<SpecimenApi, SpecimenWorkspaceProps>(functi
   if (!webgl) return <div className={className} data-testid="specimen-workspace" data-webgl="unavailable" />;
 
   return (
-    <div ref={containerRef} className={className} data-testid="specimen-workspace" data-specimen={spec.kind} style={{ touchAction: 'none' }}>
+    <div ref={containerRef} className={className} data-testid="specimen-workspace" data-specimen={spec.kind} data-backdrop={backdrop} style={{ touchAction: 'none' }}>
       <Canvas
         frameloop="demand"
         dpr={profile.dpr as number | [number, number]}
@@ -323,7 +324,7 @@ const SpecimenWorkspace = forwardRef<SpecimenApi, SpecimenWorkspaceProps>(functi
           emit({ type: 'ready' });
         }}
       >
-        <WorkspaceScene controlsRef={controls} contrast={contrast} shadows={profile.shadows} shadowMapSize={profile.shadowMapSize} />
+        <WorkspaceScene controlsRef={controls} contrast={contrast} backdrop={backdrop} shadows={profile.shadows} shadowMapSize={profile.shadowMapSize} />
         {quality === 'auto' && !autoDrop && <QualityGovernor onResolve={onAutoResolve} isAnimating={isAnimating} />}
         <group ref={holder} name="specimen-holder">
           {/* Specimens are built head toward +X; turn them to face the `front` camera (+Z) so the

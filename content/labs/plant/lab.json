@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "plant",
+  "version": "0.1.0",
+  "title": {
+    "ko": "식물 실험실"
+  },
+  "description": {
+    "g1-2": "강낭콩 모형을 돌려 보며 자라는 모습을 살펴봐요.",
+    "all": "3D 모형으로 식물이 씨에서 자라 다시 씨를 만드는 과정을 관찰해요."
+  },
+  "capabilities": [
+    "specimenObserve"
+  ],
+  "lessonOrder": [
+    "plant/bean-life-01"
+  ],
+  "status": "draft"
+}

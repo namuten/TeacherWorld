@@ -4,7 +4,8 @@ import { act, render } from '@testing-library/react';
 import { Suspense, createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { createAssemblyEngine } from '@/engine';
-import { WorkspaceScene } from './WorkspaceScene';
+import type { Color, Scene } from 'three';
+import { WATER_BG, WATER_BG_HC, WorkspaceScene } from './WorkspaceScene';
 import { Workspace, type WorkspaceApi } from './index';
 
 describe('WorkspaceScene (smoke, test-renderer)', () => {
@@ -17,6 +18,24 @@ describe('WorkspaceScene (smoke, test-renderer)', () => {
     expect(types).toContain('HemisphereLight');
     expect(types).toContain('DirectionalLight');
     await renderer.unmount();
+  });
+
+  it('water backdrop (fish): no work plane, grid or shadow catcher; water-tinted background; lights kept', async () => {
+    const water = await ReactThreeTestRenderer.create(<WorkspaceScene withControls={false} backdrop="water" shadows />);
+    const names = water.scene.children.map((c) => c.instance.name);
+    for (const n of ['work-plane', 'work-grid', 'shadow-catcher']) expect(names).not.toContain(n);
+    const types = water.scene.children.map((c) => c.type);
+    expect(types).toContain('HemisphereLight');
+    expect(types).toContain('DirectionalLight');
+    expect(((water.scene.instance as Scene).background as Color).getHexString()).toBe(WATER_BG.slice(1));
+    await water.unmount();
+    const hc = await ReactThreeTestRenderer.create(<WorkspaceScene withControls={false} backdrop="water" contrast="high" />);
+    expect(((hc.scene.instance as Scene).background as Color).getHexString()).toBe(WATER_BG_HC.slice(1));
+    await hc.unmount();
+    const floor = await ReactThreeTestRenderer.create(<WorkspaceScene withControls={false} shadows />);
+    const floorNames = floor.scene.children.map((c) => c.instance.name);
+    for (const n of ['work-plane', 'work-grid', 'shadow-catcher']) expect(floorNames).toContain(n);
+    await floor.unmount();
   });
 });
 

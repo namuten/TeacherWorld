@@ -1,4 +1,11 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
+
+// The e2e build includes drafts (VITE_INCLUDE_DRAFTS), so a planned lab card shows 「곧 만나요」 only
+// while the lab has no content at all (derived from content/labs, like stage6-qa's manifest).
+const PLANNED_LAB_IDS = ['making', 'insect', 'plant', 'animal'] as const;
+const COMING_SOON_LAB_COUNT = PLANNED_LAB_IDS.filter((id) => !existsSync(join(process.cwd(), 'content/labs', id, 'lab.json'))).length;
 
 const NAV_WAIT_MS = 300; // exceeds NAV_DEBOUNCE_MS (250ms) in use-player-controls.ts
 
@@ -10,14 +17,14 @@ test.describe('Stage 1 Classroom Foundation', () => {
     await page.goto('./');
     await expect(page.getByRole('heading', { name: 'SciencePlay Lab' })).toBeVisible();
 
-    // Making and Insect labs enabled; Plant and Animal disabled with "곧 만나요"
+    // Making and Insect labs enabled; labs without content are disabled with "곧 만나요"
     const makingLink = page.getByRole('link', { name: '만들기 실험실' });
     await expect(makingLink).toBeVisible();
     const insectLink = page.getByRole('link', { name: '곤충 실험실' });
     await expect(insectLink).toBeVisible();
     await expect(insectLink).toHaveAttribute('href', /#\/labs\/insect$/);
-    await expect(page.locator('[aria-disabled="true"]')).toHaveCount(2);
-    await expect(page.getByText('곧 만나요')).toHaveCount(2);
+    await expect(page.locator('[aria-disabled="true"]')).toHaveCount(COMING_SOON_LAB_COUNT);
+    await expect(page.getByText('곧 만나요')).toHaveCount(COMING_SOON_LAB_COUNT);
 
     // Home -> Making lesson list
     await makingLink.click();

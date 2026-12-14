@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "id": "animal/fish-bird-01",
+  "labId": "animal",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-14",
+  "title": "물고기와 새, 어떻게 다를까?",
+  "keyQuestion": {
+    "g1-2": "물고기와 새는 무엇이 다를까요?",
+    "g3-4": "물에 사는 동물과 하늘을 나는 동물은 생김새가 어떻게 다를까요?"
+  },
+  "summary": "물고기와 새의 3D 모형을 돌려 보며 사는 곳, 움직이는 방법, 몸을 덮은 것, 숨 쉬는 곳을 비교해요.",
+  "gradeBands": [
+    "g1-2",
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "intro": 6,
+        "observe-fish": 14,
+        "observe-bird": 14,
+        "explain": 12,
+        "quiz": 9,
+        "wrap": 5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "물고기에서 아가미, 비늘, 지느러미를 찾아요."
+    },
+    {
+      "id": "o2",
+      "text": "새에서 부리, 깃털, 날개 2개, 다리 2개를 찾아요."
+    },
+    {
+      "id": "o3",
+      "text": "물고기와 새의 다른 점을 말해요.",
+      "bands": [
+        "g1-2"
+      ]
+    },
+    {
+      "id": "o4",
+      "text": "사는 곳, 움직이는 방법, 몸을 덮은 것, 숨 쉬는 곳으로 물고기와 새를 비교해요.",
+      "bands": [
+        "g3-4"
+      ]
+    }
+  ],
+  "concepts": [
+    "animal-habitat-features",
+    "animal-classification"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "생명",
+      "alignment": "core",
+      "note": {
+        "ko": "동물의 생활(사는 곳에 따른 동물의 생김새와 움직이는 방법). 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "주변의 동물 생김새 관찰·비교하기. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-fish-breathe-air",
+      "belief": {
+        "ko": "물고기도 코(폐)로 숨 쉰다."
+      },
+      "correction": {
+        "ko": "물고기는 아가미로 물속에서 숨을 쉰다. 물고기의 콧구멍은 냄새를 맡는 곳이다."
+      }
+    },
+    {
+      "id": "mc-wings-means-bird",
+      "belief": {
+        "ko": "날개가 있으면 모두 새다."
+      },
+      "correction": {
+        "ko": "나비, 잠자리 같은 곤충과 박쥐도 날개가 있지만 새가 아니다. 새는 몸이 깃털로 덮여 있고 이빨 없는 부리가 있다."
+      }
+    },
+    {
+      "id": "mc-bird-four-legs",
+      "belief": {
+        "ko": "새는 다리가 4개다. 날개도 다리다."
+      },
+      "correction": {
+        "ko": "새의 다리는 2개이다. 날개 2개는 나는 데 쓰고, 걷거나 설 때는 다리 2개를 쓴다."
+      }
+    },
+    {
+      "id": "mc-water-animals-are-fish",
+      "belief": {
+        "ko": "물에 사는 동물은 모두 물고기다."
+      },
+      "correction": {
+        "ko": "고래, 거북, 오징어처럼 물에 살아도 물고기가 아닌 동물이 많다. 고래는 폐로 숨을 쉰다."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ko": "진짜 물고기나 새를 관찰할 때는 손으로 만지지 않고 눈으로만 봐요."
+    },
+    {
+      "ko": "어항이나 새장을 두드리지 않아요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "3D 모형만으로 진행할 수 있습니다. 가능하면 교실 어항의 물고기나 새 사진을 함께 준비합니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "물고기 모형은 물속 배경에, 새 모형은 바닥에 서 있는 모습으로 나옵니다. 두 모형 모두 왼쪽 옆에서 보는 시점으로 시작합니다. 특정 종이 아닌 일반적인 물고기(붕어 느낌)와 새입니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "물고기와 새를 만나요",
+      "durationMin": 4,
+      "hook": "물속에 사는 물고기와 하늘을 나는 새, 생김새가 어떻게 다를까요?",
+      "showKeyQuestion": true,
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "물에 사는 동물과 날개가 있는 동물을 말하게 하고 칠판에 적어 둡니다. 마지막에 물고기와 새인지 다시 나눕니다."
+          },
+          "misconceptionId": "mc-water-animals-are-fish"
+        }
+      ]
+    },
+    {
+      "id": "observe-fish",
+      "kind": "observe",
+      "title": "물고기 몸 관찰",
+      "durationMin": 10,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "fish",
+          "kind": "model",
+          "src": "procedural:fish",
+          "alt": {
+            "ko": "물속의 물고기 3D 모형. 머리 옆의 아가미 덮개, 비늘로 덮인 몸, 여러 개의 지느러미가 보여요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "head",
+            "label": "머리",
+            "description": "눈, 입, 아가미가 있어요.",
+            "anchor": "node:head"
+          },
+          {
+            "id": "eyes",
+            "label": "눈",
+            "description": "머리 양쪽에 하나씩 있어요.",
+            "anchor": "node:eyes"
+          },
+          {
+            "id": "mouth",
+            "label": "입",
+            "description": {
+              "g1-2": "먹이를 먹는 곳이에요.",
+              "all": "먹이를 먹어요. 입으로 들어온 물은 아가미로 나가요."
+            },
+            "anchor": "node:mouth"
+          },
+          {
+            "id": "gills",
+            "label": "아가미",
+            "description": "이 덮개 안쪽에 아가미가 있어요. 물속에서 숨을 쉬어요.",
+            "anchor": "node:gills"
+          },
+          {
+            "id": "body",
+            "label": "몸",
+            "description": {
+              "g1-2": "몸이 길쭉하고 매끈해요.",
+              "all": "몸이 유선형(앞은 둥글고 뒤로 갈수록 가늘어지는 모양)이라 물속에서 잘 나아가요."
+            },
+            "anchor": "node:body"
+          },
+          {
+            "id": "scales",
+            "label": "비늘",
+            "description": {
+              "g1-2": "몸을 덮은 작은 조각이에요.",
+              "all": "작은 비늘이 겹겹이 몸을 덮어 지켜 줘요."
+            },
+            "anchor": "node:scales"
+          },
+          {
+            "id": "fins",
+            "label": "지느러미",
+            "description": {
+              "g1-2": "지느러미를 움직여 헤엄쳐요.",
+              "all": "등, 가슴, 배, 꼬리 쪽에 있어요. 방향을 바꾸고 균형을 잡아요."
+            },
+            "anchor": "node:fins"
+          },
+          {
+            "id": "fin-tail",
+            "label": "꼬리지느러미",
+            "description": "꼬리를 좌우로 흔들어 앞으로 나아가요.",
+            "anchor": "node:fin-tail"
+          }
+        ]
+      },
+      "prompts": [
+        "물고기의 몸은 어떤 모양인가요?",
+        "몸을 덮고 있는 것은 무엇인가요?",
+        "지느러미는 어디어디에 있나요?"
+      ],
+      "prediction": {
+        "question": "물고기는 어디로 숨을 쉴까요?",
+        "choices": [
+          {
+            "id": "nose",
+            "text": "코"
+          },
+          {
+            "id": "gills",
+            "text": "아가미"
+          },
+          {
+            "id": "fins",
+            "text": "지느러미"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "머리 옆, 눈 뒤쪽의 덮개를 찾아봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "모형을 돌려 등, 배, 꼬리 쪽의 지느러미를 세어 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "물고기는 아가미로 물속에서 숨을 쉽니다. 아가미는 머리 옆 아가미뚜껑 안쪽에 있어 모형에서는 덮개를 가리킵니다. 몸은 비늘로 덮여 있고, 지느러미와 꼬리로 헤엄칩니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "지느러미는 등지느러미, 가슴지느러미, 배지느러미, 뒷지느러미, 꼬리지느러미로 나뉩니다. 가슴·배지느러미는 양쪽에 한 쌍씩 있습니다. 모형을 돌려 하나씩 찾게 합니다."
+          },
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"물고기도 코로 숨 쉰다\"가 나오면 물고기의 콧구멍은 냄새를 맡는 곳이고, 숨은 아가미로 쉰다고 알려 줍니다. 물고기가 입을 뻐끔거리며 물을 들이마시면 그 물이 아가미를 지나 나갑니다."
+          },
+          "misconceptionId": "mc-fish-breathe-air"
+        }
+      ]
+    },
+    {
+      "id": "observe-bird",
+      "kind": "observe",
+      "title": "새 몸 관찰",
+      "durationMin": 10,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "bird",
+          "kind": "model",
+          "src": "procedural:bird",
+          "alt": {
+            "ko": "두 다리로 서 있는 새 3D 모형. 부리, 깃털로 덮인 몸, 반쯤 편 날개 2개, 꼬리가 보여요."
+          }
+        },
+        "hotspots": [
+          {
+            "id": "head",
+            "label": "머리",
+            "description": "부리와 눈이 있어요.",
+            "anchor": "node:head"
+          },
+          {
+            "id": "eyes",
+            "label": "눈",
+            "description": "머리 양쪽에 하나씩 있어요.",
+            "anchor": "node:eyes"
+          },
+          {
+            "id": "beak",
+            "label": "부리",
+            "description": {
+              "g1-2": "단단한 부리로 먹이를 먹어요. 이빨은 없어요.",
+              "all": "이빨이 없는 단단한 부리로 먹이를 집어 먹어요."
+            },
+            "anchor": "node:beak"
+          },
+          {
+            "id": "feathers",
+            "label": "깃털",
+            "description": {
+              "g1-2": "몸이 깃털로 덮여 있어요.",
+              "all": "깃털이 몸을 덮어 따뜻하게 지켜 주고, 날 때도 도와요."
+            },
+            "anchor": "node:feathers"
+          },
+          {
+            "id": "wings",
+            "label": "날개",
+            "description": "날개는 2개예요. 날개를 펄럭여 날아요.",
+            "anchor": "node:wings"
+          },
+          {
+            "id": "tail",
+            "label": "꼬리",
+            "description": "꼬리 깃털로 날 때 방향과 균형을 잡아요.",
+            "anchor": "node:tail"
+          },
+          {
+            "id": "legs",
+            "label": "다리",
+            "description": "다리는 2개예요. 두 다리로 서고 걸어요.",
+            "anchor": "node:legs"
+          },
+          {
+            "id": "feet",
+            "label": "발",
+            "description": "발가락으로 땅을 딛거나 나뭇가지를 잡아요.",
+            "anchor": "node:feet"
+          }
+        ]
+      },
+      "prompts": [
+        "새의 몸은 무엇으로 덮여 있나요?",
+        "날개와 다리는 각각 몇 개인가요?",
+        "물고기와 다른 점을 찾아보세요."
+      ],
+      "prediction": {
+        "question": "새의 다리는 몇 개일까요?",
+        "choices": [
+          {
+            "id": "two",
+            "text": "2개"
+          },
+          {
+            "id": "four",
+            "text": "4개"
+          },
+          {
+            "id": "six",
+            "text": "6개"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "땅을 딛고 있는 것만 세어 봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "날개는 다리가 아니에요. 날개와 다리를 따로 세어 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "새는 다리 2개와 날개 2개가 있고, 몸은 깃털로 덮여 있습니다. 부리에는 이빨이 없습니다. 새는 폐로 공기를 마셔 숨을 쉽니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "새의 날개는 앞다리가 변한 것이지만 걷는 데는 쓰지 않습니다. 다리를 셀 때는 땅을 딛는 것만 셉니다."
+          },
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "옆에서 보면 반대쪽 날개가 몸에 가려집니다. 날개를 셀 때는 모형을 위나 앞에서 보이게 돌리거나 날개 핫스폿에 초점을 맞춥니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"새는 다리가 4개다\"가 나오면 날개와 다리 핫스폿을 번갈아 보여 주며 따로 셉니다."
+          },
+          "misconceptionId": "mc-bird-four-legs"
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"날개가 있으면 새다\"가 나오면 나비와 박쥐를 예로 들어, 깃털과 부리가 있는지 묻습니다."
+          },
+          "misconceptionId": "mc-wings-means-bird"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "물고기와 새 비교",
+      "durationMin": 8,
+      "body": [
+        "사는 곳: 물고기는 물속에서 살아요. 새는 하늘을 날고, 땅이나 나무에서 쉬어요.",
+        "움직이는 방법: 물고기는 지느러미와 꼬리로 헤엄쳐요. 새는 날개 2개로 날고, 다리 2개로 걸어요.",
+        "몸을 덮은 것: 물고기의 몸은 비늘로, 새의 몸은 깃털로 덮여 있어요.",
+        {
+          "g1-2": "숨 쉬는 곳: 물고기는 아가미로 물속에서 숨을 쉬어요. 새는 우리처럼 공기를 마셔 숨을 쉬어요.",
+          "g3-4": "숨 쉬는 곳: 물고기는 아가미로 물속에서 숨을 쉬어요. 새는 우리처럼 폐로 공기를 마셔 숨을 쉬어요."
+        },
+        "날개가 있다고 모두 새는 아니에요. 나비와 박쥐도 날개가 있지만 깃털과 부리가 없어요.",
+        {
+          "g1-2": "물에 산다고 모두 물고기는 아니에요. 고래와 거북도 물에 살아요.",
+          "g3-4": "물에 산다고 모두 물고기는 아니에요. 고래는 물에 살지만 폐로 숨을 쉬어요."
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "아가미"
+          },
+          "definition": "물고기가 물속에서 숨을 쉬는 곳"
+        },
+        {
+          "term": {
+            "ko": "지느러미"
+          },
+          "definition": "물고기가 헤엄치고 방향을 바꿀 때 쓰는 몸의 부분"
+        },
+        {
+          "term": {
+            "ko": "비늘"
+          },
+          "definition": "물고기의 몸을 덮어 지켜 주는 작고 얇은 조각"
+        },
+        {
+          "term": {
+            "ko": "깃털"
+          },
+          "definition": "새의 몸을 덮고 있는 털. 몸을 따뜻하게 하고 나는 것을 도와요."
+        },
+        {
+          "term": {
+            "ko": "부리"
+          },
+          "definition": "이빨 없이 단단하게 튀어나온 새의 입"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-fish-breathe-air",
+        "mc-wings-means-bird",
+        "mc-bird-four-legs",
+        "mc-water-animals-are-fish"
+      ],
+      "realWorld": [
+        {
+          "text": "물고기: 붕어, 잉어, 고등어"
+        },
+        {
+          "text": "새: 참새, 비둘기, 까치, 닭"
+        },
+        {
+          "text": "물에 살지만 물고기가 아닌 동물: 고래, 거북, 오징어"
+        },
+        {
+          "text": "날개가 있지만 새가 아닌 동물: 나비, 잠자리, 박쥐"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 5,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "물고기는 무엇으로 숨을 쉴까요?",
+          "choices": [
+            {
+              "id": "nose",
+              "text": "코"
+            },
+            {
+              "id": "gills",
+              "text": "아가미"
+            },
+            {
+              "id": "fins",
+              "text": "지느러미"
+            }
+          ],
+          "answer": [
+            "gills"
+          ],
+          "feedback": {
+            "correct": "맞아요! 물고기는 아가미로 물속에서 숨을 쉬어요.",
+            "incorrect": "다시 생각해 봐요. 머리 옆 덮개 안쪽에 무엇이 있었나요?",
+            "perChoice": {
+              "nose": "물고기의 콧구멍은 냄새를 맡는 곳이에요. 숨은 아가미로 쉬어요.",
+              "fins": "지느러미는 헤엄칠 때 써요."
+            }
+          },
+          "misconceptionId": "mc-fish-breathe-air"
+        },
+        {
+          "id": "q2",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "새의 다리는 몇 개일까요?",
+          "choices": [
+            {
+              "id": "two",
+              "text": "2개"
+            },
+            {
+              "id": "four",
+              "text": "4개"
+            },
+            {
+              "id": "six",
+              "text": "6개"
+            }
+          ],
+          "answer": [
+            "two"
+          ],
+          "feedback": {
+            "correct": "맞아요! 새는 다리 2개와 날개 2개가 있어요.",
+            "incorrect": "다시 생각해 봐요. 새 모형에서 땅을 딛는 다리를 세어 봐요.",
+            "perChoice": {
+              "four": "날개는 다리가 아니에요. 새는 다리 2개, 날개 2개예요.",
+              "six": "다리가 6개인 것은 곤충이에요."
+            }
+          },
+          "misconceptionId": "mc-bird-four-legs"
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": true,
+          "prompt": "새를 모두 골라 보세요.",
+          "choices": [
+            {
+              "id": "sparrow",
+              "text": "참새"
+            },
+            {
+              "id": "chicken",
+              "text": "닭"
+            },
+            {
+              "id": "bat",
+              "text": "박쥐"
+            },
+            {
+              "id": "butterfly",
+              "text": "나비"
+            }
+          ],
+          "answer": [
+            "sparrow",
+            "chicken"
+          ],
+          "feedback": {
+            "correct": "맞아요! 참새와 닭은 깃털과 부리가 있는 새예요.",
+            "incorrect": "다시 생각해 봐요. 깃털과 부리가 있는지 떠올려 봐요.",
+            "perChoice": {
+              "bat": "박쥐는 날개가 있지만 깃털과 부리가 없어서 새가 아니에요.",
+              "butterfly": "나비는 날개가 있는 곤충이에요."
+            }
+          },
+          "misconceptionId": "mc-wings-means-bird"
+        },
+        {
+          "id": "q4",
+          "type": "trueFalse",
+          "prompt": "물에 사는 동물은 모두 물고기예요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 고래와 거북은 물에 살지만 물고기가 아니에요.",
+            "incorrect": "다시 생각해 봐요. 고래와 거북도 물고기일까요?"
+          },
+          "misconceptionId": "mc-water-animals-are-fish"
+        },
+        {
+          "id": "q5",
+          "type": "trueFalse",
+          "bands": [
+            "g3-4"
+          ],
+          "prompt": "새의 부리에는 이빨이 있어요.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 새의 부리에는 이빨이 없어요.",
+            "incorrect": "다시 생각해 봐요. 새 모형의 부리 핫스폿을 떠올려 봐요."
+          }
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q4"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 3,
+      "takeaways": [
+        "물고기는 아가미로 숨 쉬고, 지느러미로 헤엄쳐요. 몸은 비늘로 덮여 있어요.",
+        "새는 날개 2개와 다리 2개가 있고, 몸은 깃털로 덮여 있어요.",
+        {
+          "g1-2": "물고기와 새는 사는 곳에 알맞은 생김새를 가지고 있어요.",
+          "g3-4": "동물의 생김새와 움직이는 방법은 사는 곳에서 살아가기에 알맞아요."
+        }
+      ],
+      "reflection": "처음에 말한 동물 중에서 물고기와 새는 무엇일까요?",
+      "homeConnection": "집 근처에서 본 새의 날개와 다리를 세어 보고, 물고기와 다른 점을 말해 봐요.",
+      "cleanupChecklist": false
+    }
+  ]
+}
