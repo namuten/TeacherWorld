@@ -279,7 +279,12 @@ class R:
     def pred(self, p, sb, label='예상해 봐요'):
         if not p: return
         self.field(label, p['question'], bands=sb)
-        self.w('  - 보기: ' + ' / '.join(tx(c['text']) for c in p['choices']))
+        per = [(BL[b], ' / '.join(tx(c['text'], b) for c in p['choices'])) for b in sb]
+        if len({x for _, x in per}) == 1:
+            self.w('  - 보기: ' + per[0][1])
+        else:
+            self.w('  - 보기:')
+            for b, x in per: self.w(f'    - {b}: {x}')
 
     def k_intro(self, s, sb):
         self.field('여는 질문(훅)', s['hook'], bands=sb)
@@ -471,7 +476,7 @@ LESSONS = [('stable-tower-01', 'making/stable-tower-01'), ('seesaw-01', 'making/
            ('rolling-car-01', 'making/rolling-car-01'), ('strong-bridge-01', 'making/strong-bridge-01'),
            ('crank-winch-01', 'making/crank-winch-01'), ('gear-car-01', 'making/gear-car-01'),
            ('pulley-crane-01', 'making/pulley-crane-01'), ('rubber-car-01', 'making/rubber-car-01'),
-           ('cam-toy-01', 'making/cam-toy-01')]
+           ('cam-toy-01', 'making/cam-toy-01'), ('lever-lift-01', 'making/lever-lift-01')]
 for slug, path in LESSONS:
     L = json.load(open(f'{REPO}/content/labs/{path}.json'))
     r = R(L, slug)
