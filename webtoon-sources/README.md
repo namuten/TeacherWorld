@@ -52,4 +52,4 @@ PYTHON=<Pillow 있는 python> scripts/webtoon/build-webtoon.sh webtoon-sources/<
 | 파일 | 수업 | 원래 제목 | 웹툰 반영 |
 |---|---|---|---|
 | `gear-spinner-01.pdf` | 빙글빙글 톱니바퀴 | 세 번째 톱니바퀴는 왜 같은 쪽으로 돌까? | ✅ 2026-12-14 |
-| `seesaw-01.pdf` | 균형 잡는 시소 | 무거운 쪽이 쿵! 시소 균형의 비밀 | 작업 중 (4쪽 아래 컷 다시 만드는 중) |
+| `seesaw-01.pdf` | 균형 잡는 시소 | 무거운 쪽이 쿵! 시소 균형의 비밀 | ✅ 2026-12-14 (4쪽 아래 컷은 `scripts/webtoon/fixes/seesaw-01.py`로 3 대 1로 수정) |
