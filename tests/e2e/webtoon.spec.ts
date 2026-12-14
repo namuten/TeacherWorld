@@ -4,7 +4,8 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // Lesson webtoon pages (plans 2026-12-14-lesson-webtoon + seesaw webtoon). Student-facing, opened at home on phones.
 // Title, page count and credit come from the lesson JSON so the checks follow the content.
-const WEBTOON_LESSONS = ['gear-spinner-01', 'seesaw-01', 'stable-tower-01', 'lever-lift-01'] as const;
+/** `<lab>/<slug>` of every lesson with a webtoon. */
+const WEBTOON_LESSONS = ['making/gear-spinner-01', 'making/seesaw-01', 'making/stable-tower-01', 'making/lever-lift-01', 'animal/fish-bird-01', 'plant/bean-life-01'] as const;
 
 interface WebtoonCase {
   slug: string;
@@ -15,15 +16,16 @@ interface WebtoonCase {
   credit: string | null;
 }
 
-function loadCase(slug: string): WebtoonCase {
-  const lesson = JSON.parse(readFileSync(join(process.cwd(), 'content/labs/making', `${slug}.json`), 'utf8')) as {
+function loadCase(id: string): WebtoonCase {
+  const [lab, slug] = id.split('/') as [string, string];
+  const lesson = JSON.parse(readFileSync(join(process.cwd(), 'content/labs', lab, `${slug}.json`), 'utf8')) as {
     webtoon?: { title: unknown; pages: unknown[]; credit?: string };
   };
   if (!lesson.webtoon) throw new Error(`${slug} has no webtoon in its lesson JSON`);
   const { title, pages, credit } = lesson.webtoon;
   return {
     slug,
-    route: `./#/labs/making/lessons/${slug}/webtoon`,
+    route: `./#/labs/${lab}/lessons/${slug}/webtoon`,
     title: typeof title === 'string' ? title : null,
     pageCount: pages.length,
     credit: credit ?? null,
