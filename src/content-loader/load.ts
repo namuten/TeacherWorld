@@ -114,6 +114,8 @@ function validateLesson(lesson: Lesson, file: string, index: ContentIndex, optio
 
   // Rule 2 — unique ids.
   dupes(steps.map((s) => s.id)).forEach((d) => err(`duplicate step id ${d}`));
+  // Step id "webtoon" would be shadowed by the lesson webtoon route (CR-7).
+  steps.forEach((s, i) => { if (s.id === 'webtoon') err('reserved step id webtoon', `steps.${i}`); });
 
   // Rule 9 — band filters.
   const checkBands = (b: readonly GradeBand[] | undefined, path: string) =>

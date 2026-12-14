@@ -11,3 +11,4 @@ playwright-report/
 docs/qa/runs/
 __pycache__/
 *.pyc
+/*.pdf

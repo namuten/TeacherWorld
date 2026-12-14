@@ -1,4 +1,4 @@
-import { ExternalLink as ExternalLinkIcon, FileText, History, Maximize, Play, RotateCcw, ShieldAlert } from 'lucide-react';
+import { BookOpen, ExternalLink as ExternalLinkIcon, FileText, History, Maximize, Play, RotateCcw, ShieldAlert } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { resolveText, type GradeBand } from '@/contracts';
 import { getCatalogForLab, getLesson, partName, stepsForBand } from '@/content-loader';
@@ -7,7 +7,7 @@ import { usePrefsStore } from '../shared/prefs-store';
 import { Badge, Button, Card, SegmentedControl, StateMessage, buttonClasses, t, toast } from '@/ui';
 import { PageHeader } from '../shared/PageHeader';
 import { KIND_COLOR, KIND_LABEL } from '../shared/kind';
-import { chooseBand, labPath, lessonIdFrom, stepPath } from '../shared/lesson-urls';
+import { chooseBand, labPath, lessonIdFrom, stepPath, webtoonPath } from '../shared/lesson-urls';
 import { useSessionStore } from '../lesson-player/session-store';
 import { prepareResume, resumePath } from '../shared/resume';
 import { disposeLessonRuntimes } from '../lesson-player/lesson-runtime';
@@ -45,7 +45,20 @@ export default function LessonOverviewPage() {
 
   return (
     <>
-      <PageHeader title={tx(lesson.title)} backTo={labPath(labId, lastGrade)} backLabel={t('nav.lessonList')} />
+      <PageHeader
+        title={tx(lesson.title)}
+        backTo={labPath(labId, lastGrade)}
+        backLabel={t('nav.lessonList')}
+        actions={
+          // Review webtoon for students at home (CR-7), opened from the header next to the title.
+          lesson.webtoon && (
+            <Link to={webtoonPath(labId, lessonSlug)} className={buttonClasses('secondary', 'md', 'whitespace-nowrap')} data-testid="webtoon-link">
+              <BookOpen aria-hidden className="size-6" />
+              {t('webtoon.open')}
+            </Link>
+          )
+        }
+      />
       <main className="mx-auto grid max-w-[110rem] gap-6 px-6 py-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] 2xl:px-12">
         <div className="flex flex-col gap-6">
           <Card className="flex flex-col gap-3 p-6">

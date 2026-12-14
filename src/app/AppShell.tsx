@@ -30,3 +30,20 @@ export function AppShell() {
     </>
   );
 }
+
+/**
+ * Root for student pages opened at home on a phone (the review webtoon): same prefs, live region and
+ * toasts as AppShell, but no small-screen notice — these pages are built mobile first.
+ */
+export function StudentShell() {
+  useDocumentPrefs();
+  return (
+    <>
+      <Suspense fallback={<PageFallback />}>
+        <Outlet />
+      </Suspense>
+      <LiveRegion />
+      <ToastViewport />
+    </>
+  );
+}

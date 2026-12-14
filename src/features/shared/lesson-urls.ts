@@ -15,6 +15,10 @@ export function labPath(labId: string, grade?: number | null): string {
 export function lessonPath(labId: string, slug: string, band?: GradeBand): string {
   return `/labs/${labId}/lessons/${slug}${band ? `?band=${band}` : ''}`;
 }
+/** Student review webtoon (CR-7); step id "webtoon" is reserved so this never collides with stepPath. */
+export function webtoonPath(labId: string, slug: string): string {
+  return `/labs/${labId}/lessons/${slug}/webtoon`;
+}
 export function stepPath(labId: string, slug: string, stepId: string, opts: { band?: GradeBand; present?: boolean } = {}): string {
   const q = new URLSearchParams();
   if (opts.band) q.set('band', opts.band);

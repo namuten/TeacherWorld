@@ -324,6 +324,11 @@ export const ko = {
   'error.body': '화면을 불러오지 못했어요. 홈으로 돌아가 다시 시도해 주세요.',
   'error.notFound': '페이지를 찾을 수 없어요.',
   'error.notFoundBody': '주소가 바뀌었거나 없는 페이지예요. 홈에서 다시 골라 주세요.',
+  'webtoon.empty': '이 수업에는 웹툰이 없어요',
+  'webtoon.open': '복습 웹툰 보기',
+  'webtoon.zoomHint': '그림을 누르면 크게 볼 수 있어요',
+  'webtoon.close': '닫기',
+  'webtoon.pageLabel': '{n}쪽',
   'small.title': '큰 화면에서 사용해 주세요',
   'small.body': '이 실험실은 컴퓨터, 전자칠판, 태블릿 화면에 맞춰져 있어요.',
 } as const;

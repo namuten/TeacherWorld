@@ -44,6 +44,16 @@ describe('buildContentIndex', () => {
     ]));
   });
 
+  it('rejects step id "webtoon" (reserved by the webtoon route)', () => {
+    const raw = readFixture('valid');
+    const key = 'content/labs/making/pin-beam-01.json';
+    const lesson = structuredClone(raw.files[key]) as { steps: { id: string }[] };
+    lesson.steps[1]!.id = 'webtoon';
+    const { issues } = buildContentIndex({ files: { ...raw.files, [key]: lesson } });
+    const errors = issues.filter((i) => i.level === 'error');
+    expect(errors.some((i) => i.message.includes('reserved step id webtoon') && i.path === 'steps.1')).toBe(true);
+  });
+
   it('rejects a file whose name does not match the lesson id', () => {
     const raw = readFixture('valid');
     const files = { ...raw.files, 'content/labs/making/other-01.json': raw.files['content/labs/making/pin-beam-01.json'] };
