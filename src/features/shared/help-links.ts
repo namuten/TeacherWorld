@@ -24,6 +24,8 @@ export const DESIGNED_LESSON_SLUGS: ReadonlySet<string> = new Set([
   'gear-spinner-01',
   'insect-body-01',
   'lever-lift-01',
+  'bean-life-01',
+  'fish-bird-01',
   // drafts (Making lab)
   'rolling-car-01',
   'strong-bridge-01',
@@ -32,9 +34,6 @@ export const DESIGNED_LESSON_SLUGS: ReadonlySet<string> = new Set([
   'pulley-crane-01',
   'rubber-car-01',
   'cam-toy-01',
-  // drafts (plant / animal labs)
-  'bean-life-01',
-  'fish-bird-01',
 ]);
 
 /** The lesson's design example on GitHub; `lessonId` is `lab/slug` (or a bare slug). Undefined without one. */
