@@ -26,14 +26,14 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('app routes (smoke)', () => {
-  it('home shows the product title, Making and Insect enabled (Stage 5), the other labs as "곧 만나요"', async () => {
+  it('home shows the product title and every lab enabled (drafts included in dev/test)', async () => {
     renderAt('/');
     expect(await screen.findByRole('heading', { level: 1, name: 'SciencePlay Lab' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '만들기 실험실' })).toHaveAttribute('href', '/labs/making');
     expect(screen.getByRole('link', { name: '곤충 실험실' })).toHaveAttribute('href', '/labs/insect');
-    for (const name of ['식물 실험실', '동물 실험실']) {
-      expect(screen.getByLabelText(`${name} — 곧 만나요`)).toHaveAttribute('aria-disabled', 'true');
-    }
+    expect(screen.getByRole('link', { name: '식물 실험실' })).toHaveAttribute('href', '/labs/plant');
+    expect(screen.getByRole('link', { name: '동물 실험실' })).toHaveAttribute('href', '/labs/animal');
+    expect(screen.queryByText('곧 만나요')).toBeNull();
   });
 
   it('lesson list filters by grade and remembers it', async () => {

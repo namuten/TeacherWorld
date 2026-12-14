@@ -1,6 +1,11 @@
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+
+// The e2e build includes drafts (VITE_INCLUDE_DRAFTS), so a planned lab card shows 「곧 만나요」 only
+// while the lab has no content at all (derived from content/labs, like stage6-qa's manifest).
+const PLANNED_LAB_IDS = ['making', 'insect', 'plant', 'animal'] as const;
+const COMING_SOON_LAB_COUNT = PLANNED_LAB_IDS.filter((id) => !existsSync(join(process.cwd(), 'content/labs', id, 'lab.json'))).length;
 
 const SCREENSHOT_DIR = join(process.cwd(), 'docs/qa/stage5-screenshots');
 const BASE = './#/labs/insect/lessons/insect-body-01';
@@ -737,13 +742,13 @@ test.describe('Stage 5 — Insect Lab Play-through & Features', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     await setPrefs(page);
 
-    // Home: Making + Insect enabled; Plant + Animal disabled
+    // Home: Making + Insect enabled; labs without content disabled
     await page.goto('./');
     const insectLink = page.getByRole('link', { name: '곤충 실험실' });
     await expect(insectLink).toBeVisible();
     await expect(page.getByRole('link', { name: '만들기 실험실' })).toBeVisible();
-    await expect(page.locator('[aria-disabled="true"]')).toHaveCount(2);
-    await expect(page.getByText('곧 만나요')).toHaveCount(2);
+    await expect(page.locator('[aria-disabled="true"]')).toHaveCount(COMING_SOON_LAB_COUNT);
+    await expect(page.getByText('곧 만나요')).toHaveCount(COMING_SOON_LAB_COUNT);
 
     // Insect lab list & grade filters
     await insectLink.click();

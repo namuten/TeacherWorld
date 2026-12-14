@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { Group, Mesh, MeshStandardMaterial, Vector3, type Object3D } from 'three';
+import { Box3, Group, Mesh, MeshStandardMaterial, Vector3, type Object3D } from 'three';
 import { describe, expect, it } from 'vitest';
-import { anchorCentre, anchorObject, anchorSphere, applyHighlights, missingAnchors, SPECIMEN_MIN_RADIUS } from './specimen-anchors';
+import { anchorBounds, anchorCentre, anchorObject, anchorSphere, applyHighlights, missingAnchors, SPECIMEN_MIN_RADIUS, specimenRestOffset } from './specimen-anchors';
 import { buildSpecimen } from './specimen-geometry';
-import { parseSpecimenSrc, specimenAnchors, type SpecimenSpec } from './specimen-src';
+import { parseSpecimenSrc, specimenAnchors, specimenBackdrop, type SpecimenSpec } from './specimen-src';
 
 const build = (src: string) => {
   const spec = parseSpecimenSrc(src);
@@ -40,6 +40,57 @@ describe('parseSpecimenSrc', () => {
     expect(parseSpecimenSrc('procedural:snail')).toMatchObject({ kind: 'unknown' });
     expect(parseSpecimenSrc('procedural:spider?scale=-1')).toMatchObject({ scale: 1 });
     expect(buildSpecimen({ kind: 'glb', src: 'x.glb' })).toBeNull();
+  });
+
+  it('reads bean (6 growth stages, default seed), fish and bird', () => {
+    expect(parseSpecimenSrc('procedural:bean')).toEqual({ kind: 'bean', stage: 'seed', color: null, scale: 1 });
+    expect(parseSpecimenSrc('procedural:bean?stage=flowering')).toMatchObject({ kind: 'bean', stage: 'flowering' });
+    expect(parseSpecimenSrc('procedural:bean?stage=flower')).toEqual({ kind: 'unknown', src: 'procedural:bean?stage=flower', reason: 'unknown bean stage "flower"' });
+    expect(parseSpecimenSrc('procedural:fish')).toEqual({ kind: 'fish', color: null, scale: 1 });
+    expect(parseSpecimenSrc('procedural:bird?scale=2')).toMatchObject({ kind: 'bird', scale: 2 });
+    expect(parseSpecimenSrc('procedural:fish?color=%23ff8800')).toMatchObject({ color: '#ff8800' });
+  });
+});
+
+describe('specimenAnchors: plant and animal contract (spec table)', () => {
+  const a = (src: string) => specimenAnchors(parseSpecimenSrc(src));
+  const n = (...names: string[]) => names.map((x) => `node:${x}`);
+  it('bean stages', () => {
+    expect(a('procedural:bean?stage=seed')).toEqual(n('seed', 'seed-coat', 'hilum'));
+    expect(a('procedural:bean?stage=germinating')).toEqual(n('seed-coat', 'root', 'soil'));
+    expect(a('procedural:bean?stage=sprout')).toEqual(n('seed-coat', 'root', 'cotyledons', 'stem', 'soil'));
+    expect(a('procedural:bean?stage=seedling')).toEqual(n('root', 'stem', 'cotyledons', 'leaves', 'soil'));
+    expect(a('procedural:bean?stage=flowering')).toEqual(n('root', 'stem', 'leaves', 'flowers', 'soil'));
+    expect(a('procedural:bean?stage=fruiting')).toEqual(n('root', 'stem', 'leaves', 'pods', 'seeds', 'soil'));
+  });
+  it('fish and bird', () => {
+    expect(a('procedural:fish')).toEqual(n('head', 'eyes', 'mouth', 'gills', 'body', 'scales', 'fins', 'fin-dorsal', 'fin-pectoral', 'fin-pelvic', 'fin-anal', 'fin-tail'));
+    expect(a('procedural:bird')).toEqual(n('head', 'eyes', 'beak', 'body', 'feathers', 'wings', 'wing-l', 'wing-r', 'tail', 'legs', 'leg-l', 'leg-r', 'feet'));
+  });
+});
+
+describe('specimenRestOffset (workspace placement)', () => {
+  const box = new Box3(new Vector3(-2, 1, -0.5), new Vector3(4, 3, 1.5));
+  it('floor: lowest point on y = 0, centred in X/Z', () => {
+    expect(specimenRestOffset(box, 'floor').toArray()).toEqual([-1, -1, -0.5]);
+  });
+  it('water: the fish floats clear of where the floor was', () => {
+    const { g } = build('procedural:fish');
+    const b = anchorBounds(g);
+    const o = specimenRestOffset(b, 'water');
+    const lifted = b.clone().translate(o);
+    expect(lifted.min.y).toBeGreaterThanOrEqual(0.5);
+    expect(lifted.min.y).toBeGreaterThanOrEqual((b.max.y - b.min.y) * 0.5 - 1e-9);
+    expect(lifted.getCenter(new Vector3()).x).toBeCloseTo(0, 9);
+    expect(lifted.getCenter(new Vector3()).z).toBeCloseTo(0, 9);
+  });
+});
+
+describe('specimenBackdrop', () => {
+  it('water only for the fish', () => {
+    expect(specimenBackdrop(parseSpecimenSrc('procedural:fish'))).toBe('water');
+    for (const src of ['procedural:insect', 'procedural:spider', 'procedural:bird', 'procedural:bean?stage=sprout', 'x.glb', 'procedural:snail'])
+      expect(specimenBackdrop(parseSpecimenSrc(src))).toBe('floor');
   });
 });
 
@@ -177,7 +228,7 @@ describe('content hotspots resolve on their procedural specimens', () => {
   it('scanned the content tree', () => expect(files.length).toBeGreaterThan(0));
   it.each(cases.map((c) => [`${c.file.split('content/')[1]} › ${c.step}`, c] as const))('%s', (_n, c) => {
     const spec: SpecimenSpec = parseSpecimenSrc(c.src);
-    expect(spec.kind === 'insect' || spec.kind === 'spider').toBe(true);
+    expect(['insect', 'spider', 'bean', 'fish', 'bird']).toContain(spec.kind);
     expect(missingAnchors(buildSpecimen(spec)!, c.anchors)).toEqual([]);
   });
 });

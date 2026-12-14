@@ -1,6 +1,9 @@
-import { ConeGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, SphereGeometry, Vector3 } from 'three';
+import { Group, Mesh } from 'three';
 import type { InsectVariant, SpecimenSpec } from './specimen-src';
 import { LABEL_CANDIDATES, LABEL_PART } from './specimen-anchors';
+import { bird, fish } from './specimen-animals';
+import { bean } from './specimen-bean';
+import { add3, ellipsoid, group, limb, material, UNIT_CONE, UNIT_SPHERE, type V } from './specimen-shapes';
 
 /**
  * Procedural specimens (A01-11). Conventions: body along X with the head toward +X, up +Y, the
@@ -9,63 +12,6 @@ import { LABEL_CANDIDATES, LABEL_PART } from './specimen-anchors';
  * same way. Body parts are separate siblings (a part's label / focus frames only that part); legs
  * are attached geometrically to the thorax / cephalothorax surface.
  */
-type V = readonly [number, number, number];
-const UNIT_SPHERE = new SphereGeometry(1, 24, 16);
-const UNIT_CYL = new CylinderGeometry(1, 1, 1, 10, 1);
-const UNIT_CONE = new ConeGeometry(1, 1, 10);
-const _up = new Vector3(0, 1, 0);
-
-function material(color: string, opts: { opacity?: number; roughness?: number } = {}): MeshStandardMaterial {
-  return new MeshStandardMaterial({
-    color,
-    roughness: opts.roughness ?? 0.55,
-    ...(opts.opacity !== undefined ? { transparent: true, opacity: opts.opacity, depthWrite: false } : {}),
-  });
-}
-
-function ellipsoid(name: string, c: V, r: V, color: string): Mesh {
-  const m = new Mesh(UNIT_SPHERE, material(color));
-  m.name = name;
-  m.position.set(...c);
-  m.scale.set(...r);
-  return m;
-}
-
-/** A tube from a to b (radius r) with a joint ball at b. */
-function segment(a: V, b: V, r: number, color: string, ball = true): Mesh[] {
-  const va = new Vector3(...a);
-  const vb = new Vector3(...b);
-  const len = va.distanceTo(vb);
-  const m = new Mesh(UNIT_CYL, material(color));
-  m.position.copy(va).add(vb).multiplyScalar(0.5);
-  m.quaternion.copy(new Quaternion().setFromUnitVectors(_up, vb.clone().sub(va).normalize()));
-  m.scale.set(r, len, r);
-  if (!ball) return [m];
-  const j = new Mesh(UNIT_SPHERE, material(color));
-  j.position.copy(vb);
-  j.scale.setScalar(r * 1.15);
-  return [m, j];
-}
-
-/** A jointed limb through the given points, as a named group. */
-function limb(name: string, pts: readonly V[], radii: readonly number[], color: string): Group {
-  const g = new Group();
-  g.name = name;
-  for (let i = 0; i + 1 < pts.length; i++) g.add(...segment(pts[i]!, pts[i + 1]!, radii[i] ?? radii.at(-1)!, color, i + 2 < pts.length));
-  // Label point: the first tube (antenna scape / upper femur, just off the body).
-  g.userData[LABEL_PART] = g.children[0];
-  return g;
-}
-
-const add3 = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-
-function group(name: string, children: readonly (Mesh | Group)[]): Group {
-  const g = new Group();
-  g.name = name;
-  if (children.length) g.add(...children);
-  return g;
-}
-
 interface InsectShape {
   readonly color: string;
   readonly height: number;
@@ -266,8 +212,13 @@ function spider(spec: Extract<SpecimenSpec, { kind: 'spider' }>): Group {
 
 /** Builds the specimen group (null for GLB / unknown sources). Scaled about the origin on the floor. */
 export function buildSpecimen(spec: SpecimenSpec): Group | null {
-  if (spec.kind !== 'insect' && spec.kind !== 'spider') return null;
-  const g = spec.kind === 'insect' ? insect(spec) : spider(spec);
+  let g: Group;
+  if (spec.kind === 'insect') g = insect(spec);
+  else if (spec.kind === 'spider') g = spider(spec);
+  else if (spec.kind === 'bean') g = bean(spec);
+  else if (spec.kind === 'fish') g = fish(spec);
+  else if (spec.kind === 'bird') g = bird(spec);
+  else return null;
   g.name = 'specimen';
   g.scale.setScalar(spec.scale);
   return g;

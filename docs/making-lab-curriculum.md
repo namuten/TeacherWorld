@@ -831,6 +831,8 @@ Definitions:
 | making/rubber-car-01 | g5-6 | ✅ | ✅ | distances and times in cm and s (band and floor dependent; the screen shows model units) | [6과10-02] core: secondary · 에너지 전환: unverified | optional: rubber-band toy | **review** | Core speed standard, but every recorded number is kit-dependent; pilot to confirm 3 runs fit in 28 min |
 | making/cam-toy-01 | g5-6 | ✅ | ✅ | follower travel in cm once the size of 1 U is fixed (kit Q1/Q2) | 실과: unverified | optional: automaton toy (verify the photo shows a real cam) | **review** | Travel = 2 × offset is golden-verified; real-kit follower sticking and the cm conversion need a pilot |
 | insect/insect-body-01 | g1-2, g3-4 | ✅ | ✅ | optional live-specimen activity | g3-4 생명: unverified · g1-2: unverified | none (procedural specimens) | **published** | Screen-only lesson with no kit; textbook-standard claims; simplifications stated in teacher notes; Stage 5 QA passed |
+| plant/bean-life-01 | g1-2, g3-4 | ✅ (§14.1) | ✅ | optional real beans (soaked, sprouted, potted) | g3-4 생명 (식물의 한살이): unverified · g1-2: unverified | none (procedural specimens, 6 stages) | **review** (draft) | Screen-only lesson; every claim checked against the spec anti-goals (2026-12-14). Owner publishes; first a teacher should check that the 6 stage models match the textbook photos |
+| animal/fish-bird-01 | g1-2, g3-4 | ✅ (§15.1) | ✅ | optional classroom aquarium or bird photos | g3-4 생명 (동물의 생활): unverified · g1-2: unverified | none (procedural specimens; fish in a water backdrop) | **review** (draft) | Screen-only lesson; every claim checked against the spec anti-goals (2026-12-14). Owner publishes; first a teacher should check the models are not scary for g1-2 and every label points on geometry |
 
 Summary:
 - **Recommend publishing 4 lessons:** stable-tower-01, seesaw-01, gear-spinner-01 and insect-body-01. Do it after the owner's readability checks H1–H4 and FPS check, so production isn't empty at v1.0.0.
@@ -839,3 +841,123 @@ Summary:
 Blockers that apply to every lesson, none of them science errors:
 - Curriculum codes need checking against the official text, by a teacher reviewer.
 - The real-world size of 1 U (kit Q1/Q2) has to be fixed before any cm values can be quoted.
+
+## 14. Plant lab (Stage 6, 2026-12-14) — `plant/bean-life-01`
+
+Spec: `docs/superpowers/specs/2026-12-14-plant-animal-labs-design.md`. Design doc: `docs/lesson-designs/bean-life-01.md`.
+
+The lab is `plant` (`capabilities: ["specimenObserve"]`, no part catalog). Lab and lesson are both `draft`. The lesson runs 40 min for g3-4 (core) and g1-2 (enrichment). A 60-min plan uses duration overrides only (no skipped steps).
+
+Steps:
+| Step | Min |
+|---|---|
+| intro | 3 |
+| observe-seed | 4 |
+| observe-germinating | 4 |
+| observe-sprout | 5 |
+| observe-seedling | 5 |
+| observe-flowering | 5 |
+| observe-fruiting | 5 |
+| explain | 4 |
+| quiz | 3 |
+| wrap | 2 |
+
+The specimens are procedural (`src/scene/specimen/specimen-bean.ts`), one static model per stage (no growth animation): `procedural:bean?stage=seed|germinating|sprout|seedling|flowering|fruiting`. The plant stands along +Y with the soil surface at y = 0. The soil is a translucent block, so roots stay visible and can be labelled. Every step starts at `side-left`.
+
+Hotspot contract (content id → anchor; the label is in brackets):
+- seed: `seed` → `node:seed` (씨), `seed-coat` → `node:seed-coat` (씨껍질), `hilum` → `node:hilum` (배꼽)
+- germinating: `seed-coat` (씨껍질), `root` (뿌리), `soil` (흙) → `node:<id>`
+- sprout: `cotyledons` (떡잎), `stem` (줄기), `seed-coat` (씨껍질), `root` (뿌리), `soil` (흙) → `node:<id>`
+- seedling: `leaves` (본잎; the first simple pair), `cotyledons` (떡잎; shrinking), `stem`, `root`, `soil` → `node:<id>`
+- flowering: `flowers` (꽃), `leaves` (본잎; trifoliate), `stem`, `root`, `soil` → `node:<id>`
+- fruiting: `pods` (꼬투리; one is drawn open), `seeds` (씨; in the open pod), `leaves` (본잎), `stem`, `soil` → `node:<id>`. The `node:root` anchor exists but is not labelled.
+
+Curriculum codes are not verified. Both links say "미확인 — NCIC 원문 확인 필요": g3-4 과학 생명 (식물의 한살이) as core, and g1-2 슬기로운 생활 as enrichment.
+
+### 14.1 Accuracy checklist
+Science check by the docs teammate (2026-12-14). It covers every hotspot, prompt, prediction, hint, explain line, key term, quiz item and answer, plus the teacher notes. Each was checked against the spec anti-goals and standard Korean grade 3–4 textbook content (식물의 한살이).
+
+| Item | Check | Status |
+|---|---|---|
+| The root comes out of the seed first (germinating hotspot 뿌리, seed prediction, explain line 2, q1, wrap) | true for bean (radicle first) | ✅ |
+| Cotyledons rise **above** the soil (epigeal) and later wither (sprout 떡잎/흙, seedling 떡잎, explain, wrap g3-4) | true for 강낭콩; the hypogeal 완두 is named only in a g3-4 teacher tip | ✅ |
+| 떡잎 = "씨 속에 있던 두툼한 잎 2장" / "속에 담긴 양분을 내주고 점점 시들어요" | true (bean cotyledons store food) | ✅ |
+| The first true leaves are a simple pair, and later leaves are 3-leaflet. Both are labelled 「본잎」; 「잎이 세 장씩 모여 있어요」 appears only in the flowering and fruiting steps | true. The model matches: seedling leaves are tagged `leaflets = 1`, flowering and fruiting `leaflets = 3` (`specimen-bean.ts`) | ✅ |
+| 본잎 g3-4 = "떡잎 다음에 새로 나온 잎이에요. 떡잎보다 얇고 끝이 뾰족해요."; sprout prediction "떡잎 사이에서 새 잎" | true (the first true leaves are thin, ovate with a pointed tip; the cotyledons are thick and round; the epicotyl grows between the cotyledons). The seedling model's true leaves have a pointed tip (`specimen-bean.ts`, fix wave 2026-12-14) | ✅ |
+| Seed prompt asks only about shape (「씨는 어떤 모양인가요?」); an all-band teacher tip says to look at seed colour before labels are on or after 「이름표 모두 숨기기」, because a shown label tints its part amber. The fruiting misconception note says to compare the seeds 「이름표를 숨기고」 | matches the app (highlight tint); fix wave 2026-12-14 | ✅ |
+| All-band teacher tip: 씨껍질 = 씨의 겉면; for g1-2 「씨를 감싼 옷」 | true (testa = the seed's outer covering) | ✅ |
+| The seed coat splits when the seed takes up water and swells (germinating 씨껍질); a soaked seed grows bigger and its coat wrinkles (g3-4 tip) | true | ✅ |
+| 배꼽 = "씨가 꼬투리에 붙어 있던 자리", on the concave side (hint 2) | true (hilum = attachment scar on the inner curve) | ✅ |
+| 줄기 lifts the cotyledons above the soil; roots hold the plant in the soil | true, simplified (no water-transport claims, per the spec non-goal) | ✅ |
+| Pods form where the flowers were (fruiting 꼬투리, flowering prediction, explain, q3, wrap) | true | ✅ |
+| Flowers and pods grow in the leaf axils, on the same side of the stem as their leaf | true (axillary racemes); the model tags each flower and pod with its leaf (`userData.axil`) and `specimen-bean.test.ts` checks the side (fix wave 2026-12-14) | ✅ |
+| 꽃은 씨를 만드는 일을 해요; teacher note: pollination, mostly within one flower | true (common bean is mainly self-pollinating) | ✅ |
+| The seeds in a pod are new 강낭콩; planting a ripe, dry seed grows a bean again (fruiting 씨, prediction, explain, q5, reflection) → the cycle closes | true; the g3-4 tip says unripe green-pod seeds sprout poorly | ✅ |
+| 꼬투리 = 강낭콩의 열매 | true | ✅ |
+| 한살이 = 씨가 싹 터서 자라고 꽃이 피어 열매를 맺어 다시 씨를 만드는 과정 | textbook definition | ✅ |
+| Explain line 1 / q4 order: 씨 → 뿌리 → 떡잎 → (본잎 →) 꽃 → 꼬투리 | true | ✅ |
+| `realWorld`: 강낭콩, 봉숭아 and 나팔꽃 are good life-cycle plants; 콩, 쌀, 옥수수 are seeds we eat | true at elementary level (a rice grain or corn kernel is botanically a one-seeded fruit; textbooks call them 씨) | ✅ |
+| Safety: do not eat raw beans; wash hands after soil | true (raw kidney beans contain phytohaemagglutinin) | ✅ |
+| Timing note: from sowing to pods takes months | true (about 2–3 months) | ✅ |
+| Models: the sprout coat is empty and lies beside the plant; the fruiting model shows one open pod with seeds of the same shape and colour as the stage-1 seed; cotyledons are absent from flowering and fruiting | matches the text (`specimen-bean.ts`) | ✅ |
+| Band wording: 한살이 and 양분 are g3-4 only; germinating prediction choices say 「잎」, not 「떡잎」, before the term is taught | | ✅ |
+| Captions and hotspots: labels ≤ 12 chars; descriptions and prompts ≤ 2 caption lines (content report) | | ✅ |
+| Labels point on geometry (QA rule) | `specimen.test.ts` content-hotspot test + e2e `stage6-plant-animal.spec.ts` (all markers render; screenshots in `docs/qa/stage6-plant-animal-screenshots/`) | ✅ |
+| Stage models match textbook photos; not scary for g1-2 | teacher reviewer | ⏳ |
+| Curriculum code text | NCIC original | ⏳ teacher reviewer |
+
+## 15. Animal lab (Stage 6, 2026-12-14) — `animal/fish-bird-01`
+
+Spec: `docs/superpowers/specs/2026-12-14-plant-animal-labs-design.md`. Design doc: `docs/lesson-designs/fish-bird-01.md`.
+
+The lab is `animal` (`capabilities: ["specimenObserve"]`, no part catalog). Lab and lesson are both `draft`. The lesson runs 40 min for g3-4 (core) and g1-2 (enrichment). The 60-min plan uses duration overrides only.
+
+Steps:
+| Step | Min |
+|---|---|
+| intro | 4 |
+| observe-fish | 10 |
+| observe-bird | 10 |
+| explain | 8 |
+| quiz | 5 |
+| wrap | 3 |
+
+The specimens are procedural (`src/scene/specimen/specimen-animals.ts`). Both follow the insect conventions: long axis along X, head toward +X, up +Y. Both start at `side-left`.
+- `procedural:fish`: a generic carp-like fish (no named species). It is drawn in a **water backdrop** (`specimenBackdrop` → `'water'`; the workspace sets `data-backdrop="water"` and hides the floor, grid and shadow).
+- `procedural:bird`: stands on 2 legs with both wings half-open, on the normal floor.
+
+Hotspot contract (content id → anchor; the label is in brackets):
+- Fish: `head` (머리), `eyes` (눈), `mouth` (입), `gills` (아가미; points at the gill cover, and the text says 「이 덮개 안쪽에」), `body` (몸), `scales` (비늘), `fins` (지느러미; all fins), `fin-tail` (꼬리지느러미) → `node:<id>`. The anchors `fin-dorsal`, `fin-pectoral`, `fin-pelvic` and `fin-anal` exist but this lesson doesn't use them. The per-fin names are in a g3-4 teacher tip.
+- Bird: `head` (머리), `eyes` (눈), `beak` (부리), `feathers` (깃털), `wings` (날개; both), `tail` (꼬리), `legs` (다리; both), `feet` (발) → `node:<id>`. The anchors `body`, `wing-l/r` and `leg-l/r` exist but are not used.
+
+Curriculum codes are not verified. Both links say "미확인 — NCIC 원문 확인 필요": g3-4 과학 생명 (동물의 생활) as core, and g1-2 슬기로운 생활 as enrichment.
+
+### 15.1 Accuracy checklist
+Science check by the docs teammate (2026-12-14). It covers every hotspot, prompt, prediction, hint, explain line, key term, quiz item and answer, plus the teacher notes. Each was checked against the spec anti-goals and standard grade 3–4 textbook content (동물의 생활).
+
+| Item | Check | Status |
+|---|---|---|
+| Fish breathe with gills (아가미) in water (gills hotspot, prediction, explain, q1, wrap); water goes in at the mouth and out over the gills (mouth g3-4, teacher note) | true | ✅ |
+| The gills sit under the gill cover (아가미뚜껑); the label points at the cover | true; stated in the hotspot text and the teacher answer | ✅ |
+| Fish nostrils are for smell, not breathing (q1 feedback, misconception correction) | true for bony fish | ✅ |
+| Fish have scales (비늘) that cover and protect the body | true | ✅ |
+| Fins (지느러미): 등·가슴·배·(뒷)·꼬리; they steer and balance; pectoral and pelvic fins come in pairs (g3-4 tip) | true | ✅ |
+| The tail fin sweeps side to side to push the fish forward | true | ✅ |
+| Body: g1-2 「길쭉하고 매끈해요」, g3-4 「몸이 유선형(앞은 둥글고 뒤로 갈수록 가늘어지는 모양)이라 물속에서 잘 나아가요」 (2 caption lines) | true (a streamlined body is blunt-rounded in front and tapers toward the tail; uses the textbook word 유선형; gloss corrected in the fix wave 2026-12-14) | ✅ |
+| A bird has **2 legs** and **2 wings**; wings are not legs (legs and wings hotspots, prediction, hints, explain, q2, wrap) | true | ✅ |
+| The beak (부리) is hard and has **no teeth** (beak hotspot, key term, q5 = 3–4학년 5번) | true for all living birds | ✅ |
+| Feathers (깃털) cover the body, keep it warm and help it fly; the key term 「새의 몸을 덮고 있는 털」 | true; matches the 표준국어대사전 definition of 깃털 | ✅ |
+| Tail feathers help steer and balance in flight; toes grip the ground or branches | true | ✅ |
+| Teacher tip: from the side the far wing is hidden behind the body, so turn the model or focus the wing hotspot to count 2 wings | true for the model; it supports counting | ✅ |
+| Birds breathe air with lungs (g3-4 explain, teacher note); wings are modified forelimbs (g3-4 tip) | true | ✅ |
+| Butterflies, dragonflies and bats have wings but are not birds (no feathers and no beak); q3 answer 참새, 닭 | true (닭 flies only short distances but is a bird; feathers and beak) | ✅ |
+| Whales, turtles and squid live in water but are not fish; whales breathe with lungs (explain, q4, real world) | true | ✅ |
+| q2 feedback: 「다리가 6개인 것은 곤충이에요」 | true | ✅ |
+| `realWorld`: 붕어, 잉어 and 고등어 are fish; 참새, 비둘기, 까치 and 닭 are birds | true; all three are bony fish with a gill cover, matching the model (상어 was removed in the fix wave 2026-12-14: a shark has gill slits, not a gill cover). 펭귄 was removed from the bird list so it doesn't clash with "새는 날개로 날아요" | ✅ |
+| Wrap: an animal's body shape and the way it moves suit where it lives | textbook framing | ✅ |
+| Models: the fish has gill covers, scales and 5 kinds of fins (the body-coloured tail stalk belongs to the body, so the fin highlight tints only fins); the bird has exactly 2 legs, 2 wings and a toothless two-part beak (`specimen-animals.ts`) | matches the text | ✅ |
+| Band wording: 폐 and 「입으로 들어온 물은 아가미로 나가요」 are g3-4 only; q5 is g3-4 only (an earlier q5, 「새의 몸을 덮고 있는 것」, was removed by content; the beak item was renamed q6 → q5 in the fix wave 2026-12-14 so the ids run q1–q5) | | ✅ |
+| Captions and hotspots: labels ≤ 12 chars (꼬리지느러미 = 6); descriptions and prompts ≤ 2 caption lines (content report) | | ✅ |
+| Labels point on geometry; the fish has a water backdrop | `specimen.test.ts` content-hotspot test + e2e `stage6-plant-animal.spec.ts` (`data-backdrop="water"` on the fish only; screenshots in `docs/qa/stage6-plant-animal-screenshots/`) | ✅ |
+| The models don't read as a brand or character and aren't scary for g1-2 | teacher reviewer | ⏳ |
+| Curriculum code text | NCIC original | ⏳ teacher reviewer |

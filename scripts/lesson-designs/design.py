@@ -19,13 +19,31 @@ KIND = {'intro': '도입', 'observe': '관찰', 'assemble': '조립', 'experimen
 QTYPE = {'multipleChoice': '객관식', 'trueFalse': '○✕', 'ordering': '순서 맞추기', 'imageSelect': '사진 고르기'}
 VKIND = {'categorical': '고르기', 'number': '수', 'count': '세기', 'rating': '느낌 점수'}
 BUILD_UNIT = {'student': '1인 1세트', 'pair': '2인 1세트', 'group': '모둠 1세트'}
-LAB = {'making': '만들기 실험실', 'insect': '곤충 실험실'}
+LAB = {'making': '만들기 실험실', 'insect': '곤충 실험실', 'plant': '식물 실험실', 'animal': '동물 실험실'}
 ANCHOR = {'head': '머리', 'thorax': '가슴', 'abdomen': '배', 'antennae': '더듬이 2개', 'eyes': '눈', 'legs': '다리 전체',
-          'cephalothorax': '머리가슴', 'pedipalps': '더듬이다리', 'spinnerets': '실젖'}
-SPECIMEN = {'procedural:insect?variant=ant': '곤충 — 개미 (날개 없음)', 'procedural:spider': '거미'}
+          'cephalothorax': '머리가슴', 'pedipalps': '더듬이다리', 'spinnerets': '실젖',
+          # bean (plant lab)
+          'seed': '씨', 'seed-coat': '씨껍질', 'hilum': '배꼽', 'root': '뿌리', 'soil': '반투명한 흙', 'stem': '줄기',
+          'cotyledons': '떡잎 2장', 'leaves': '본잎', 'flowers': '꽃', 'pods': '꼬투리', 'seeds': '열린 꼬투리 속 씨',
+          # fish and bird (animal lab)
+          'mouth': '입', 'gills': '아가미 덮개', 'body': '몸', 'scales': '몸 겉의 비늘', 'fins': '지느러미 전체',
+          'fin-tail': '꼬리지느러미', 'beak': '부리', 'feathers': '몸과 날개의 깃털', 'wings': '날개 2개', 'tail': '꼬리',
+          'feet': '발'}
+SPECIMEN = {'procedural:insect?variant=ant': '곤충 — 개미 (날개 없음)', 'procedural:spider': '거미',
+            'procedural:bean?stage=seed': '강낭콩 — 씨', 'procedural:bean?stage=germinating': '강낭콩 — 뿌리가 나온 씨',
+            'procedural:bean?stage=sprout': '강낭콩 — 싹', 'procedural:bean?stage=seedling': '강낭콩 — 어린 강낭콩',
+            'procedural:bean?stage=flowering': '강낭콩 — 꽃이 핀 강낭콩',
+            'procedural:bean?stage=fruiting': '강낭콩 — 꼬투리가 달린 강낭콩',
+            'procedural:fish': '물고기 (물속 배경)', 'procedural:bird': '새 (두 다리로 선 모습)'}
 
 parts_ko = json.load(open(f'{REPO}/content/catalogs/making-parts.ko.json'))['names']
 concepts = {c['id']: c for c in json.load(open(f'{REPO}/content/concepts.json'))['concepts']}
+
+
+def eul_reul(word):
+    """Object particle: 을 after a final consonant (받침), else 를."""
+    c = word[-1:] if word else ''
+    return '을' if '가' <= c <= '힣' and (ord(c) - 0xAC00) % 28 else '를'
 
 
 def tx(v, band=None):
@@ -180,7 +198,9 @@ class R:
         self.w('| 번호 | 목표 | 해당 수준 |')
         self.w('|---|---|---|')
         for i, o in enumerate(L['objectives'], 1):
-            self.w(f'| {i} | {tx(o["text"])} | {self.onlyb(o).strip(" ()").replace("만", "") or "전체"} |')
+            r = self.bt(o['text'], o.get('bands') or self.bands)
+            text = r if isinstance(r, str) else '<br>'.join(f'{b}: {x}' for b, x in r)
+            self.w(f'| {i} | {text} | {self.onlyb(o).strip(" ()").replace("만", "") or "전체"} |')
         self.tip('objectives')
         # 2
         self.w('## 2. 교육과정 연결')
@@ -441,7 +461,8 @@ class R:
             self.w(f'  - 틀렸을 때: {tx(fb["incorrect"])}')
             for cid, t in (fb.get('perChoice') or {}).items():
                 ch = {c['id']: tx(c['text']) for c in q.get('choices', [])}
-                self.w(f'  - "{ch.get(cid, cid)}"를 고르면: {tx(t)}')
+                name = ch.get(cid, cid)
+                self.w(f'  - "{name}"{eul_reul(name)} 고르면: {tx(t)}')
             if q.get('misconceptionId'): self.w(f'  - 관련 오개념: {tx(self.mc[q["misconceptionId"]]["belief"])}')
             self.w()
         ids = [x['id'] for x in s['items']]
@@ -476,7 +497,8 @@ LESSONS = [('stable-tower-01', 'making/stable-tower-01'), ('seesaw-01', 'making/
            ('rolling-car-01', 'making/rolling-car-01'), ('strong-bridge-01', 'making/strong-bridge-01'),
            ('crank-winch-01', 'making/crank-winch-01'), ('gear-car-01', 'making/gear-car-01'),
            ('pulley-crane-01', 'making/pulley-crane-01'), ('rubber-car-01', 'making/rubber-car-01'),
-           ('cam-toy-01', 'making/cam-toy-01'), ('lever-lift-01', 'making/lever-lift-01')]
+           ('cam-toy-01', 'making/cam-toy-01'), ('lever-lift-01', 'making/lever-lift-01'),
+           ('bean-life-01', 'plant/bean-life-01'), ('fish-bird-01', 'animal/fish-bird-01')]
 for slug, path in LESSONS:
     L = json.load(open(f'{REPO}/content/labs/{path}.json'))
     r = R(L, slug)

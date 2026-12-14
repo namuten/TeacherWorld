@@ -3,9 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { CAMERA_PRESETS } from '../camera-presets';
 import { anchorBounds, anchorCentre, anchorLabelPoint, insetViewOffset, projectBoxRect, specimenBoxFit, type ViewInsets } from './specimen-anchors';
 import { buildSpecimen } from './specimen-geometry';
-import { parseSpecimenSrc, specimenAnchors } from './specimen-src';
+import { BEAN_STAGES, parseSpecimenSrc, specimenAnchors } from './specimen-src';
 
 const FOV = 40;
+/** Plant / animal specimens (plant + animal labs): same framing and label rules as the insects. */
+const NEW_SPECIMENS = [...BEAN_STAGES.map((st) => `procedural:bean?stage=${st}`), 'procedural:fish', 'procedural:bird'];
 
 /** The specimen as the workspace places it (turned to face +Z). */
 function placed(src: string) {
@@ -60,7 +62,7 @@ describe('specimen focus: box fit keeps the whole specimen in frame at 50–72% 
     ['presentation 1920×1080 (rail 300, caption+dock 250)', 1920, 1080, { left: 300, bottom: 250 }],
     ['presentation at 150% (1280×720 CSS, 450 / 375)', 1280, 720, { left: 450, bottom: 375 }],
   ] as const;
-  for (const src of ['procedural:insect?variant=ant', 'procedural:spider']) {
+  for (const src of ['procedural:insect?variant=ant', 'procedural:spider', ...NEW_SPECIMENS]) {
     const { spec, root } = placed(src);
     const anchors = specimenAnchors(spec);
     for (const [label, w, h, insets] of LAYOUTS)
@@ -152,7 +154,7 @@ describe('anchor label points lie on their own part (lead QA: no dots in empty a
     return best;
   }
 
-  for (const src of ['procedural:insect?variant=ant', 'procedural:spider', 'procedural:insect?variant=bee']) {
+  for (const src of ['procedural:insect?variant=ant', 'procedural:spider', 'procedural:insect?variant=bee', ...NEW_SPECIMENS]) {
     it(`${src}: every anchor, every preset direction`, () => {
       const { spec, root } = placed(src);
       for (const [id, dir] of DIRS) {

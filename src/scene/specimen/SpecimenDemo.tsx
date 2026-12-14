@@ -20,13 +20,21 @@ function Label({ anchor }: { readonly anchor: string }) {
 }
 
 /**
- * Dev demo for the specimen workspace (A01-11): #/dev/workspace?specimen=insect|spider[&variant=bee].
+ * Dev demo for the specimen workspace (A01-11): #/dev/workspace?specimen=insect|spider|bean|fish|bird[&variant=bee|<bean stage>].
  * Presets, focus on each hotspot anchor, highlights and labels.
  */
 const PRESENT_INSETS = { left: 300, bottom: 250 } as const;
 
-export default function SpecimenDemo({ kind, variant, present }: { readonly kind: 'insect' | 'spider'; readonly variant?: string; readonly present?: boolean }) {
-  const src = kind === 'spider' ? 'procedural:spider' : `procedural:insect?variant=${variant ?? 'ant'}`;
+export type DemoSpecimenKind = 'insect' | 'spider' | 'bean' | 'fish' | 'bird';
+
+function demoSrc(kind: DemoSpecimenKind, variant: string | undefined): string {
+  if (kind === 'insect') return `procedural:insect?variant=${variant ?? 'ant'}`;
+  if (kind === 'bean') return `procedural:bean?stage=${variant ?? 'seed'}`;
+  return `procedural:${kind}`;
+}
+
+export default function SpecimenDemo({ kind, variant, present }: { readonly kind: DemoSpecimenKind; readonly variant?: string; readonly present?: boolean }) {
+  const src = demoSrc(kind, variant);
   const anchors = specimenAnchors(parseSpecimenSrc(src)).filter((a) => !/-(l|r)\d?$|-(fl|fr|hl|hr)$/.test(a));
   const api = useRef<SpecimenApi>(null);
   const [lit, setLit] = useState<string[]>([]);

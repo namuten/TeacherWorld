@@ -19,6 +19,8 @@
     { "id": "measurement", "labIds": ["making"], "name": { "g1-2": "길이 비교", "all": "측정" }, "bands": ["g1-2", "g3-4", "g5-6"] },
     { "id": "fair-test", "labIds": ["making"], "name": { "g1-2": "한 가지만 바꾸기", "g3-4": "한 가지만 바꾸어 비교하기", "all": "변인 통제" }, "bands": ["g1-2", "g3-4", "g5-6"] },
     { "id": "insect-body-parts", "labIds": ["insect"], "name": { "g1-2": "곤충의 몸", "all": "곤충의 몸의 구조" }, "bands": ["g1-2", "g3-4"] },
-    { "id": "animal-classification", "labIds": ["insect"], "name": { "g1-2": "생김새로 나누기", "all": "특징에 따른 동물 분류" }, "bands": ["g1-2", "g3-4"] }
+    { "id": "animal-classification", "labIds": ["insect", "animal"], "name": { "g1-2": "생김새로 나누기", "all": "특징에 따른 동물 분류" }, "bands": ["g1-2", "g3-4"] },
+    { "id": "plant-life-cycle", "labIds": ["plant"], "name": { "g1-2": "식물이 자라는 과정", "all": "식물의 한살이" }, "bands": ["g1-2", "g3-4"] },
+    { "id": "animal-habitat-features", "labIds": ["animal"], "name": { "g1-2": "사는 곳과 생김새", "all": "사는 곳에 따른 동물의 생김새" }, "bands": ["g1-2", "g3-4"] }
   ]
 }

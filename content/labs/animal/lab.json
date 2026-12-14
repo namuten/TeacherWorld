@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "animal",
+  "version": "0.1.0",
+  "title": {
+    "ko": "동물 실험실"
+  },
+  "description": {
+    "g1-2": "물고기와 새 모형을 돌려 보며 생김새를 비교해요.",
+    "all": "3D 모형으로 동물의 생김새를 관찰하고, 사는 곳에 따라 어떻게 다른지 비교해요."
+  },
+  "capabilities": [
+    "specimenObserve"
+  ],
+  "lessonOrder": [
+    "animal/fish-bird-01"
+  ],
+  "status": "draft"
+}

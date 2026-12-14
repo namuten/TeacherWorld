@@ -7,9 +7,16 @@
 export type InsectVariant = 'ant' | 'bee' | 'beetle' | 'butterfly';
 export const INSECT_VARIANTS: readonly InsectVariant[] = ['ant', 'bee', 'beetle', 'butterfly'];
 
+/** 강낭콩의 한살이: `procedural:bean?stage=<stage>` (default `seed`). */
+export type BeanStage = 'seed' | 'germinating' | 'sprout' | 'seedling' | 'flowering' | 'fruiting';
+export const BEAN_STAGES: readonly BeanStage[] = ['seed', 'germinating', 'sprout', 'seedling', 'flowering', 'fruiting'];
+
 export type SpecimenSpec =
   | { readonly kind: 'insect'; readonly variant: InsectVariant; readonly wings: 0 | 2 | 4; readonly color: string | null; readonly scale: number }
   | { readonly kind: 'spider'; readonly color: string | null; readonly scale: number }
+  | { readonly kind: 'bean'; readonly stage: BeanStage; readonly color: string | null; readonly scale: number }
+  | { readonly kind: 'fish'; readonly color: string | null; readonly scale: number }
+  | { readonly kind: 'bird'; readonly color: string | null; readonly scale: number }
   | { readonly kind: 'glb'; readonly src: string }
   | { readonly kind: 'unknown'; readonly src: string; readonly reason: string };
 
@@ -34,6 +41,12 @@ export function parseSpecimenSrc(src: string): SpecimenSpec {
     return { kind: 'insect', variant, wings, color, scale };
   }
   if (kind === 'spider') return { kind: 'spider', color, scale };
+  if (kind === 'bean') {
+    const st = q.get('stage') ?? 'seed';
+    if (!BEAN_STAGES.includes(st as BeanStage)) return { kind: 'unknown', src, reason: `unknown bean stage "${st}"` };
+    return { kind: 'bean', stage: st as BeanStage, color, scale };
+  }
+  if (kind === 'fish' || kind === 'bird') return { kind, color, scale };
   return { kind: 'unknown', src, reason: `unknown procedural specimen "${kind}"` };
 }
 
@@ -48,7 +61,27 @@ export function specimenAnchors(spec: SpecimenSpec): string[] {
     const legs = ['l1', 'l2', 'l3', 'l4', 'r1', 'r2', 'r3', 'r4'].map((s) => `leg-${s}`);
     return ['cephalothorax', 'abdomen', 'legs', ...legs, 'eyes', 'pedipalps', 'spinnerets'].map((n) => `node:${n}`);
   }
+  if (spec.kind === 'bean') return BEAN_ANCHORS[spec.stage].map((n) => `node:${n}`);
+  if (spec.kind === 'fish')
+    return ['head', 'eyes', 'mouth', 'gills', 'body', 'scales', 'fins', 'fin-dorsal', 'fin-pectoral', 'fin-pelvic', 'fin-anal', 'fin-tail'].map((n) => `node:${n}`);
+  if (spec.kind === 'bird')
+    return ['head', 'eyes', 'beak', 'body', 'feathers', 'wings', 'wing-l', 'wing-r', 'tail', 'legs', 'leg-l', 'leg-r', 'feet'].map((n) => `node:${n}`);
   return [];
+}
+
+const BEAN_ANCHORS: Readonly<Record<BeanStage, readonly string[]>> = {
+  seed: ['seed', 'seed-coat', 'hilum'],
+  germinating: ['seed-coat', 'root', 'soil'],
+  sprout: ['seed-coat', 'root', 'cotyledons', 'stem', 'soil'],
+  seedling: ['root', 'stem', 'cotyledons', 'leaves', 'soil'],
+  flowering: ['root', 'stem', 'leaves', 'flowers', 'soil'],
+  fruiting: ['root', 'stem', 'leaves', 'pods', 'seeds', 'soil'],
+};
+
+/** Scene backdrop for a specimen: the fish floats in water (no floor, grid or shadow). */
+export type SpecimenBackdrop = 'floor' | 'water';
+export function specimenBackdrop(spec: SpecimenSpec): SpecimenBackdrop {
+  return spec.kind === 'fish' ? 'water' : 'floor';
 }
 
 /** `node:<name>` → name; null for other anchor forms. */

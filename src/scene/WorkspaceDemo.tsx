@@ -5,7 +5,7 @@ import { createAssemblyEngine, createScenarioSimulation, type Simulation } from 
 import { perfCommands } from './perf-assembly';
 import type { WorkspaceApi, WorkspaceEvent } from './types';
 import Workspace from './Workspace';
-import SpecimenDemo from './specimen/SpecimenDemo';
+import SpecimenDemo, { type DemoSpecimenKind } from './specimen/SpecimenDemo';
 
 export interface WorkspaceDemoProps {
   readonly catalog: PartCatalog;
@@ -48,13 +48,15 @@ const btn = 'min-h-11 min-w-11 rounded-md border border-slate-300 bg-white px-3 
  * detach, delete, undo/redo, gear-train run — plus the 60-part perf harness (`perfParts`).
  * Dev-only; mounted by a dev route, not by lessons.
  */
-/** `?specimen=insect|spider[&variant=…]` in the hash query → the specimen workspace demo (A01-11). */
-function specimenFromHash(): { kind: 'insect' | 'spider'; variant?: string; present?: boolean } | null {
+const DEMO_SPECIMENS = ['insect', 'spider', 'bean', 'fish', 'bird'] as const;
+
+/** `?specimen=insect|spider|bean|fish|bird[&variant=…]` (bean: variant = stage) → the specimen workspace demo (A01-11). */
+function specimenFromHash(): { kind: DemoSpecimenKind; variant?: string; present?: boolean } | null {
   const q = new URLSearchParams(window.location.hash.split('?')[1] ?? '');
   const k = q.get('specimen');
-  if (k !== 'insect' && k !== 'spider') return null;
+  if (!DEMO_SPECIMENS.includes(k as DemoSpecimenKind)) return null;
   const v = q.get('variant');
-  return { kind: k, ...(v ? { variant: v } : {}), ...(q.get('insets') === 'present' ? { present: true } : {}) };
+  return { kind: k as DemoSpecimenKind, ...(v ? { variant: v } : {}), ...(q.get('insets') === 'present' ? { present: true } : {}) };
 }
 
 export default function WorkspaceDemo(props: WorkspaceDemoProps) {

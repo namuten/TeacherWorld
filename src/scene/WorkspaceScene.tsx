@@ -11,10 +11,21 @@ export interface WorkspaceSceneProps {
   readonly shadowMapSize?: number;
   /** Test hook: skip DOM-bound camera controls under @react-three/test-renderer. */
   readonly withControls?: boolean;
+  /**
+   * `floor` (default): work plane, grid and shadow catcher. `water` (fish specimen): none of them,
+   * a water-tinted background instead, so the fish floats rather than lying on a floor.
+   */
+  readonly backdrop?: 'floor' | 'water';
 }
 
 /** Matches the UI token --color-viewport-bg. */
 const GROUND = '#e7ebf1';
+/**
+ * Water backdrop (fish). Keeps hotspot leaders (--color-accent #1d5bc9) ≥ 4.5:1 and pill borders
+ * (--color-border-strong) ≥ 3:1: normal 4.79 / 3.26, high contrast (paler) 5.47 / 3.72.
+ */
+export const WATER_BG = '#cfe6f2';
+export const WATER_BG_HC = '#e6f3fa';
 /** Projector-tuned grid: 1 U cells, 4 U sections. */
 const GRID = {
   normal: { cellColor: '#c3c9d2', sectionColor: '#9aa3b0', cellThickness: 1, sectionThickness: 2 },
@@ -25,12 +36,14 @@ const GROUND_SIZE = 400;
 const SHADOW_EXTENT = 20;
 
 /** Static scene content: lights, work plane, hole-pitch grid, camera rig. Parts arrive in Stage 2. */
-export function WorkspaceScene({ controlsRef, controlsEnabled = true, contrast = 'normal', withControls = true, shadows = false, shadowMapSize = 2048 }: WorkspaceSceneProps) {
+export function WorkspaceScene({ controlsRef, controlsEnabled = true, contrast = 'normal', withControls = true, shadows = false, shadowMapSize = 2048, backdrop = 'floor' }: WorkspaceSceneProps) {
+  const floor = backdrop === 'floor';
+  const bg = floor ? GROUND : contrast === 'high' ? WATER_BG_HC : WATER_BG;
   return (
     <>
-      <color attach="background" args={[GROUND]} />
+      <color attach="background" args={[bg]} />
       {/* Far enough that a fitted 60-part perf scene (camera ≈ 70 U away) stays legible. */}
-      <fog attach="fog" args={[GROUND, 70, 180]} />
+      <fog attach="fog" args={[bg, 70, 180]} />
       <hemisphereLight args={['#ffffff', '#b8c2cc', 1.6]} />
       <directionalLight
         name="key-light"
@@ -48,26 +61,30 @@ export function WorkspaceScene({ controlsRef, controlsEnabled = true, contrast =
         shadow-camera-far={60}
       />
       {/* Shadow catcher just above the plane (the plane itself is unlit). */}
-      {shadows && (
+      {floor && shadows && (
         <mesh name="shadow-catcher" rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]} receiveShadow raycast={() => null} renderOrder={1}>
           <planeGeometry args={[SHADOW_EXTENT * 3, SHADOW_EXTENT * 3]} />
           <shadowMaterial transparent opacity={0.18} />
         </mesh>
       )}
-      <mesh name="work-plane" rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
-        <planeGeometry args={[GROUND_SIZE, GROUND_SIZE]} />
-        <meshBasicMaterial color={GROUND} toneMapped={false} />
-      </mesh>
+      {floor && (
+        <mesh name="work-plane" rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
+          <planeGeometry args={[GROUND_SIZE, GROUND_SIZE]} />
+          <meshBasicMaterial color={GROUND} toneMapped={false} />
+        </mesh>
+      )}
       {/* Hole-pitch grid (1 U cells, 4 U sections) fading into the ground: no visible edge. */}
-      <Grid
-        name="work-grid"
-        infiniteGrid
-        cellSize={1}
-        sectionSize={4}
-        {...GRID[contrast]}
-        fadeDistance={45}
-        fadeStrength={1.5}
-      />
+      {floor && (
+        <Grid
+          name="work-grid"
+          infiniteGrid
+          cellSize={1}
+          sectionSize={4}
+          {...GRID[contrast]}
+          fadeDistance={45}
+          fadeStrength={1.5}
+        />
+      )}
       {withControls && (
         <CameraControls
           ref={controlsRef}
