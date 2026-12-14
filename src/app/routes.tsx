@@ -1,6 +1,6 @@
 import type { RouteObject } from 'react-router';
-import { LabPickerPage, LessonListPage, LessonOverviewPage, LessonPlayerPage, SettingsPage, WorkspaceDemoPage } from '@/features';
-import { AppShell } from './AppShell';
+import { LabPickerPage, LessonListPage, LessonOverviewPage, LessonPlayerPage, SettingsPage, WebtoonPage, WorkspaceDemoPage } from '@/features';
+import { AppShell, StudentShell } from './AppShell';
 import { NotFound, RouteError } from './RouteError';
 
 /**
@@ -8,11 +8,20 @@ import { NotFound, RouteError } from './RouteError';
  *   #/                                         home / lab picker
  *   #/labs/:labId?grade=1..5                   lesson list
  *   #/labs/:labId/lessons/:lessonSlug          lesson overview (teacher prep)
+ *   #/labs/:labId/lessons/:lessonSlug/webtoon  student review webtoon (phone first, StudentShell; step id "webtoon" is reserved)
  *   #/labs/:labId/lessons/:lessonSlug/:stepId  player (?present=1, ?band=g3-4)
  *   #/settings
  *   #/dev/workspace?perf=60                    A01 workspace demo / perf scene (dev + dist-e2e builds only)
  */
 export const routes: RouteObject[] = [
+  {
+    // Outside AppShell so phones see it (AppShell shows a "use a big screen" notice below md).
+    // The static "webtoon" segment outranks the player's :stepId.
+    path: '/labs/:labId/lessons/:lessonSlug/webtoon',
+    element: <StudentShell />,
+    errorElement: <RouteError />,
+    children: [{ index: true, element: <WebtoonPage /> }],
+  },
   {
     path: '/',
     element: <AppShell />,

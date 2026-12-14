@@ -921,5 +921,51 @@
       "cleanupChecklist": true,
       "nextLessonId": "making/crank-winch-01"
     }
-  ]
+  ],
+  "webtoon": {
+    "title": "세 번째 톱니바퀴의 비밀",
+    "credit": "그림: AI 도구로 제작",
+    "pages": [
+      {
+        "id": "webtoon-p1",
+        "kind": "image",
+        "src": "assets/content/making/gear-spinner-01/webtoon/p1.webp",
+        "alt": {
+          "ko": "세 번째 톱니바퀴의 비밀. 김지호, 호기심 많은 4학년. 박서연, 꼼꼼한 실험 짝꿍. 지호: 서연아, 시계 속 톱니 세 개가 이어져 있으면 마지막 바퀴도 같은 쪽으로 돌까? 구멍이 11개 뚫린 막대에 첫 번째 24톱니 바퀴를 끼웠어요. 서연: 도는 방향이 한눈에 보이게 표시 스티커부터 붙이자. 준비 끝! 지호: 1번을 시계 방향으로 돌리면, 3번은 어느 쪽으로 돌까?"
+        }
+      },
+      {
+        "id": "webtoon-p2",
+        "kind": "image",
+        "src": "assets/content/making/gear-spinner-01/webtoon/p2.webp",
+        "alt": {
+          "ko": "서연: 3칸 간격인 4번 구멍에 끼워야 딱 맞물려. 손가락 안 끼게 조심해! 지호: 어?! 1번은 시계 방향인데, 2번은 거꾸로 도네! 서연: 방향이 뒤집혔어! 맞물림: 맞닿은 톱니가 서로를 같은 쪽으로 밀어내어, 다음 바퀴는 반대 방향으로 돌아요."
+        }
+      },
+      {
+        "id": "webtoon-p3",
+        "kind": "image",
+        "src": "assets/content/making/gear-spinner-01/webtoon/p3.webp",
+        "alt": {
+          "ko": "서연: 이번엔 7번 구멍에 세 번째 톱니바퀴를 끼웠어. 지호: 잠깐! 1번이 2번을 반대로 밀고, 2번이 3번을 또 반대로 밀면… 서연: 어라, 그럼?! 지호: 돌려 보자! 휘릭! 방향이 두 번 뒤집히면 원래대로! 세 번째 바퀴는 첫 번째와 같은 시계 방향으로 돌아요."
+        }
+      },
+      {
+        "id": "webtoon-p4",
+        "kind": "image",
+        "src": "assets/content/making/gear-spinner-01/webtoon/p4.webp",
+        "alt": {
+          "ko": "지호: 네 번째 바퀴까지 끼우면? 3번이 시계 방향이니까 4번은 반대인 반시계 방향일 거야! 서연: 예상이 맞는지 확인해 보자! 지호: 딱 봐! 맞물릴 때마다 방향이 한 번씩 바뀌어 시계, 반시계 순서로 번갈아 돌아요. 1번 시계 방향, 2번 반시계 방향, 3번 시계 방향, 4번 반시계 방향."
+        }
+      },
+      {
+        "id": "webtoon-p5",
+        "kind": "image",
+        "src": "assets/content/making/gear-spinner-01/webtoon/p5.webp",
+        "alt": {
+          "ko": "이제 시계 속 톱니바퀴의 방향도 한눈에 알 수 있어요! 서연: 1번과 3번은 같은 방향, 2번과 4번은 반대 방향이네. 서연: 톱니가 맞물릴 때마다 방향이 한 번씩 뒤집히기 때문이야. 지호: 두 번 뒤집히니까 제자리! 세 번째 톱니바퀴는 언제나 처음과 같은 방향으로 돌아! 1번과 3번은 시계 방향, 2번과 4번은 반시계 방향으로 돌아요."
+        }
+      }
+    ]
+  }
 }

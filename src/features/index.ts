@@ -11,6 +11,7 @@ export const LessonListPage = lazy(() => import('./lesson-list/LessonListPage'))
 export const LessonOverviewPage = lazy(() => import('./lesson-overview/LessonOverviewPage'));
 export { default as LessonPlayerPage } from './lesson-player/PlayerPage';
 export const SettingsPage = lazy(() => import('./settings/SettingsPage'));
+export const WebtoonPage = lazy(() => import('./webtoon/WebtoonPage'));
 /**
  * Dev/QA only (dev server or a VITE_INCLUDE_DRAFTS=true build such as dist-e2e). The condition is
  * inlined so Vite folds it at build time and the chunk is dropped from production builds.

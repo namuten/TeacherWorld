@@ -222,7 +222,27 @@ export type Lesson = {
   steps: LessonStep[];                     // ordered
   teacherNotes?: TeacherNote[];            // lesson-level
   media?: MediaRef[];                      // lesson-level (thumbnail first)
+  webtoon?: LessonWebtoon;                 // student review webtoon at #/labs/<lab>/lessons/<slug>/webtoon (CR-7)
 };
+
+export type LessonWebtoon = {
+  title: GText;                            // e.g. "세 번째 톱니바퀴의 비밀"
+  pages: MediaRef[];                       // min 1, every kind "image"; alt = the page's Korean dialogue in reading order
+  credit?: string;                         // shown under the strip, e.g. "그림: AI 도구로 제작"
+};
+```
+
+Webtoon example (page files live under `public/`; a test checks every `src` exists):
+
+```json
+"webtoon": {
+  "title": "세 번째 톱니바퀴의 비밀",
+  "credit": "그림: AI 도구로 제작",
+  "pages": [
+    { "id": "webtoon-p1", "kind": "image", "src": "assets/content/making/gear-spinner-01/webtoon/p1.webp",
+      "alt": { "ko": "지호: 서연아, 시계 속 톱니 세 개가 이어져 있으면 마지막 바퀴도 같은 쪽으로 돌까? …" } }
+  ]
+}
 ```
 
 ---
@@ -487,7 +507,7 @@ export type GlossaryEntry = {
 ### 9.2 Cross-reference (content-loader, build/test time)
 
 1. **Step order:** first step is `intro`, last is `wrapUp`; at least one `quiz`; at least one `explain`. Labs with `assembly` capability: at least one `assemble` before the first `experiment`.
-2. **Unique IDs:** step IDs unique in lesson; quiz item/choice/hint/trial/variable IDs unique in their parent; instanceIds unique in lesson.
+2. **Unique IDs:** step IDs unique in lesson (step ID `webtoon` is reserved for the webtoon route); quiz item/choice/hint/trial/variable IDs unique in their parent; instanceIds unique in lesson.
 3. **Capabilities:** `assemble` steps and `setupGoal` only in labs with `assembly`; `experiment.simulation` only with `simulation`; `observe.subject.type = "model"` with hotspots only with `specimenObserve` or `assembly`.
 4. **Catalog:** every `partId` exists in the lab's catalog; every `portId` exists on that part; every `kit.parts` entry covers the max simultaneous count used in the build (loader computes it from goals).
 5. **Assembly replay:** replaying goals in order never references an instance before it is added or after it is removed.

@@ -50,6 +50,16 @@ export const SessionPlan = z.object({
   durationOverrides: z.record(z.string(), z.number().positive()).optional(),
 });
 
+/** Student-facing review webtoon (CR-7): image pages only; alt carries the page's Korean dialogue. */
+export const LessonWebtoon = z.object({
+  title: GTextInput,
+  pages: z
+    .array(MediaRef)
+    .min(1)
+    .refine((pages) => pages.every((p) => p.kind === 'image'), { message: 'every webtoon page must be an image' }),
+  credit: z.string().optional(),
+});
+
 export const Lesson = z.object({
   schemaVersion: z.literal(1),
   id: LessonId,
@@ -76,6 +86,7 @@ export const Lesson = z.object({
   steps: z.array(LessonStep).min(1),
   teacherNotes: z.array(TeacherNote).optional(),
   media: z.array(MediaRef).optional(),
+  webtoon: LessonWebtoon.optional(),
 });
 
 export const Concept = z.object({ id: KebabId, labIds: z.array(LabId), name: GTextInput, bands: z.array(GradeBand) });
@@ -99,6 +110,7 @@ export const CatalogLabels = z.object({
 export type LabCapability = z.infer<typeof LabCapability>;
 export type Lab = z.infer<typeof Lab>;
 export type Lesson = z.infer<typeof Lesson>;
+export type LessonWebtoon = z.infer<typeof LessonWebtoon>;
 export type LessonInput = z.input<typeof Lesson>;
 export type Concept = z.infer<typeof Concept>;
 export type GlossaryEntry = z.infer<typeof GlossaryEntry>;

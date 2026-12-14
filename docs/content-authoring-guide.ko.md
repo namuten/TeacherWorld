@@ -256,6 +256,48 @@
 - [ ] 공개를 결정했다 → 콘텐츠 팀이 레슨과 실험실을 `published`로 변경
 - [ ] `main`에 반영했다 → 자동 배포 확인
 
+### 3.4 복습 웹툰 붙이기 (선택)
+
+수업이 끝난 뒤 학생이 집에서 휴대폰이나 PC로 수업 내용을 웹툰으로 한 번 더 읽는 자료입니다. 수업 중 화면에는 나오지 않습니다.
+- 학생 주소: `https://namuten.github.io/TeacherWorld/#/labs/<실험실>/lessons/<수업>/webtoon`
+- 선생님은 수업 소개 화면 맨 위 제목 오른쪽의 **복습 웹툰 보기** 버튼으로 웹툰을 열고, 그 주소를 학급 채팅방에 올립니다.
+- 예시: 「빙글빙글 톱니바퀴」(`making/gear-spinner-01`)
+
+| 단계 | 할 일 | 하는 사람 |
+|---|---|---|
+| 1. 원본 만들기 | NotebookLM에 **수업 설계서 주소**를 소스로 넣고 웹툰을 만들어 PDF로 받습니다. 예: `https://github.com/namuten/TeacherWorld/blob/main/docs/lesson-designs/stable-tower-01.md`. 학년 눈높이는 지시문에 적습니다(예: "1–2학년 눈높이로"). | 제안 교사 |
+| 2. 과학 내용 점검 | 컷마다 방향·개수·결과가 수업과 맞는지 봅니다(2.3 점검표). 틀린 컷은 다시 만들거나, 3단계에서 고칠 곳을 적어 둡니다. | 제안 교사, 과학 검토자 |
+| 3. 이미지 만들기 | PDF를 저장소 맨 위 폴더에 두고(저장소에는 올라가지 않음) 아래 명령을 실행합니다. 쪽마다 웹용 이미지(너비 1600px)로 바꾸고, 오른쪽 아래 생성 도구 표시를 지우고, 용량(쪽당 400KB, 전체 2MB 이하)을 검사합니다. | 콘텐츠 팀 |
+| 4. 레슨 파일에 넣기 | 레슨 JSON에 `webtoon` 항목을 넣습니다. 쪽마다 `alt`에 **그 쪽의 대사와 설명 전부**를 읽는 순서대로 적습니다(화면 낭독기용). 형식: [`docs/content-schema.md`](content-schema.md) | 콘텐츠 팀 |
+| 5. 확인 | 남은 표시가 없는지 검토용 이미지로 확인하고, `pnpm verify`를 통과시킨 뒤 휴대폰 크기 화면으로 웹툰 주소를 열어 봅니다. | 콘텐츠 팀 → 제안 교사 |
+
+**주의**
+- 앱 화면 주소(`…/#/labs/making/lessons/…`)를 NotebookLM 소스로 넣지 마세요. 앱은 브라우저에서 그려지는 화면이라, 외부 도구는 빈 페이지만 읽습니다. 수업 설계서 주소를 넣어야 합니다.
+- 수업 단계 id로 `webtoon`은 쓸 수 없습니다(웹툰 주소와 겹침).
+
+**3단계 명령** (Pillow가 설치된 파이썬이 필요합니다. 프로젝트 의존성에는 넣지 않습니다.)
+```bash
+python3 -m venv /tmp/webtoon-venv && /tmp/webtoon-venv/bin/pip install pillow
+PYTHON=/tmp/webtoon-venv/bin/python scripts/webtoon/build-webtoon.sh ./<원본>.pdf making/stable-tower-01
+```
+- 결과: `public/assets/content/making/stable-tower-01/webtoon/p1.webp … pN.webp`
+- 쪽 수는 PDF에서 자동으로 읽습니다. 명령이 끝나면 쪽별 용량, 검토용 이미지 폴더(쪽마다 오른쪽 아래 구석의 전·후 비교), 레슨 JSON에 붙여 넣을 `pages` 틀(`alt`는 비어 있음)을 출력합니다.
+- 어떤 쪽에 `no watermark found`가 나오면 표시가 예상 위치 밖에 있다는 뜻입니다. 검토용 이미지와 원본을 직접 확인하세요.
+- 그림 일부를 고쳐야 하면(예: 화살표 방향) `scripts/webtoon/fixes/<수업>.py`에 `apply(page_no, img)` 함수를 만들고 `--fixes scripts/webtoon/fixes/<수업>.py`를 붙여 실행합니다. 표시 지우기 다음에 실행됩니다. 예시: `scripts/webtoon/fixes/gear-spinner-01.py`
+- 용량이 넘으면 `WEBP_Q=70`처럼 품질을 낮춰 다시 실행합니다.
+
+**레슨 JSON 예시**
+```json
+"webtoon": {
+  "title": "세 번째 톱니바퀴의 비밀",
+  "credit": "그림: AI 도구로 제작",
+  "pages": [
+    { "id": "webtoon-p1", "kind": "image", "src": "assets/content/making/gear-spinner-01/webtoon/p1.webp",
+      "alt": { "ko": "그 쪽의 대사와 설명 전부" } }
+  ]
+}
+```
+
 ---
 
 ## 부록 A. 수업 설계 템플릿

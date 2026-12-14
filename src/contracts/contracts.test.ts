@@ -52,6 +52,20 @@ describe('Lesson', () => {
     const bad = { ...minimalLesson, steps: [{ id: 'x', kind: 'dance', title: 't', durationMin: 1 }] };
     expect(Lesson.safeParse(bad).success).toBe(false);
   });
+
+  const webtoonPage = { id: 'p1', kind: 'image', src: 'assets/x/p1.webp', alt: { ko: '대사' } };
+  it('accepts a lesson with a webtoon', () => {
+    const r = Lesson.safeParse({ ...minimalLesson, webtoon: { title: '세 번째 톱니바퀴의 비밀', pages: [webtoonPage] } });
+    expect(r.success).toBe(true);
+    expect(r.data?.webtoon?.pages).toHaveLength(1);
+  });
+  it('rejects a webtoon with no pages', () => {
+    expect(Lesson.safeParse({ ...minimalLesson, webtoon: { title: '웹툰', pages: [] } }).success).toBe(false);
+  });
+  it('rejects a non-image webtoon page', () => {
+    const video = { ...webtoonPage, kind: 'video' };
+    expect(Lesson.safeParse({ ...minimalLesson, webtoon: { title: '웹툰', pages: [video] } }).success).toBe(false);
+  });
 });
 
 describe('QuizItem', () => {
