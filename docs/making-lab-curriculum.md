@@ -19,6 +19,7 @@ Structure: §1 sequence overview · §2 lesson outlines (10) · §3 Exemplar A (
 | 1 | `making/stable-tower-01` ★ | 흔들흔들 네모, 튼튼한 세모 | g1-2 (+g3-4 ext.) | 40 | Shape & stability | — |
 | 2 | `making/rolling-car-01` | 데굴데굴 바퀴 자동차 | g1-2 | 40 | Wheels & axles, friction | — |
 | 3 | `making/seesaw-01` | 균형 잡는 시소 | g1-2, g3-4 | 40 | Balance (weight × distance) | 1 |
+| 3a | `making/lever-lift-01` | 영차! 지레로 무거운 돌 들기 | g3-4 (+g5-6 ext.) | 40 | Lever: lifting a load with less force (weights × distance) | 3 |
 | 4 | `making/strong-bridge-01` | 튼튼한 다리 만들기 | g3-4 | 60 | Truss structures, load | 1 |
 | 5 | `making/gear-spinner-01` | 빙글빙글 톱니바퀴 | g3-4 | 40 | Gear direction, idler | — |
 | 6 | `making/crank-winch-01` | 영차영차 감아올리기 | g3-4, g5-6 | 60 | Crank / wheel & axle | 2 |
@@ -28,7 +29,7 @@ Structure: §1 sequence overview · §2 lesson outlines (10) · §3 Exemplar A (
 | 10 | `making/cam-toy-01` | 들썩들썩 캠 장난감 | g5-6 | 60 | Rotation → up-down motion | 7 |
 
 ★ = fully specified exemplar.
-Suggested paths: grades 1–2 → 1, 2, 3 (+5 as play). Grades 3–4 → 1, 3, 4, 5, 6, 7. Grade 5 → 4, 5, 6, 7, 8, 9, 10.
+Suggested paths: grades 1–2 → 1, 2, 3 (+5 as play). Grades 3–4 → 1, 3, 3a, 4, 5, 6, 7. Grade 5 → (3a as extension), 4, 5, 6, 7, 8, 9, 10. Lesson 3a was added in Stage 6 (2026-12-14) as a draft; it reuses lesson 3's build.
 
 ---
 
@@ -521,6 +522,19 @@ Geometry note used throughout: gear pitch radius = teeth/16 U, so mesh centre di
 - **Quiz:** MC predicted rise for offset 1 (2칸) · image-select toys with cams (autumaton toys; verify photo) · TF "캠이 가운데에 끼워져 있으면 위아래로 움직이지 않아요"(O).
 - **Misconceptions:** `mc-sim-is-truth` (follower may stick in the guide), new `mc-rotation-only` optional.
 
+### 6.9 `making/lever-lift-01` — 영차! 지레로 무거운 돌 들기 (g3-4 core, g5-6 extension, 40 min)
+Added in Stage 6 (2026-12-14), after the other §6 outlines; spec `docs/superpowers/specs/2026-12-14-lever-lift-lesson-design.md`. Status `draft`.
+- **Key question:** g3-4 무거운 돌을 조금의 힘으로 들어 올리려면 어디를 눌러야 할까요? · g5-6 추 1개로 추 3개짜리 돌을 들어 올릴 수 있을까요? 몇 칸 떨어진 곳을 눌러야 할까요?
+- **Steps (min):** intro 3 · observe 4 (자·연필·지우개 지레; 예상: 받침점 가까이 / 멀리 / 같아요) · build-01..03 9 · exp-lift 14 · explain 4 · quiz 4 · wrap 2 = 40. 60-min plan: exp-lift 25 · explain 8 · quiz 6 · wrap 5.
+- **Build (same as seesaw-01, no new parts):** stand from 2× `beam-7` pinned twice to the `base-plate` (rails a-3/a2-3, b-3/b2-3) · `top-axle` (`axle-8`) through both towers' hole-7 and the bar `beam-11` at **hole-6** · the "stone" = 3 stacked `weight-1` at **hole-5** (1 hole left of the pivot). Kit: `weight-1` ×7 per pair (stone 3 + up to 4 effort).
+- **Experiment:** IV `iv-push-hole` = push position d1 hole-7 / d2 hole-8 / d3 hole-9 (g5-6 only) / d4 hole-10 (1–4 holes from the pivot). DVs `dv-count` = weights stacked until the stone rises (count, 개; counted by students) and `dv-tilt` = final state (sim output `tilt`). Controlled: stone 3 weights at hole-5, pivot at hole-6, identical weights added one at a time.
+- **Expected (weights × distance; stone side 3 × 1 = 3):** d1 4 weights (4 × 1 = 4 > 3; 3 weights = 3 → level) · d2 2 weights (2 × 2 = 4 > 3) · d3 2 weights (1 × 3 = 3 → level; 2 × 3 = 6 > 3) · d4 1 weight (1 × 4 = 4 > 3). Every trial's expected `tilt` = `right-down` (돌이 올라가요).
+- **Simulation:** `lever-balance` (existing scenario, `params.beam = "bar"`). The setup goal of each trial holds the final weight count, so the sim shows the end state; students count the weights themselves.
+- **Quiz:** MC 가장 적은 힘이 드는 곳(받침점에서 가장 먼 끝) · TF "멀리 누를수록 힘이 더 많이 든다"(X, `mc-lever-push-near`) · MC 2칸에서 필요한 추(2개) · g3-4 MC 장도리 손잡이 끝 · g5-6 MC 추 4개짜리 돌(1칸)을 추 1개로 들려면 5칸 (5 > 4; 4칸은 4 = 4로 수평). 40-min core: q1–q3.
+- **Misconceptions:** `mc-lever-push-near` (돌 가까이 누를수록 쉽다), `mc-sim-is-truth`.
+- **Curriculum:** g3-4 **core** — [4과01-03] 지레로 드는 힘의 크기가 달라짐 (secondary, see §9). g5-6 enrichment, code unverified.
+- **Accuracy notes:** no "토크"/"모멘트"; g3-4 at most says "추 개수 × 받침점까지 칸 수". Kit pivot friction can stall the bar near level, so students record the count when the stone **clearly** rises (teacher note + realVsSimNote). `nextLessonId` = strong-bridge-01; seesaw-01 is unchanged.
+
 ## 7. New parts and scenario extensions needed for Stage 3 (request to A01 / Leader)
 
 | Need | Kind | Used by | Spec (proposal) | Korean label (A03 adds to `making-parts.ko.json` when the part lands) |
@@ -577,7 +591,7 @@ Method (2026-12-08): web search of secondary sources (교육청 성취수준 자
 |---|---|---|---|
 | [4과01-01] | 일상생활에서 힘과 관련된 현상에 흥미를 갖고, 물체를 밀거나 당길 때 나타나는 현상을 관찰한다 | Verified (secondary) | rolling-car-01 (g3-4 use), strong-bridge-01 |
 | [4과01-02] | 수평잡기 활동을 통해 물체의 무게를 비교한다 | Verified (secondary) | seesaw-01 (**core**, g3-4) |
-| [4과01-03] | 지레, 빗면 같은 도구를 이용하면 물체를 들어 올릴 때 드는 힘의 크기가 달라짐을 알고, 생활 속 쓰임을 조사·공유한다 | Verified (secondary) | seesaw-01, crank-winch-01, pulley-crane-01 (background), gear-car-01 (background) |
+| [4과01-03] | 지레, 빗면 같은 도구를 이용하면 물체를 들어 올릴 때 드는 힘의 크기가 달라짐을 알고, 생활 속 쓰임을 조사·공유한다 | Verified (secondary) | seesaw-01, lever-lift-01 (**core**, g3-4; g5-6 enrichment), crank-winch-01, pulley-crane-01 (background), gear-car-01 (background) |
 | [6과10-01] | 운동하는 물체의 위치가 시간에 따라 변함을 알고 표현한다 | Verified (secondary) | rubber-car-01 |
 | [6과10-02] | 이동 거리와 걸린 시간으로 속력을 구하고 빠르기를 비교한다 | Verified (secondary) | rubber-car-01 (**core** for the speed part) |
 | 5–6 "자원과 에너지" (에너지 전환) | — | Unverified (code not found) | rubber-car-01 |
@@ -718,6 +732,20 @@ Common to all lessons: never "토크" in student text · g3-4 uses "누르는 �
 | A round eccentric with a flat follower: displacement = e(1 − cos φ), travel 2e → 0 / 2 / 4 U for hub-0/1/2 | geometry; golden ✓ | ✅ |
 | One up-and-down per shaft turn | A01 unit test | ✅ |
 | Real-world example (automaton toy): verify before using a photo | | ⏳ owner |
+
+### 11.11 lever-lift-01 (g3-4, g5-6)
+| Item | Check | Status |
+|---|---|---|
+| Stone side = 3 weights × 1 hole = 3; the stone rises when the push side's (weights × holes) is bigger | moment sign; engine test `lever-balance: lever-lift-01` (`src/engine/sim-stage3.test.ts`) + golden replay ✓ | ✅ |
+| d1 (hole-7): 4 × 1 = 4 > 3 → rises with 4; 3 × 1 = 3 → level | hand-computed; golden ✓ (right-down) | ✅ |
+| d2 (hole-8): 2 × 2 = 4 > 3 → rises with 2 | hand-computed; golden ✓ (right-down) | ✅ |
+| d4 (hole-10): 1 × 4 = 4 > 3 → rises with 1 | hand-computed; golden ✓ (right-down) | ✅ |
+| g5-6 d3 (hole-9): 1 × 3 = 3 → level; 2 × 3 = 6 > 3 → rises with 2 | hand-computed; golden ✓ (right-down) | ✅ |
+| g5-6 q5: stone of 4 at 1 hole = 4; one weight at 4 holes = 4 → level, at 5 holes = 5 > 4 → rises (answer 5칸) | hand-computed | ✅ |
+| No "토크"/"모멘트"; g3-4 says only "추 개수 × 받침점까지 칸 수" | | ✅ |
+| `mc-lever-push-near` addressed (d1 needs 4 weights, d4 needs 1; explain; q2) | | ✅ |
+| Kit trial: 7 stacked weights hold on the bar, and the count at which the stone clearly rises matches the screen despite pivot friction | | 🧪 ⏳ |
+| Curriculum: [4과01-03] 지레로 드는 힘이 달라짐 is core for g3-4 (secondary source); g5-6 code unverified | | ✅ link · ⏳ official text |
 
 Sign-off: A03 signs each lesson when every row is ✅ or 🧪 with the pilot noted. A04 runs this checklist in Stage 3 QA.
 

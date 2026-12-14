@@ -66,12 +66,13 @@ async function assertNoErrorBoundary(page: Page, context: string) {
   }
 }
 
-test('Making lab contains all 10 Stage 3 lessons on disk', () => {
+test('Making lab contains all Stage 3 lessons plus lever-lift-01 on disk', () => {
   expect(LESSONS.map((l) => l.id)).toEqual([
     'making/cam-toy-01',
     'making/crank-winch-01',
     'making/gear-car-01',
     'making/gear-spinner-01',
+    'making/lever-lift-01',
     'making/pulley-crane-01',
     'making/rolling-car-01',
     'making/rubber-car-01',

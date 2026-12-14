@@ -92,6 +92,58 @@ describe('lever-balance (hand values §6.2)', () => {
   });
 });
 
+// ── lever-balance (lever-lift-01) ───────────────────────────────────────────
+
+/** Lever on the seesaw stand: `stone` weights stacked at hole-5, `push` weights stacked at hole-(6+pushDist). */
+function leverLift(stone: number, push: number, pushDist: number): EngineCommand[] {
+  const cmds: EngineCommand[] = [...STAND, add('bar', 'beam-11'), link('top-axle', 'shaft', 'bar', 'hole-6')];
+  const stack = (side: string, n: number, hole: string) => {
+    for (let i = 0; i < n; i++) {
+      cmds.push(add(`${side}${i}`, 'weight-1'));
+      cmds.push(i === 0 ? link(`${side}0`, 'shaft', 'bar', hole) : link(`${side}${i}`, 'shaft', `${side}${i - 1}`, 'stack'));
+    }
+  };
+  stack('stone-', stone, 'hole-5');
+  stack('push-', push, `hole-${6 + pushDist}`);
+  return cmds;
+}
+
+/** Dispatches each command on its own (collisions on) so a failure names the command, then builds the sim. */
+function liftSim(stone: number, push: number, pushDist: number) {
+  const engine = createAssemblyEngine({ catalog: MAKING, collision: 'obb' });
+  for (const cmd of leverLift(stone, push, pushDist)) {
+    const r = engine.dispatch(cmd);
+    expect(r.ok, `${JSON.stringify(cmd)} → ${r.ok ? '' : `${r.reason} ${r.detail ?? ''}`}`).toBe(true);
+  }
+  const sim = createScenarioSimulation('lever-balance', { engine, params: {} });
+  expect(sim.build(engine.store.getState().assembly, MAKING, []).ok).toBe(true);
+  return S(sim);
+}
+
+describe('lever-balance: lever-lift-01', () => {
+  it('d1: 4 weights at hole-7 (next to the axle) commit and lift 3 at hole-5', () => {
+    expect(liftSim(3, 4, 1)).toMatchObject({ tilt: 'right-down', leftMoment: 3, rightMoment: 4 });
+  });
+
+  it('d1: 3 weights at hole-7 only balance (3 = 3)', () => {
+    expect(liftSim(3, 3, 1).tilt).toBe('level');
+  });
+
+  it('d2: 2 weights at hole-8 lift, 1 does not', () => {
+    expect(liftSim(3, 2, 2)).toMatchObject({ tilt: 'right-down', rightMoment: 4 });
+    expect(liftSim(3, 1, 2).tilt).toBe('left-down');
+  });
+
+  it('d3 (g5-6): 1 weight at hole-9 is level, 2 lift', () => {
+    expect(liftSim(3, 1, 3).tilt).toBe('level');
+    expect(liftSim(3, 2, 3)).toMatchObject({ tilt: 'right-down', rightMoment: 6 });
+  });
+
+  it('d4: 1 weight at hole-10 lifts', () => {
+    expect(liftSim(3, 1, 4)).toMatchObject({ tilt: 'right-down', rightMoment: 4 });
+  });
+});
+
 // ── pulley-lift (pulley-crane-01, §6.6) ─────────────────────────────────────
 
 const FIXED: EngineCommand[] = [...STAND, add('top-pulley', 'pulley-m'), link('top-axle', 'shaft', 'top-pulley', 'hub')];

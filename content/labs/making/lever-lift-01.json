@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": 1,
+  "id": "making/lever-lift-01",
+  "labId": "making",
+  "version": "0.1.0",
+  "status": "draft",
+  "updatedAt": "2026-12-14",
+  "title": "영차! 지레로 무거운 돌 들기",
+  "keyQuestion": {
+    "g3-4": "무거운 돌을 조금의 힘으로 들어 올리려면 어디를 눌러야 할까요?",
+    "g5-6": "추 1개로 추 3개짜리 돌을 들어 올릴 수 있을까요? 몇 칸 떨어진 곳을 눌러야 할까요?"
+  },
+  "summary": "시소처럼 지레를 만들고, 누르는 자리에 따라 돌을 드는 데 추가 몇 개 드는지 세어 봐요.",
+  "gradeBands": [
+    "g3-4",
+    "g5-6"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "exp-lift": 25,
+        "explain": 8,
+        "quiz": 6,
+        "wrap": 5
+      }
+    }
+  ],
+  "prerequisites": [
+    "making/seesaw-01"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "누르는 자리에 따라 돌을 드는 데 필요한 추의 개수가 달라지는 것을 세어 봐요.",
+      "bands": [
+        "g3-4"
+      ]
+    },
+    {
+      "id": "o2",
+      "text": "받침점에서 멀리 누를수록 적은 힘으로 무거운 물체를 들 수 있다고 말해요.",
+      "bands": [
+        "g3-4"
+      ]
+    },
+    {
+      "id": "o3",
+      "text": "(추 개수 × 받침점까지 칸 수)를 비교해 돌이 들리는지 미리 계산해요.",
+      "bands": [
+        "g5-6"
+      ]
+    },
+    {
+      "id": "o4",
+      "text": "양쪽 값이 같으면 수평, 누르는 쪽이 더 크면 돌이 들린다는 것을 설명해요.",
+      "bands": [
+        "g5-6"
+      ]
+    }
+  ],
+  "concepts": [
+    "lever",
+    "fair-test",
+    "measurement"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "운동과 에너지",
+      "alignment": "core",
+      "note": {
+        "ko": "[4과01-03] 지레를 이용하면 드는 힘의 크기가 달라짐(2차 자료로 확인, 원문 확인 필요)."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "5-6",
+      "subject": "과학",
+      "area": "운동과 에너지",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "3–4학년 지레 내용을 (추 개수 × 칸 수) 계산으로 넓히는 심화 활동. 5–6학년 성취기준 코드 미확인."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-lever-push-near",
+      "belief": {
+        "ko": "돌 가까이 누를수록 돌을 들기 쉽다."
+      },
+      "correction": {
+        "ko": "받침점에서 멀리 누를수록 적은 힘으로 들 수 있다. 받침점 바로 옆을 누르면 돌만큼 큰 힘이 든다."
+      }
+    },
+    {
+      "id": "mc-sim-is-truth",
+      "belief": {
+        "ko": "화면이 맞고 내가 만든 것이 틀렸다."
+      },
+      "correction": {
+        "ko": "시뮬레이션은 모형이다. 실제 부품은 헐거움과 마찰이 있어 결과가 조금 다를 수 있으며, 그 차이도 관찰할 거리다."
+      }
+    }
+  ],
+  "kit": {
+    "catalogId": "making-parts",
+    "buildUnit": "pair",
+    "parts": [
+      {
+        "partId": "base-plate",
+        "qty": 1
+      },
+      {
+        "partId": "pin",
+        "qty": 4
+      },
+      {
+        "partId": "beam-7",
+        "qty": 2
+      },
+      {
+        "partId": "axle-8",
+        "qty": 1
+      },
+      {
+        "partId": "beam-11",
+        "qty": 1
+      },
+      {
+        "partId": "weight-1",
+        "qty": 7
+      }
+    ],
+    "extraMaterials": [
+      {
+        "name": {
+          "ko": "똑같은 동전과 집게(추 대신 쓸 때)"
+        },
+        "qty": "7세트"
+      }
+    ]
+  },
+  "safety": [
+    {
+      "ko": "지레 끝을 세게 내리치지 않아요. 추가 튀어 나갈 수 있어요."
+    },
+    {
+      "ko": "추를 높이 쌓을 때는 한 손으로 막대를 살짝 받쳐요."
+    }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "받침대와 막대는 시소 수업과 똑같이 만듭니다(바닥판 3번 구멍 두 줄에 기둥 2개, 꼭대기를 축으로 잇고 막대 6번 구멍에 축). 돌은 막대 5번 구멍에 추 3개를 겹쳐 꽂아 만듭니다."
+      }
+    },
+    {
+      "kind": "tip",
+      "text": {
+        "ko": "실제 키트는 축의 마찰 때문에 조금 기울어도 멈출 수 있습니다. 돌이 '분명히 올라갈 때'의 추 개수를 기록하게 합니다."
+      }
+    },
+    {
+      "kind": "timing",
+      "text": {
+        "ko": "시소 수업과 이어서 할 때는 받침대를 그대로 두고 조립 단계를 빠르게 넘깁니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "영차! 무거운 돌",
+      "durationMin": 3,
+      "hook": {
+        "g3-4": "마당에 무거운 돌이 있어요. 긴 막대를 쓰면 조금의 힘으로 들 수 있대요. 막대의 어디를 눌러야 할까요?",
+        "g5-6": "긴 막대 아래를 받쳐 주는 곳을 받침점이라고 해요. 받침점을 두고 막대를 누르면 무거운 돌도 들 수 있어요. 어디를 눌러야 가장 쉬울까요?"
+      },
+      "showKeyQuestion": true
+    },
+    {
+      "id": "observe",
+      "kind": "observe",
+      "title": "막대로 들어 보기",
+      "durationMin": 4,
+      "subject": {
+        "type": "parts",
+        "partIds": [
+          "beam-11",
+          "weight-1"
+        ]
+      },
+      "prompts": [
+        {
+          "g3-4": "연필 위에 자를 올리고 한쪽에 지우개를 놓아요. 다른 쪽 끝을 눌러 보세요.",
+          "g5-6": "자를 연필(받침점) 위에 올리고 한쪽에 지우개를 놓아요. 반대쪽을 눌러 보세요."
+        },
+        {
+          "g3-4": "자의 끝을 누를 때와 연필 가까이 누를 때, 어느 쪽이 더 쉬운가요?",
+          "g5-6": "시소에서는 (추 개수 × 받침점까지 칸 수)가 큰 쪽이 내려가요. 누르는 쪽도 그럴까요?"
+        }
+      ],
+      "prediction": {
+        "question": "돌을 가장 적은 힘으로 들려면 어디를 눌러야 할까요?",
+        "choices": [
+          {
+            "id": "near",
+            "text": "받침점 가까이"
+          },
+          {
+            "id": "far",
+            "text": "받침점에서 멀리"
+          },
+          {
+            "id": "same",
+            "text": "어디를 눌러도 같아요"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-01",
+      "kind": "assemble",
+      "title": "받침대 기둥 세우기",
+      "durationMin": 3,
+      "instruction": "바닥판 앞뒤 레일에 짧은 막대를 하나씩 세워요. 막대마다 핀 2개로 꽂아요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "base",
+            "partId": "base-plate"
+          },
+          {
+            "instanceId": "pin-l",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-l2",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "tower-l",
+            "partId": "beam-7"
+          },
+          {
+            "instanceId": "pin-r",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "pin-r2",
+            "partId": "pin"
+          },
+          {
+            "instanceId": "tower-r",
+            "partId": "beam-7"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "pin-l",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "a-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-l",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-1"
+            },
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-l2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "a2-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-l2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-2"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "b-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-1"
+            },
+            "orient": 1
+          },
+          {
+            "a": {
+              "instanceId": "pin-r2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "base",
+              "portId": "b2-3"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "pin-r2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-2"
+            }
+          }
+        ],
+        "camera": "iso"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "두 기둥이 마주 보고 서 있어야 해요."
+        },
+        {
+          "id": "h2b",
+          "level": 2,
+          "text": "핀을 하나만 꽂으면 기둥이 돌아가 쓰러져요. 꼭 2개씩 꽂아요."
+        }
+      ]
+    },
+    {
+      "id": "build-02",
+      "kind": "assemble",
+      "title": "지레 막대 걸기",
+      "durationMin": 3,
+      "instruction": "축을 기둥 꼭대기 구멍에 끼워요. 긴 막대의 가운데 6번 구멍도 함께 꿰어요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "top-axle",
+            "partId": "axle-8"
+          },
+          {
+            "instanceId": "bar",
+            "partId": "beam-11"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-l",
+              "portId": "hole-7"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "tower-r",
+              "portId": "hole-7"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "top-axle",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bar",
+              "portId": "hole-6"
+            }
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "가운데 구멍은 양쪽 끝에서 똑같이 6번째예요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "돌을 올리기 전에 막대가 수평인지 확인해요."
+        }
+      ],
+      "commonErrors": [
+        {
+          "text": "아무것도 안 올렸는데 한쪽으로 기울어요.",
+          "fix": "막대의 6번 구멍에 축이 끼워졌는지 확인해요."
+        }
+      ]
+    },
+    {
+      "id": "build-03",
+      "kind": "assemble",
+      "title": "돌 올리기",
+      "durationMin": 3,
+      "instruction": "막대 왼쪽 5번 구멍에 추 3개를 겹쳐 꽂아요. 이것이 무거운 돌이에요.",
+      "goal": {
+        "addParts": [
+          {
+            "instanceId": "stone-1",
+            "partId": "weight-1"
+          },
+          {
+            "instanceId": "stone-2",
+            "partId": "weight-1"
+          },
+          {
+            "instanceId": "stone-3",
+            "partId": "weight-1"
+          }
+        ],
+        "connections": [
+          {
+            "a": {
+              "instanceId": "stone-1",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "bar",
+              "portId": "hole-5"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "stone-2",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "stone-1",
+              "portId": "stack"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "stone-3",
+              "portId": "shaft"
+            },
+            "b": {
+              "instanceId": "stone-2",
+              "portId": "stack"
+            }
+          }
+        ],
+        "camera": "front"
+      },
+      "check": "teacher",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "5번 구멍은 가운데(6번)에서 왼쪽으로 1칸이에요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "두 번째, 세 번째 추는 앞의 추 뒤에 차례로 겹쳐 꽂아요."
+        }
+      ],
+      "commonErrors": [
+        {
+          "text": "돌을 올렸더니 왼쪽이 내려갔어요.",
+          "fix": "괜찮아요. 돌이 무거워서 내려간 거예요. 이제 오른쪽을 눌러 들어 올려 봐요."
+        }
+      ]
+    },
+    {
+      "id": "exp-lift",
+      "kind": "experiment",
+      "title": {
+        "g3-4": "돌을 들려면 추가 몇 개?",
+        "g5-6": "몇 칸에서 몇 개로 들릴까?"
+      },
+      "durationMin": 14,
+      "question": {
+        "g3-4": "누르는 자리를 바꾸면 돌을 드는 데 추가 몇 개 필요할까요?",
+        "g5-6": "누르는 자리마다 추 몇 개면 돌이 올라갈까요? 계산한 다음 확인해요."
+      },
+      "setupInstruction": {
+        "g3-4": "돌(추 3개)은 그대로 두고, 오른쪽에 추를 1개씩 올려요. 돌이 올라가면 개수를 세어요.",
+        "g5-6": "돌(추 3개)은 그대로 두어요. 먼저 (추 개수 × 칸 수)로 계산하고, 추를 1개씩 올려 확인해요."
+      },
+      "prediction": {
+        "question": {
+          "g3-4": "가운데에서 4칸 떨어진 곳을 누르면 추가 몇 개 필요할까요?",
+          "g5-6": "가운데에서 3칸 떨어진 곳에 추 1개를 올리면 어떻게 될까요?"
+        },
+        "choices": [
+          {
+            "id": "one",
+            "text": {
+              "g3-4": "1개",
+              "g5-6": "돌이 올라가요"
+            }
+          },
+          {
+            "id": "two",
+            "text": {
+              "g3-4": "2개",
+              "g5-6": "수평이 돼요"
+            }
+          },
+          {
+            "id": "four",
+            "text": {
+              "g3-4": "4개",
+              "g5-6": "돌이 그대로예요"
+            }
+          }
+        ]
+      },
+      "variables": {
+        "independent": [
+          {
+            "id": "iv-push-hole",
+            "label": "누르는 자리(가운데에서)",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "d1",
+                "label": "1칸(7번 구멍)"
+              },
+              {
+                "id": "d2",
+                "label": "2칸(8번 구멍)"
+              },
+              {
+                "id": "d3",
+                "label": "3칸(9번 구멍)"
+              },
+              {
+                "id": "d4",
+                "label": "4칸(10번 구멍)"
+              }
+            ]
+          }
+        ],
+        "dependent": [
+          {
+            "id": "dv-count",
+            "label": "돌이 올라갈 때까지 올린 추 수",
+            "kind": "count",
+            "unit": "개"
+          },
+          {
+            "id": "dv-tilt",
+            "label": "마지막 모습",
+            "kind": "categorical",
+            "values": [
+              {
+                "id": "right-down",
+                "label": "돌이 올라가요"
+              },
+              {
+                "id": "level",
+                "label": "수평이에요"
+              },
+              {
+                "id": "left-down",
+                "label": "돌이 그대로예요"
+              }
+            ],
+            "simOutput": {
+              "key": "tilt"
+            }
+          }
+        ],
+        "controlled": [
+          "돌은 추 3개를 5번 구멍(가운데에서 1칸)에 그대로 두어요.",
+          "받침점은 막대 가운데(6번 구멍) 그대로예요.",
+          "같은 추를 1개씩 올려요."
+        ]
+      },
+      "trials": [
+        {
+          "id": "d1",
+          "label": "1칸",
+          "setup": {
+            "iv-push-hole": "d1"
+          },
+          "instruction": "7번 구멍(가운데에서 1칸)에 추를 1개씩 겹쳐 올려요.",
+          "setupGoal": {
+            "addParts": [
+              {
+                "instanceId": "push-a1",
+                "partId": "weight-1"
+              },
+              {
+                "instanceId": "push-a2",
+                "partId": "weight-1"
+              },
+              {
+                "instanceId": "push-a3",
+                "partId": "weight-1"
+              },
+              {
+                "instanceId": "push-a4",
+                "partId": "weight-1"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "push-a1",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "bar",
+                  "portId": "hole-7"
+                }
+              },
+              {
+                "a": {
+                  "instanceId": "push-a2",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "push-a1",
+                  "portId": "stack"
+                }
+              },
+              {
+                "a": {
+                  "instanceId": "push-a3",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "push-a2",
+                  "portId": "stack"
+                }
+              },
+              {
+                "a": {
+                  "instanceId": "push-a4",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "push-a3",
+                  "portId": "stack"
+                }
+              }
+            ],
+            "highlight": [
+              "push-a1",
+              "push-a2",
+              "push-a3",
+              "push-a4"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-count",
+              "value": 4,
+              "description": "4개가 있어야 돌이 올라가요. 3개면 수평이에요."
+            },
+            {
+              "variableId": "dv-tilt",
+              "value": "right-down",
+              "description": "추 4개에서 돌이 올라가요."
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "label": "2칸",
+          "setup": {
+            "iv-push-hole": "d2"
+          },
+          "instruction": "추를 모두 빼고, 8번 구멍(가운데에서 2칸)에 1개씩 올려요.",
+          "setupGoal": {
+            "addParts": [
+              {
+                "instanceId": "push-b1",
+                "partId": "weight-1"
+              },
+              {
+                "instanceId": "push-b2",
+                "partId": "weight-1"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "push-b1",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "bar",
+                  "portId": "hole-8"
+                }
+              },
+              {
+                "a": {
+                  "instanceId": "push-b2",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "push-b1",
+                  "portId": "stack"
+                }
+              }
+            ],
+            "highlight": [
+              "push-b1",
+              "push-b2"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-count",
+              "value": 2,
+              "description": "2개면 돌이 올라가요."
+            },
+            {
+              "variableId": "dv-tilt",
+              "value": "right-down",
+              "description": "추 2개에서 돌이 올라가요."
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "label": "3칸",
+          "bands": [
+            "g5-6"
+          ],
+          "setup": {
+            "iv-push-hole": "d3"
+          },
+          "instruction": "추를 모두 빼고, 9번 구멍(가운데에서 3칸)에 1개씩 올려요.",
+          "setupGoal": {
+            "addParts": [
+              {
+                "instanceId": "push-c1",
+                "partId": "weight-1"
+              },
+              {
+                "instanceId": "push-c2",
+                "partId": "weight-1"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "push-c1",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "bar",
+                  "portId": "hole-9"
+                }
+              },
+              {
+                "a": {
+                  "instanceId": "push-c2",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "push-c1",
+                  "portId": "stack"
+                }
+              }
+            ],
+            "highlight": [
+              "push-c1",
+              "push-c2"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-count",
+              "value": 2,
+              "description": "1개면 수평(3 = 3), 2개면 올라가요(6 > 3)."
+            },
+            {
+              "variableId": "dv-tilt",
+              "value": "right-down",
+              "description": "추 2개에서 돌이 올라가요."
+            }
+          ]
+        },
+        {
+          "id": "d4",
+          "label": "4칸",
+          "setup": {
+            "iv-push-hole": "d4"
+          },
+          "instruction": "추를 모두 빼고, 10번 구멍(가운데에서 4칸)에 1개를 올려요.",
+          "setupGoal": {
+            "addParts": [
+              {
+                "instanceId": "push-d1",
+                "partId": "weight-1"
+              }
+            ],
+            "connections": [
+              {
+                "a": {
+                  "instanceId": "push-d1",
+                  "portId": "shaft"
+                },
+                "b": {
+                  "instanceId": "bar",
+                  "portId": "hole-10"
+                }
+              }
+            ],
+            "highlight": [
+              "push-d1"
+            ],
+            "camera": "front"
+          },
+          "expected": [
+            {
+              "variableId": "dv-count",
+              "value": 1,
+              "description": "1개만으로도 돌이 올라가요."
+            },
+            {
+              "variableId": "dv-tilt",
+              "value": "right-down",
+              "description": "추 1개로 돌이 올라가요."
+            }
+          ]
+        }
+      ],
+      "recordTable": true,
+      "classOrganization": "all-same",
+      "simulation": {
+        "scenarioId": "lever-balance",
+        "params": {
+          "beam": "bar"
+        }
+      },
+      "realVsSimNote": "진짜 지레는 축이 뻑뻑해요. 수평 근처에서는 잘 안 움직일 수 있으니, 돌이 분명히 올라갈 때 세어요.",
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "추는 한 번에 1개씩 올리고, 돌이 올라가면 바로 멈춰요.",
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "돌은 추 3개 × 1칸이에요. 누르는 쪽의 (추 개수 × 칸 수)가 3보다 커야 돌이 올라가요.",
+          "bands": [
+            "g3-4"
+          ]
+        },
+        {
+          "id": "h1b",
+          "level": 1,
+          "text": "돌 쪽은 3개 × 1칸 = 3이에요. 누르는 쪽은 얼마일까요?",
+          "bands": [
+            "g5-6"
+          ]
+        },
+        {
+          "id": "h2b",
+          "level": 2,
+          "text": "양쪽 값이 같으면 수평, 누르는 쪽이 더 크면 돌이 올라가요.",
+          "bands": [
+            "g5-6"
+          ]
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "돌 = 추 3개 × 1칸 = 3. 누르는 쪽의 (추 개수 × 칸 수)가 3보다 커야 돌이 올라갑니다. 1칸: 4개(4 > 3, 3개면 3 = 3으로 수평), 2칸: 2개(4 > 3), 4칸: 1개(4 > 3). 5–6학년 3칸: 1개면 3 = 3 수평, 2개면 6 > 3으로 올라갑니다."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "화면은 각 자리의 마지막 상태(돌이 올라가는 추 개수)를 보여 줍니다. 추 수는 학생이 직접 올리며 세어 기록합니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "text": {
+            "ko": "\"돌 가까이 누를수록 쉽다\"는 생각은 1칸에서 추 4개가 필요한 것을 보여 주며 바로잡습니다. 받침점 바로 옆을 누르면 돌보다 큰 힘이 듭니다."
+          },
+          "misconceptionId": "mc-lever-push-near"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "지레의 비밀",
+      "durationMin": 4,
+      "body": [
+        "막대를 받쳐 주는 곳을 받침점이라고 해요. 받침점을 두고 막대로 물체를 드는 도구를 지레라고 해요.",
+        {
+          "g3-4": "받침점에서 멀리 누를수록 적은 힘으로 무거운 물체를 들 수 있어요.",
+          "g5-6": "받침점에서 멀리 누를수록 적은 힘으로 무거운 물체를 들 수 있어요. 받침점 바로 옆을 누르면 물체보다 큰 힘이 들어요."
+        },
+        {
+          "g3-4": "돌은 추 3개 × 1칸이에요. 누르는 쪽의 (추 개수 × 받침점까지 칸 수)가 더 크면 돌이 올라가요.",
+          "g5-6": "양쪽의 (추 개수 × 받침점까지 칸 수)가 같으면 수평, 누르는 쪽이 더 크면 돌이 올라가요."
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": {
+            "ko": "받침점"
+          },
+          "definition": "지레를 받쳐 주어 그 둘레로 도는 점"
+        },
+        {
+          "term": {
+            "ko": "지레"
+          },
+          "definition": "받침점을 두고 막대를 눌러 물체를 쉽게 움직이는 도구"
+        }
+      ],
+      "misconceptionIds": [
+        "mc-lever-push-near",
+        "mc-sim-is-truth"
+      ],
+      "realWorld": [
+        {
+          "text": "장도리로 못 뽑기"
+        },
+        {
+          "text": "놀이터 시소"
+        },
+        {
+          "text": "병따개"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 퀴즈",
+      "durationMin": 4,
+      "revealMode": "teacher",
+      "items": [
+        {
+          "id": "q1",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "막대로 무거운 돌을 들어요. 어디를 눌러야 가장 적은 힘이 들까요?",
+          "choices": [
+            {
+              "id": "near",
+              "text": "받침점 바로 옆"
+            },
+            {
+              "id": "mid",
+              "text": "막대의 가운데쯤"
+            },
+            {
+              "id": "far",
+              "text": "받침점에서 가장 먼 끝"
+            }
+          ],
+          "answer": [
+            "far"
+          ],
+          "feedback": {
+            "correct": "맞아요! 받침점에서 멀리 누를수록 힘이 적게 들어요.",
+            "incorrect": "실험에서 4칸 떨어진 곳은 추 몇 개로 돌이 올라갔는지 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "받침점에서 멀리 누를수록 힘이 더 많이 든다.",
+          "answer": false,
+          "feedback": {
+            "correct": "맞아요! 멀리 누를수록 힘이 적게 들어요.",
+            "incorrect": "1칸에서는 추 4개, 4칸에서는 추 1개가 필요했던 것을 떠올려 봐요."
+          },
+          "misconceptionId": "mc-lever-push-near"
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "실험에서 2칸 떨어진 곳을 누를 때 돌을 들려면 추가 몇 개 필요했나요?",
+          "choices": [
+            {
+              "id": "1",
+              "text": "1개"
+            },
+            {
+              "id": "2",
+              "text": "2개"
+            },
+            {
+              "id": "4",
+              "text": "4개"
+            }
+          ],
+          "answer": [
+            "2"
+          ],
+          "feedback": {
+            "correct": "맞아요! 2개 × 2칸 = 4로 돌(3)보다 커요.",
+            "incorrect": "기록표에서 2칸 줄을 다시 봐요."
+          }
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "bands": [
+            "g3-4"
+          ],
+          "prompt": "장도리로 못을 뽑을 때 손잡이의 어디를 잡아야 힘이 적게 들까요?",
+          "choices": [
+            {
+              "id": "end",
+              "text": "손잡이 끝"
+            },
+            {
+              "id": "head",
+              "text": "머리 가까이"
+            },
+            {
+              "id": "any",
+              "text": "어디든 같아요"
+            }
+          ],
+          "answer": [
+            "end"
+          ],
+          "feedback": {
+            "correct": "맞아요! 받침점에서 먼 손잡이 끝을 잡아요.",
+            "incorrect": "받침점에서 멀리 누를수록 어떻게 되었는지 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "bands": [
+            "g5-6"
+          ],
+          "prompt": "추 4개짜리 돌이 받침점에서 1칸에 있어요. 추 1개로 돌을 들려면 적어도 몇 칸에 놓아야 할까요?",
+          "choices": [
+            {
+              "id": "3",
+              "text": "3칸"
+            },
+            {
+              "id": "4",
+              "text": "4칸"
+            },
+            {
+              "id": "5",
+              "text": "5칸"
+            }
+          ],
+          "answer": [
+            "5"
+          ],
+          "feedback": {
+            "correct": "맞아요! 4칸이면 4 = 4로 수평, 5칸이면 5 > 4로 돌이 올라가요.",
+            "incorrect": "돌 쪽은 4개 × 1칸 = 4예요. 같으면 수평, 더 커야 올라가요."
+          }
+        }
+      ],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 알게 된 것",
+      "durationMin": 2,
+      "takeaways": [
+        "받침점에서 멀리 누를수록 적은 힘으로 무거운 돌을 들 수 있어요.",
+        {
+          "g3-4": "받침점 가까이 누르면 돌을 드는 데 추가 많이 필요해요.",
+          "g5-6": "(추 개수 × 받침점까지 칸 수)가 같으면 수평, 누르는 쪽이 더 크면 돌이 올라가요."
+        },
+        "장도리, 병따개처럼 지레를 쓰는 도구는 우리 주변에 많아요."
+      ],
+      "reflection": "무거운 상자를 막대로 옮겨야 한다면 막대의 어디를 누를까요?",
+      "homeConnection": "집에서 장도리나 병따개를 찾아보고, 받침점과 누르는 곳이 어디인지 살펴보세요.",
+      "cleanupChecklist": true,
+      "nextLessonId": "making/strong-bridge-01"
+    }
+  ]
+}
