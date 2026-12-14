@@ -22,7 +22,7 @@ describe('webtoon assets', () => {
   const index = readContent();
   const withWebtoon = [...index.lessons.values()].filter((l) => l.webtoon);
 
-  it.each(['making/gear-spinner-01', 'making/seesaw-01'])('has a 5-page webtoon for %s', (id) => {
+  it.each(['making/gear-spinner-01', 'making/seesaw-01', 'making/stable-tower-01'])('has a 5-page webtoon for %s', (id) => {
     expect(index.lessons.get(id)?.webtoon?.pages).toHaveLength(5);
   });
 
