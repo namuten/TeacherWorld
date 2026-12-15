@@ -13,3 +13,4 @@ __pycache__/
 *.pyc
 /*.pdf
 /webtoon-sources/*.pdf
+/webtoon-sources/*.png
