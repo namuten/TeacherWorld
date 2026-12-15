@@ -22,10 +22,9 @@ missing). The whole panel becomes the top-view capture with legs numbered
 footnote that all six legs are on it. The neighbouring
 card that overlaps the panel's top-left corner is kept.
 
-Page 4, bottom-right panel: the spider has nine legs. The second arch from the
-left (rising behind the carapace, then running down behind the head) is
-painted out with the sky colour of each row, and the outline of the leg in
-front of it is redrawn.
+Page 4: the NotebookLM spider page had a nine-legged spider, so the whole page
+is replaced by the owner's redrawn page `webtoon-sources/insect-body-01-p4.png`
+(same dialogue; both spiders have eight legs plus two short pedipalps).
 """
 from __future__ import annotations
 
@@ -180,45 +179,26 @@ def page3(img: Image.Image) -> None:
     img.paste(card, (P3_CARD[0], P3_CARD[1]), mask)
 
 
-# --- page 4: ninth spider leg -----------------------------------------------------
-# The arch behind the carapace (knee ~ (1850, 900)) and its pale lower part left
-# of the head. Each polygon hugs the outlines of the legs, head and carapace
-# around it, which stay.
-LEG_ARCH = [(1806, 915), (1822, 902), (1840, 898), (1862, 898), (1878, 905), (1890, 932), (1902, 996), (1800, 996),
-            (1795, 994), (1786, 982), (1776, 970), (1770, 960), (1782, 948), (1796, 928)]
-LEG_PALE = [(1722, 995), (1733, 995), (1743, 1001), (1746, 1007), (1748, 1012), (1749, 1018), (1752, 1024),
-            (1756, 1030), (1752, 1036), (1747, 1042), (1742, 1046), (1735, 1044), (1726, 1038), (1717, 1032),
-            (1706, 1026), (1708, 1018), (1716, 1006)]
-SKY_SAMPLE_X = (1600, 1990)  # row span sampled for the sky colour
-SKY_MIN_LUMA = 236
-# Outline of the leg in front of the arch, cut where the arch met it.
-FRONT_LEG_EDGES = [[(1763, 957), (1774, 970), (1785, 983), (1796, 997)],
-                   [(1736, 996), (1745, 1004), (1750, 1012), (1753, 1020)]]
+# --- page 4: replacement page -----------------------------------------------------
+# The owner's redrawn spider page (PNG, 1697x927, no watermark). It is a little
+# wider than 16:9, so it is scaled to the page width and centred on its own
+# edge colour.
+P4_SOURCE = ASSETS.parents[3] / "webtoon-sources" / "insect-body-01-p4.png"
 
 
-def page4(img: Image.Image) -> None:
-    px = img.load()
-    mask = Image.new("L", img.size, 0)
-    md = ImageDraw.Draw(mask)
-    md.polygon(LEG_ARCH, fill=255)
-    md.polygon(LEG_PALE, fill=255)
-    mp = mask.load()
-    x0 = min(x for x, _ in LEG_PALE)
-    x1 = max(x for x, _ in LEG_ARCH)
-    y0 = min(y for _, y in LEG_ARCH)
-    y1 = max(y for _, y in LEG_PALE)
-    for y in range(y0, y1 + 1):
-        sky = sorted(
-            (px[x, y][:3] for x in range(*SKY_SAMPLE_X) if sum(px[x, y][:3]) / 3 > SKY_MIN_LUMA),
-            key=sum,
-        )
-        colour = sky[len(sky) // 2] if sky else PAPER
-        for x in range(x0, x1 + 1):
-            if mp[x, y]:
-                px[x, y] = colour
-    d = ImageDraw.Draw(img)
-    for edge in FRONT_LEG_EDGES:
-        d.line(edge, fill=INK, width=3, joint="curve")
+def page4(img: Image.Image) -> Image.Image:
+    if not P4_SOURCE.exists():
+        raise SystemExit(f"missing {P4_SOURCE}: the replacement page 4 is not in webtoon-sources/")
+    src = Image.open(P4_SOURCE).convert("RGB")
+    w = PAGE_SIZE[0]
+    h = round(src.height * w / src.width)
+    if h > PAGE_SIZE[1]:
+        raise SystemExit(f"{P4_SOURCE.name} is taller than the page once scaled ({h} px)")
+    src = src.resize((w, h), Image.LANCZOS)
+    edge = sorted((src.getpixel((x, 0)) for x in range(0, w, 8)), key=sum)
+    page = Image.new("RGB", PAGE_SIZE, edge[len(edge) // 2])
+    page.paste(src, (0, (PAGE_SIZE[1] - h) // 2))
+    return page.convert(img.mode)
 
 
 def apply(page_no: int, img: Image.Image) -> Image.Image:
@@ -229,5 +209,5 @@ def apply(page_no: int, img: Image.Image) -> Image.Image:
     elif page_no == 3:
         page3(img)
     elif page_no == 4:
-        page4(img)
+        img = page4(img)
     return img
