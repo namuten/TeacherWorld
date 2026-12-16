@@ -14,3 +14,7 @@ __pycache__/
 /*.pdf
 /webtoon-sources/*.pdf
 /webtoon-sources/*.png
+# Lesson source material (work sheets, raw videos): local only, README files tracked
+/lesson-sources/**
+!/lesson-sources/**/
+!/lesson-sources/**/README.md
