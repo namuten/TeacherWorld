@@ -4,13 +4,13 @@ import { expect, test } from '@playwright/test';
 // student review hub instead of teacher screens; it links only to lesson webtoons.
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
-test('home on a phone shows the hub with 7 webtoon links, no 3D and no horizontal scroll', async ({ page }) => {
+test('home on a phone shows the hub with 8 webtoon links, no 3D and no horizontal scroll', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('./#/');
   await expect(page.getByRole('heading', { level: 1, name: '복습하기' })).toBeVisible();
   const links = page.getByRole('link', { name: /웹툰 보기/ });
-  await expect(links).toHaveCount(7);
+  await expect(links).toHaveCount(8);
   for (const link of await links.all()) {
     expect(await link.getAttribute('href')).toMatch(/\/webtoon$/);
     const box = await link.boundingBox();
