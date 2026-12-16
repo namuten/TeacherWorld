@@ -19,7 +19,7 @@
 | 파일 | `content/labs/making/toy-motorcycle-01.json` | 파일명 = slug |
 | `labId` | `making` | 만들기 실험실 |
 | `title` | 전동 장난감 오토바이 만들기 | 학생 제목은 band별로 다르게 쓸 수 있음 |
-| `keyQuestion` (후보) | 건전지와 모터로 바퀴를 돌리면 오토바이는 어떻게 움직일까요? | 교육 설계자와 확정 |
+| `keyQuestion` (후보) | 전기로 오토바이를 어떻게 움직일까요? | 확정(원안: 건전지와 모터로 바퀴를 돌리면 오토바이는 어떻게 움직일까요?) |
 | `gradeBands` | `g1-2`, `g3-4`, `g5-6` | 3개 모두. 설계 문서와 같은 기준 |
 | `defaultMinutes` | 80 | 40분 × 2차시. 실험·창작 포함 |
 | `sessionPlans` | 60분 단축판 (`skipStepIds`: `observe-parts`, `experiment-wheel-position`) | 조립과 시운전은 유지 |
