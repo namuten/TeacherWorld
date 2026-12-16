@@ -148,7 +148,7 @@ Same structure as desktop, with these changes:
 │ [◀]  [💡] [✔] [🔒]              [▶]    │
 └────────────────────────────────────────┘
 ```
-Below 768px a "큰 화면에서 사용하세요" notice is shown. Phones are not a target.
+Below 768px (`(max-width: 767.98px)`, `useIsPhone`) the teacher screens are not mounted. Every AppShell address shows the student **review hub** (`PhoneReviewHub`): lessons with a webtoon, grouped by lab, each linking to its webtoon page; a lab or lesson named in the URL comes first (「오늘 배운 수업」). Phones are a target only for this home-review flow (spec `docs/superpowers/specs/2026-12-16-phone-review-hub-design.md`).
 
 ### 3.7 Presentation mode (`?present=1`, fullscreen)
 ```

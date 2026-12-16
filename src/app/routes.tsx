@@ -5,7 +5,7 @@ import { NotFound, RouteError } from './RouteError';
 
 /**
  * Hash routes (ADR-03, ui-design-guide §2). Lesson ids are "<lab>/<slug>", so the URL carries the slug.
- *   #/                                         home / lab picker
+ *   #/                                         home / lab picker (below md: every AppShell path shows the phone review hub)
  *   #/labs/:labId?grade=1..5                   lesson list
  *   #/labs/:labId/lessons/:lessonSlug          lesson overview (teacher prep)
  *   #/labs/:labId/lessons/:lessonSlug/webtoon  student review webtoon (phone first, StudentShell; step id "webtoon" is reserved)
@@ -15,7 +15,7 @@ import { NotFound, RouteError } from './RouteError';
  */
 export const routes: RouteObject[] = [
   {
-    // Outside AppShell so phones see it (AppShell shows a "use a big screen" notice below md).
+    // Outside AppShell so phones see it (below md, AppShell shows the review hub, which links here).
     // The static "webtoon" segment outranks the player's :stepId.
     path: '/labs/:labId/lessons/:lessonSlug/webtoon',
     element: <StudentShell />,
