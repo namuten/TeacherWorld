@@ -24,7 +24,7 @@ test('toy-motorcycle-01 has 19 steps and all three bands', () => {
   expect(lesson.gradeBands).toEqual(['g1-2', 'g3-4', 'g5-6']);
 });
 
-test.describe('making/toy-motorcycle-01 (draft build)', () => {
+test.describe('making/toy-motorcycle-01', () => {
   test.use({ viewport: { width: 1366, height: 768 } });
 
   for (const band of ['g1-2', 'g3-4', 'g5-6'] as const) {
