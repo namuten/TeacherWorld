@@ -7,6 +7,7 @@ const WEBTOON_IDS = [
   'making/gear-spinner-01',
   'making/seesaw-01',
   'making/stable-tower-01',
+  'making/toy-motorcycle-01',
   'making/lever-lift-01',
   'animal/fish-bird-01',
   'plant/bean-life-01',
