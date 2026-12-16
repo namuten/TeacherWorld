@@ -77,10 +77,10 @@ function studentStrings(node: unknown, path = '', out: { path: string; text: str
   return out;
 }
 
-describe('making/toy-motorcycle-01 (draft)', () => {
-  it('exists as a draft with the agreed step ids', () => {
+describe('making/toy-motorcycle-01 (published)', () => {
+  it('exists as a published lesson with the agreed step ids', () => {
     expect(lesson, LESSON_ID).toBeDefined();
-    expect(lesson!.status).toBe('draft');
+    expect(lesson!.status).toBe('published');
     expect(lesson!.steps.map((s) => s.id)).toEqual(STEP_IDS);
   });
 
