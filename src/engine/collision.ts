@@ -44,8 +44,12 @@ export function obbOverlap(a: Obb, b: Obb): boolean {
   return axes.every((l) => Math.abs(dot(t, l)) < radius(a, l) + radius(b, l) - 1e-9);
 }
 
+/** Male port types that pass through other parts by design (simulation-contract §8: axles/pins). */
+const SHAFT_PORT_TYPES: ReadonlySet<string> = new Set(['pin', 'axle']);
+
+/** Pins and axles; a body part with other male ports (e.g. `tab`) still collides. */
 function isShaft(idx: CatalogIndex, partId: string): boolean {
-  return !!idx.part(partId)?.ports.some((p) => p.gender === 'male');
+  return !!idx.part(partId)?.ports.some((p) => p.gender === 'male' && SHAFT_PORT_TYPES.has(p.type));
 }
 
 /**
