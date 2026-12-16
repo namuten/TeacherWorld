@@ -8,6 +8,7 @@ export const PART_COLORS: Readonly<Record<string, string>> = {
   black: '#2b2f36',
   white: '#f4f4f4',
   orange: '#ee7d2b',
+  wood: '#d8b98a',
 };
 
 export function partColor(token: string): string {

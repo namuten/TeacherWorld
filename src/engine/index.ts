@@ -8,6 +8,7 @@ export { gearPitchRadius, gearMeshDistance, IDENTITY_QUAT } from './math';
 export { createScenarioSimulation, type SimParams } from './sim/scenarios';
 export { SNAP_RADIUS_MOUSE, SNAP_RADIUS_TOUCH } from './snap';
 export { assemblyBounds, type Bounds } from './bounds';
+export { DEMO_ASSEMBLIES } from './demo-assemblies';
 export type {
   AssemblyEngine,
   AssemblyState,

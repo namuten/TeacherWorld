@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  EngineCommand, GTextInput, Lesson, PartCatalog, QuizItem, SavedAssembly, StepGoal, resolveText,
+  EngineCommand, GTextInput, Lesson, PartCatalog, PartDefinition, QuizItem, SavedAssembly, StepGoal, resolveText,
 } from './index';
 
 const minimalLesson = {
@@ -123,5 +123,63 @@ describe('engine data', () => {
       connections: [],
     };
     expect(SavedAssembly.parse(JSON.parse(JSON.stringify(saved)))).toEqual(saved);
+  });
+});
+
+describe('profile primitive (CR-8)', () => {
+  const part = (geometry: Record<string, unknown>) => ({
+    id: 'side-plate', schemaVersion: 1, category: 'plate',
+    geometry, size: [4, 2, 0.3], defaultColor: 'red', ports: [],
+  });
+  const tri: [number, number][] = [[0, 0], [4, 0], [2, 2]];
+  const profile = { kind: 'procedural', primitive: 'profile', params: { thickness: 0.3 } };
+
+  it('accepts a profile with outline and holes and keeps both fields', () => {
+    const holes = [{ x: 2, y: 0.7, r: 0.3 }];
+    const r = PartDefinition.safeParse(part({ ...profile, outline: tri, holes }));
+    expect(r.success).toBe(true);
+    if (r.success && r.data.geometry.kind === 'procedural') {
+      expect(r.data.geometry.outline).toEqual(tri);
+      expect(r.data.geometry.holes).toEqual(holes);
+    }
+  });
+  it('rejects a profile without outline', () => {
+    const r = PartDefinition.safeParse(part(profile));
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues.some((i) => i.path.includes('geometry'))).toBe(true);
+  });
+  it('rejects an outline with fewer than 3 points', () => {
+    expect(PartDefinition.safeParse(part({ ...profile, outline: [[0, 0], [1, 1]] })).success).toBe(false);
+  });
+  it('rejects outline or holes on non-profile primitives', () => {
+    const plate = { kind: 'procedural', primitive: 'plate', params: {} };
+    expect(PartDefinition.safeParse(part({ ...plate, outline: tri })).success).toBe(false);
+    expect(PartDefinition.safeParse(part({ ...plate, holes: [{ x: 0, y: 0, r: 0.3 }] })).success).toBe(false);
+  });
+  it('rejects a hole with non-positive radius', () => {
+    expect(PartDefinition.safeParse(part({ ...profile, outline: tri, holes: [{ x: 0, y: 0, r: 0 }] })).success).toBe(false);
+  });
+  const paths = (geometry: Record<string, unknown>) => {
+    const r = PartDefinition.safeParse(part(geometry));
+    return r.success ? null : r.error.issues.map((i) => i.path.join('.'));
+  };
+  it('reports issue paths for the earlier rejections', () => {
+    expect(paths(profile)).toContain('geometry.outline');
+    expect(paths({ ...profile, outline: [[0, 0], [1, 1]] })).toContain('geometry.outline');
+    expect(paths({ kind: 'procedural', primitive: 'plate', params: {}, outline: tri })).toContain('geometry.outline');
+    expect(paths({ ...profile, outline: tri, holes: [{ x: 2, y: 0.7, r: 0 }] })).toContain('geometry.holes.0.r');
+  });
+  it('rejects a zero-area or non-finite outline at path outline', () => {
+    expect(paths({ ...profile, outline: [[0, 0], [1, 1], [2, 2]] })).toContain('geometry.outline');
+    expect(paths({ ...profile, outline: [[0, 0], [1, 0], [Number.NaN, 1]] })?.some((p) => p.startsWith('geometry.outline'))).toBe(true);
+  });
+  it('rejects a hole outside the outline at path holes.0', () => {
+    expect(paths({ ...profile, outline: tri, holes: [{ x: 10, y: 10, r: 0.3 }] })).toContain('geometry.holes.0');
+  });
+  it('rejects a hole crossing an outline edge at path holes.0', () => {
+    expect(paths({ ...profile, outline: tri, holes: [{ x: 2, y: 0.2, r: 0.5 }] })).toContain('geometry.holes.0');
+  });
+  it('accepts a hole fully inside the outline', () => {
+    expect(paths({ ...profile, outline: tri, holes: [{ x: 2, y: 0.7, r: 0.5 }] })).toBeNull();
   });
 });
