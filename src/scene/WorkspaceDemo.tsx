@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import type { PartCatalog } from '@/contracts';
-import { createAssemblyEngine, createScenarioSimulation, type Simulation } from '@/engine';
+import { createAssemblyEngine, createScenarioSimulation, DEMO_ASSEMBLIES, type Simulation } from '@/engine';
 import { perfCommands } from './perf-assembly';
 import type { WorkspaceApi, WorkspaceEvent } from './types';
 import Workspace from './Workspace';
@@ -59,6 +59,12 @@ function specimenFromHash(): { kind: DemoSpecimenKind; variant?: string; present
   return { kind: k as DemoSpecimenKind, ...(v ? { variant: v } : {}), ...(q.get('insets') === 'present' ? { present: true } : {}) };
 }
 
+/** `?assembly=toy-motorcycle` → a named reference build from `DEMO_ASSEMBLIES`; unknown names are ignored. */
+function assemblyFromHash(): keyof typeof DEMO_ASSEMBLIES | null {
+  const a = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('assembly');
+  return a && Object.prototype.hasOwnProperty.call(DEMO_ASSEMBLIES, a) ? (a as keyof typeof DEMO_ASSEMBLIES) : null;
+}
+
 export default function WorkspaceDemo(props: WorkspaceDemoProps) {
   const [specimen, setSpecimen] = useState(specimenFromHash);
   // Re-read ?specimen= when the location changes (QA S5), like ?quality=.
@@ -88,6 +94,12 @@ function AssemblyDemo({ catalog, perfParts }: WorkspaceDemoProps) {
     return s;
   });
   const [log, setLog] = useState<string[]>([]);
+  // ?assembly=<name>: replay the reference build once (as a script) and frame it.
+  const [assemblyName] = useState(() => {
+    const name = assemblyFromHash();
+    if (name) engine.dispatch({ type: 'transaction', label: name, commands: DEMO_ASSEMBLIES[name]() }, { source: 'script' });
+    return name;
+  });
   const [selection, setSelection] = useState<string | null>(null);
   const history = useStore(engine.store, (s) => s.history);
   const parts = useStore(engine.store, (s) => s.assembly.order.length);
@@ -107,6 +119,11 @@ function AssemblyDemo({ catalog, perfParts }: WorkspaceDemoProps) {
   const [resolved, setResolved] = useState('');
 
   useEffect(() => () => sim?.stop(), [sim]);
+  useEffect(() => {
+    if (!assemblyName) return;
+    const t = setTimeout(() => api.current?.camera.setPreset('overview'), 300);
+    return () => clearTimeout(t);
+  }, [assemblyName]);
 
   const onEvent = (e: WorkspaceEvent) => {
     if (e.type === 'selectionChanged') setSelection(e.instanceId);

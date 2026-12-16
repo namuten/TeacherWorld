@@ -10,11 +10,67 @@ export const PartCategory = z.enum([
 ]);
 
 export const ProceduralPrimitive = z.enum([
-  'beam', 'plate', 'axle', 'pin', 'gear', 'wheel', 'pulley', 'crank', 'baseplate', 'bush',
+  'beam', 'plate', 'axle', 'pin', 'gear', 'wheel', 'pulley', 'crank', 'baseplate', 'bush', 'profile',
 ]);
 
+type Pt = readonly [number, number];
+
+function polygonArea(poly: readonly Pt[]): number {
+  let a = 0;
+  poly.forEach((p, i) => {
+    const q = poly[(i + 1) % poly.length]!;
+    a += p[0] * q[1] - q[0] * p[1];
+  });
+  return a / 2;
+}
+
+function pointInPolygon(x: number, y: number, poly: readonly Pt[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i]!;
+    const [xj, yj] = poly[j]!;
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function distToSegment(x: number, y: number, a: Pt, b: Pt): number {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const len2 = dx * dx + dy * dy;
+  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / len2));
+  return Math.hypot(x - (a[0] + t * dx), y - (a[1] + t * dy));
+}
+
 export const GeometryRef = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('procedural'), primitive: ProceduralPrimitive, params: z.record(z.string(), z.number()) }),
+  z
+    .object({
+      kind: z.literal('procedural'),
+      primitive: ProceduralPrimitive,
+      params: z.record(z.string(), z.number()),
+      /** CR-8: closed polygon in part-local U (x, y); required for `profile`, forbidden otherwise. */
+      outline: z.array(z.tuple([z.number(), z.number()])).min(3).optional(),
+      /** CR-8: circular through-holes cut from a `profile`. */
+      holes: z.array(z.object({ x: z.number(), y: z.number(), r: z.number().positive() })).optional(),
+    })
+    .superRefine((g, ctx) => {
+      const isProfile = g.primitive === 'profile';
+      if (isProfile && !g.outline) ctx.addIssue({ code: 'custom', path: ['outline'], message: 'profile requires outline' });
+      if (!isProfile && g.outline) ctx.addIssue({ code: 'custom', path: ['outline'], message: 'outline is only valid on profile' });
+      if (!isProfile && g.holes) ctx.addIssue({ code: 'custom', path: ['holes'], message: 'holes are only valid on profile' });
+      const outline = g.outline;
+      if (!isProfile || !outline) return;
+      const finite = outline.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
+      if (!finite || Math.abs(polygonArea(outline)) < 1e-9) {
+        ctx.addIssue({ code: 'custom', path: ['outline'], message: 'outline must be a finite polygon with non-zero area' });
+        return;
+      }
+      g.holes?.forEach((h, i) => {
+        const clear = pointInPolygon(h.x, h.y, outline)
+          && outline.every((p, k) => distToSegment(h.x, h.y, p, outline[(k + 1) % outline.length]!) >= h.r);
+        if (!clear) ctx.addIssue({ code: 'custom', path: ['holes', i], message: 'hole must lie fully inside the outline' });
+      });
+    }),
   z.object({ kind: z.literal('glb'), url: z.string().min(1), node: z.string().optional(), scale: z.number().positive().optional() }),
 ]);
 

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { Suspense } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { PartCatalog } from '@/contracts';
@@ -61,5 +61,30 @@ describe('WorkspaceDemo ?specimen= (QA S5)', () => {
     await go('#/dev/workspace');
     expect(has('cephalothorax')).toBe(false);
     expect(has('run gear-train')).toBe(true); // back to the assembly demo
+  });
+});
+
+describe('WorkspaceDemo ?assembly= (toy motorcycle dev route)', () => {
+  const mount = async (hash: string) => {
+    cleanup();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    window.location.hash = hash;
+    await act(async () => {
+      render(
+        <Suspense fallback={null}>
+          <WorkspaceDemo catalog={catalogJson as unknown as PartCatalog} />
+        </Suspense>,
+      );
+      await Promise.resolve();
+    });
+    return screen.getByTestId('perf-fps').textContent ?? '';
+  };
+
+  it('preloads the toy-motorcycle fixture (12 instances)', async () => {
+    expect(await mount('#/dev/workspace?assembly=toy-motorcycle')).toMatch(/parts 12 /);
+  });
+
+  it('ignores an unknown assembly name (0 parts, no error)', async () => {
+    expect(await mount('#/dev/workspace?assembly=nope')).toMatch(/parts 0 /);
   });
 });

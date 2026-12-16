@@ -1,5 +1,5 @@
 import type { BufferGeometry} from 'three';
-import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, TorusGeometry } from 'three';
+import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Path, Shape, TorusGeometry } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { GeometryRef, PartDefinition } from '@/contracts';
 
@@ -121,7 +121,11 @@ function gear(teeth: number, thickness: number): BufferGeometry {
   return merge([body, hub]);
 }
 
-function wheel(radius: number, width: number): BufferGeometry {
+function wheel(radius: number, width: number, tyreOn = true): BufferGeometry {
+  if (!tyreOn) {
+    // Flat MDF disc: no torus, so the silhouette stays inside `radius`.
+    return merge([shade(cylZ(radius, width, 0, 0, 0, 36), SHADE_BODY), shade(cylZ(0.4, width + 0.02, 0, 0, 0, 14), SHADE_DARK)]);
+  }
   const tyre = new TorusGeometry(radius - 0.35, 0.38, 10, 32).toNonIndexed();
   tyre.scale(1, 1, width / 0.76);
   const rim = shade(cylZ(radius - 0.45, width * 0.7, 0, 0, 0, 28), SHADE_BODY);
@@ -143,6 +147,42 @@ function plate(w: number, d: number, h: number): BufferGeometry {
   return merge([g]);
 }
 
+type Outline = [number, number][];
+type Hole = { x: number; y: number; r: number };
+
+const finite = (...v: number[]) => v.every(Number.isFinite);
+
+/** Outline usable for extrusion: ≥ 3 finite points with non-zero area. */
+function validOutline(outline: Outline | undefined): outline is Outline {
+  if (!outline || outline.length < 3 || !outline.every(([x, y]) => finite(x, y))) return false;
+  let area2 = 0;
+  outline.forEach(([x, y], i) => {
+    const [nx, ny] = outline[(i + 1) % outline.length]!;
+    area2 += x * ny - nx * y;
+  });
+  return Math.abs(area2) > 1e-9;
+}
+
+/** Flat plate: `outline` (U, x/y) extruded `thickness` along Z (centred), with circular through-holes. */
+function profile(outline: Outline, holes: Hole[], thickness: number): BufferGeometry {
+  const shape = new Shape();
+  outline.forEach(([x, y], i) => (i === 0 ? shape.moveTo(x, y) : shape.lineTo(x, y)));
+  shape.closePath();
+  for (const h of holes) {
+    if (!finite(h.x, h.y, h.r) || h.r <= 0) continue;
+    const path = new Path();
+    path.absarc(h.x, h.y, h.r, 0, Math.PI * 2, true);
+    shape.holes.push(path);
+  }
+  const g = shade(new ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, curveSegments: 20 }).toNonIndexed(), SHADE_BODY);
+  g.translate(0, 0, -thickness / 2);
+  return merge([g]);
+}
+
+function sizeBox(def: PartDefinition): BufferGeometry {
+  return merge([shade(new BoxGeometry(...def.size).toNonIndexed(), SHADE_BODY)]);
+}
+
 function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefinition): BufferGeometry {
   const p = ref.params;
   const n = (k: string, d: number) => p[k] ?? d;
@@ -156,7 +196,7 @@ function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefin
     case 'gear':
       return gear(n('teeth', 24), n('thickness', 1));
     case 'wheel':
-      return wheel(n('radius', 2), n('width', 1));
+      return wheel(n('radius', 2), n('width', 1), n('tyre', 1) !== 0);
     case 'pulley':
       return pulley(n('radius', 1), n('thickness', 0.5), n('flange', 0), n('hubs', 1));
     case 'crank':
@@ -166,6 +206,11 @@ function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefin
     case 'baseplate':
       if (p['railGap'] !== undefined) return basePlate(n('width', def.size[0]), n('depth', def.size[2]), n('railGap', 6), n('railRows', 1));
       return plate(n('width', def.size[0]), n('depth', def.size[2]), n('height', def.size[1]));
+    case 'profile': {
+      const thickness = n('thickness', 0.5);
+      if (!validOutline(ref.outline) || !finite(thickness) || thickness <= 0) return sizeBox(def);
+      return profile(ref.outline, ref.holes ?? [], thickness);
+    }
     case 'plate':
       return plate(n('width', def.size[0]), n('depth', def.size[2]), n('height', def.size[1]));
   }
@@ -173,10 +218,14 @@ function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefin
 
 /** Geometry for a part; GLB parts fall back to their bounding box until a loader lands. */
 export function partGeometry(def: PartDefinition): BufferGeometry {
-  const key = def.geometry.kind === 'procedural' ? `${def.geometry.primitive}:${JSON.stringify(def.geometry.params)}` : `box:${def.size.join(',')}`;
+  const geo = def.geometry;
+  const key =
+    geo.kind === 'procedural'
+      ? `${geo.primitive}:${JSON.stringify(geo.params)}:${JSON.stringify(geo.outline ?? null)}:${JSON.stringify(geo.holes ?? null)}${geo.primitive === 'profile' ? `:${def.size.join(',')}` : ''}`
+      : `box:${def.size.join(',')}`;
   let g = cache.get(key);
   if (!g) {
-    g = def.geometry.kind === 'procedural' ? build(def.geometry, def) : merge([shade(new BoxGeometry(...def.size).toNonIndexed(), SHADE_BODY)]);
+    g = def.geometry.kind === 'procedural' ? build(def.geometry, def) : sizeBox(def);
     cache.set(key, g);
   }
   return g;
