@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" width="1600" height="900">
+  <style>
+    text { font-family: 'Pretendard', 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 700; fill: #2b2f36; }
+    .lbl { font-size: 58px; paint-order: stroke; stroke: #ffffff; stroke-width: 14px; stroke-linejoin: round; }
+    .badge { font-size: 64px; fill: #ffffff; }
+    .wood { fill: #d8b98a; stroke: #6b4f2a; stroke-width: 5; stroke-linejoin: round; }
+    .ring { fill: #ead2a8; stroke: #6b4f2a; stroke-width: 5; stroke-linejoin: round; }
+    .edge { fill: #a9824f; stroke: #6b4f2a; stroke-width: 5; }
+    .slot { fill: #6b4f2a; }
+    .ns { vector-effect: non-scaling-stroke; }
+    .lead { fill: none; stroke: #2b2f36; stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+    .move { fill: none; stroke: #2f6fd6; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+    .big { fill: none; stroke: #2b2f36; stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
+    .wblack { fill: none; stroke: #2b2f36; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+    .wred { fill: none; stroke: #d9453b; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+    .copper { fill: none; stroke: #c98a3a; stroke-width: 9; stroke-linecap: round; }
+    .check { fill: rgba(242, 169, 0, 0.14); stroke: #e09a00; stroke-width: 8; stroke-dasharray: 22 14; }
+    .metal { fill: #c3c9d0; stroke: #4c535b; stroke-width: 5; stroke-linejoin: round; }
+    .plastic { fill: #2b2f36; stroke: #101317; stroke-width: 5; stroke-linejoin: round; }
+    .redpart { fill: #d9453b; stroke: #7a1f19; stroke-width: 5; stroke-linejoin: round; }
+    .skin { fill: #f2c9a0; stroke: #8a5a34; stroke-width: 5; stroke-linejoin: round; }
+    .tape { fill: #ffffff; stroke: #7d848c; stroke-width: 5; stroke-linejoin: round; }
+    .liner { fill: #f3d36b; stroke: #7d848c; stroke-width: 4; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fd6"/></marker>
+    <marker id="ahk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2f36"/></marker>
+    <!-- wheel disc: 5 slots + small centre hole, face-on, r=170 -->
+    <g id="disc"><circle class="wood ns" r="170"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(180)"/><circle class="slot" r="16"/></g>
+    <!-- wheel ring: large centre hole, 5 slots -->
+    <g id="ring"><path class="ring ns" fill-rule="evenodd" d="M-170,0a170,170 0 1,0 340,0a170,170 0 1,0 -340,0zM-80,0a80,80 0 1,0 160,0a80,80 0 1,0 -160,0z"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(180)"/></g>
+    <!-- disc edge (thickness) -->
+    <circle id="edge" class="edge ns" r="170"/>
+    <path id="ringedge" class="edge ns" fill-rule="evenodd" d="M-170,0a170,170 0 1,0 340,0a170,170 0 1,0 -340,0zM-80,0a80,80 0 1,0 160,0a80,80 0 1,0 -160,0z"/>
+    <!-- crown hub: 4 prongs -->
+    <path id="hub" d="M-24,-96 h48 v72 h72 v48 h-72 v72 h-48 v-72 h-72 v-48 h72 z" fill="#c49a5e" stroke="#6b4f2a" stroke-width="5" stroke-linejoin="round" class="ns"/>
+    <!-- black battery holder, 2 empty bays, 500x240, origin top-left -->
+    <g id="holder">
+      <rect class="plastic" x="0" y="0" width="500" height="240" rx="20"/>
+      <rect x="28" y="30" width="208" height="180" rx="12" fill="#5a616b"/>
+      <rect x="264" y="30" width="208" height="180" rx="12" fill="#5a616b"/>
+      <path d="M44,80 l14,10 l-14,10 l14,10 l-14,10 l14,10 l-14,10 l14,10" fill="none" stroke="#c3c9d0" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M456,80 l-14,10 l14,10 l-14,10 l14,10 l-14,10 l14,10 l-14,10" fill="none" stroke="#c3c9d0" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+    <!-- motor lying on its side: back cap at left with 2 terminals, shaft at right. origin = can centre -->
+    <g id="motor">
+      <rect class="metal" x="-200" y="-120" width="400" height="240" rx="40"/>
+      <rect x="-60" y="-117" width="150" height="234" fill="#ffffff" stroke="#9aa1a9" stroke-width="3"/>
+      <rect x="-230" y="-90" width="40" height="180" rx="14" fill="#8d959e" stroke="#4c535b" stroke-width="5"/>
+      <rect x="-276" y="-70" width="52" height="26" rx="6" fill="#d7b25a" stroke="#6e5418" stroke-width="5"/>
+      <rect x="-276" y="44" width="52" height="26" rx="6" fill="#d7b25a" stroke="#6e5418" stroke-width="5"/>
+      <rect x="200" y="-36" width="34" height="72" rx="10" fill="#8d959e" stroke="#4c535b" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#f7f4ee"/>
+  <use href="#edge" transform="translate(238,450) scale(0.42,1)"/><use href="#disc" transform="translate(220,450) scale(0.42,1)"/>
+  <use href="#hub" transform="translate(500,450) scale(0.42,1)"/>
+  <use href="#edge" transform="translate(798,450) scale(0.42,1)"/><use href="#disc" transform="translate(780,450) scale(0.42,1)"/>
+  <path class="move" d="M312,450 H430" marker-end="url(#ah)"/>
+  <path class="move" d="M690,450 H570" marker-end="url(#ah)"/>
+  <path class="big" d="M900,450 H990" marker-end="url(#ahk)"/>
+  <g transform="translate(1310,440) scale(1.0)"><circle class="edge" cx="14" cy="14" r="170"/><use href="#disc"/></g>
+  <path class="lead" d="M500,345 V230"/>
+  <text class="lbl" x="500" y="200" text-anchor="middle">허브</text>
+  <path class="lead" d="M380,760 L240,650 M620,760 L790,650"/>
+  <text class="lbl" x="500" y="820" text-anchor="middle">원판 2장</text>
+  <text class="lbl" x="1310" y="720" text-anchor="middle">뒷바퀴</text>
+
+  <circle cx="86" cy="86" r="54" fill="#2b2f36"/>
+  <text class="badge" x="86" y="108" text-anchor="middle">2</text>
+</svg>

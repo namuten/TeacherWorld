@@ -328,6 +328,17 @@ class R:
                     f = lambda r: r if isinstance(r, str) else '<br>'.join(f'{b}: {x}' for b, x in r)
                     self.w(f'  | {i} | {f(lab)} | {f(desc)} | {ANCHOR[h["anchor"].split(":")[1]]} |')
                 self.w()
+        elif sub['type'] == 'media':
+            self.w('- 무엇을 보나요: 그림·사진')
+            self.w()
+            self.w('  | 번호 | 종류 | 캡션 | 화면 읽기 프로그램용 대체 글 |')
+            self.w('  |---|---|---|---|')
+            for i, m in enumerate(sub['media'], 1):
+                cap = self.bt(m['caption'], sb) if m.get('caption') else '(없음)'
+                alt = self.bt(m['alt'], sb) if m.get('alt') else '(없음)'
+                f = lambda r: r if isinstance(r, str) else '<br>'.join(f'{b}: {x}' for b, x in r)
+                self.w(f'  | {i} | `{m["id"]}` ({m["kind"]}) | {f(cap)} | {f(alt)} |')
+            self.w()
         self.w('- 살펴볼 점:')
         for p in s.get('prompts') or []:
             r = self.bt(p, sb)
@@ -498,7 +509,8 @@ LESSONS = [('stable-tower-01', 'making/stable-tower-01'), ('seesaw-01', 'making/
            ('crank-winch-01', 'making/crank-winch-01'), ('gear-car-01', 'making/gear-car-01'),
            ('pulley-crane-01', 'making/pulley-crane-01'), ('rubber-car-01', 'making/rubber-car-01'),
            ('cam-toy-01', 'making/cam-toy-01'), ('lever-lift-01', 'making/lever-lift-01'),
-           ('bean-life-01', 'plant/bean-life-01'), ('fish-bird-01', 'animal/fish-bird-01')]
+           ('bean-life-01', 'plant/bean-life-01'), ('fish-bird-01', 'animal/fish-bird-01'),
+           ('toy-motorcycle-01', 'making/toy-motorcycle-01')]
 for slug, path in LESSONS:
     L = json.load(open(f'{REPO}/content/labs/{path}.json'))
     r = R(L, slug)
