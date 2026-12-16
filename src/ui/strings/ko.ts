@@ -331,8 +331,12 @@ export const ko = {
   'webtoon.pageLabel': '{n}쪽',
   'webtoon.cardButton': '웹툰',
   'webtoon.cardButtonLabel': '{title} 웹툰 보기',
-  'small.title': '큰 화면에서 사용해 주세요',
-  'small.body': '이 실험실은 컴퓨터, 전자칠판, 태블릿 화면에 맞춰져 있어요.',
+  'webtoon.moreLessons': '다른 수업 복습하기',
+  'hub.title': '복습하기',
+  'hub.tagline': '수업에서 배운 내용을 웹툰으로 다시 봐요',
+  'hub.focus': '오늘 배운 수업',
+  'hub.open': '웹툰 보기',
+  'hub.empty': '아직 볼 수 있는 웹툰이 없어요',
 } as const;
 
 export type StringKey = keyof typeof ko;

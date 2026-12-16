@@ -48,11 +48,10 @@ describe('app routes (smoke)', () => {
     expect(await screen.findAllByRole('heading', { level: 2 })).toHaveLength(expected.length);
   });
 
-  it('the webtoon URL renders the student webtoon page, not the player, outside the small-screen notice', async () => {
+  it('the webtoon URL renders the student webtoon page, not the player', async () => {
     renderAt('/labs/making/lessons/gear-spinner-01/webtoon');
     expect(await screen.findByRole('heading', { level: 1, name: '세 번째 톱니바퀴의 비밀' })).toBeInTheDocument();
     expect(screen.queryByTestId('player')).toBeNull();
-    expect(screen.queryByText('큰 화면에서 사용해 주세요')).toBeNull();
   });
 
   it('lesson overview links to the first step of the player', async () => {

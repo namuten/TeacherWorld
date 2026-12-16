@@ -14,6 +14,7 @@ export const SettingsPage = lazy(() => import('./settings/SettingsPage'));
 export const WebtoonPage = lazy(() => import('./webtoon/WebtoonPage'));
 export { WebtoonDialog, type WebtoonDialogProps } from './webtoon/WebtoonDialog';
 export { WebtoonStrip } from './webtoon/WebtoonStrip';
+export { PhoneReviewHub } from './webtoon/PhoneReviewHub';
 /**
  * Dev/QA only (dev server or a VITE_INCLUDE_DRAFTS=true build such as dist-e2e). The condition is
  * inlined so Vite folds it at build time and the chunk is dropped from production builds.
@@ -27,4 +28,5 @@ export { useContent, INCLUDE_DRAFTS } from './shared/content';
 export { useSessionStore, SESSION_STORAGE_KEY } from './lesson-player/session-store';
 export { usePlayerUi } from './lesson-player/ui-store';
 export { useDocumentPrefs, useReducedMotion } from './shared/use-document-prefs';
+export { useIsPhone, PHONE_QUERY } from './shared/use-is-phone';
 export { HELP_LINKS, lessonDesignUrl } from './shared/help-links';
