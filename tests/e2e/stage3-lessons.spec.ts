@@ -45,7 +45,8 @@ interface LessonDef {
 
 const LESSONS_DIR = join(process.cwd(), 'content/labs/making');
 const LESSONS: LessonDef[] = readdirSync(LESSONS_DIR)
-  .filter((f) => f.endsWith('.json') && f !== 'lab.json')
+  // toy-motorcycle-01 (draft, no simulation) has its own spec: toy-motorcycle-lesson.spec.ts.
+  .filter((f) => f.endsWith('.json') && f !== 'lab.json' && f !== 'toy-motorcycle-01.json')
   .sort()
   .map((f) => JSON.parse(readFileSync(join(LESSONS_DIR, f), 'utf8')) as LessonDef);
 
