@@ -280,7 +280,7 @@ export interface SnapResult {
 ## 8. Collision policy (MVP)
 
 - Coarse **OBB vs OBB** (from `colliders` or `size`) shrunk by **0.1 U** per side, evaluated only for the moving part/cluster vs the rest, at command time and for ghost colouring.
-- Pairs connected by the candidate snap (or already connected) are exempt. Axles/pins are exempt against parts they pass through.
+- Pairs connected by the candidate snap (or already connected) are exempt. Axles/pins (parts with a male port of type `pin` or `axle`) are exempt against parts they pass through; parts whose male ports are of other types (e.g. `tab` on `mdf-cross`) collide like any body part.
 - Result: `'collision'` error; ghost shown red. Teacher setting `collision: 'off'` disables it (presentation fallback if false positives appear).
 - No collision during simulation in MVP.
 

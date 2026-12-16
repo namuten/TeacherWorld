@@ -39,13 +39,24 @@ describe('toy-motorcycle demo assembly', () => {
     const a = e.store.getState().assembly;
     const count = (partId: string) => Object.values(a.instances).filter((i) => i.partId === partId).length;
     expect(count('mdf-side')).toBe(2);
-    expect(count('mdf-cross')).toBeGreaterThanOrEqual(2);
+    expect(count('mdf-cross')).toBe(2);
     expect(count('mdf-wheel')).toBe(2);
     expect(count('axle-4')).toBe(2);
     expect(count('bushing')).toBe(4);
     for (const inst of Object.values(a.instances)) {
       expect(e.checkCollision({ moving: { instanceIds: [inst.id] }, pose: inst.pose }), inst.id).toBe(false);
     }
+  });
+
+  it('cross pieces collide like any body part; axles stay exempt (simulation-contract §8)', () => {
+    const e = buildMotorcycle();
+    const a = e.store.getState().assembly;
+    const wheel = Object.values(a.instances).find((i) => i.partId === 'mdf-wheel')!;
+    const at = { position: wheel.pose.position, rotation: wheel.pose.rotation };
+    // A new cross piece dragged from the tray onto a wheel overlaps the wheel.
+    expect(e.checkCollision({ moving: { partId: 'mdf-cross' }, pose: at })).toBe(true);
+    // A new axle passes through parts by design, wherever it is dragged.
+    expect(e.checkCollision({ moving: { partId: 'axle-4' }, pose: at })).toBe(false);
   });
 
   it('puts both wheels 11 U apart, level, midway between the side plates', () => {
