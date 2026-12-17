@@ -24,7 +24,7 @@ const link = (m: string, mp: string, f: string, fp: string, axialOffset?: number
  * Front: along `axle-5` (0 = its outer end) stopper 0–0.5 · side A 0.5–1 · wheel 1.5–3.5 · side B 4–4.5 · stopper 4.5–5.
  * Rear (source video 3:47–4:02, no axle): the motor mounts in side A's motor hole from outside and its shaft carries
  * the ring rear wheel 1 U in, i.e. at the same place the front wheel sits on its axle.
- * Side B and the cross pieces' second tabs close loops on ports that are already aligned.
+ * Side B, the cross pieces' and the battery holder's second tabs close loops on ports that are already aligned.
  */
 function toyMotorcycle(): EngineCommand[] {
   const cross = (id: string, slot: string): EngineCommand[] => [
@@ -47,6 +47,12 @@ function toyMotorcycle(): EngineCommand[] {
     link('axle-front', 'shaft', 'stop-front-a', 'hub', 0),
     add('stop-front-b', 'bushing'),
     link('axle-front', 'shaft', 'stop-front-b', 'hub', 4.5),
+    // Switch in side A's switch hole (rocker outside); battery holder tabbed into both plates, low between the wheels.
+    add('switch', 'switch-m'),
+    link('switch', 'mount', 'side-a', 'switch-hole', 0),
+    add('holder', 'battery-holder'),
+    link('holder', 'tab-a', 'side-a', 'slot-holder'),
+    link('holder', 'tab-b', 'side-b', 'slot-holder'),
     add('motor', 'motor-m'),
     link('motor', 'mount', 'side-a', 'motor-hole', 0),
     add('wheel-rear', 'mdf-wheel-rear'), // the rear wheel joins the motor (ring face)

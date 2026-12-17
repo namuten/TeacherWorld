@@ -72,7 +72,8 @@ export type GeometryRef =
 
 export type ProceduralPrimitive =
   | 'beam' | 'plate' | 'axle' | 'pin' | 'gear' | 'wheel' | 'pulley' | 'crank' | 'baseplate' | 'bush' | 'profile'
-  | 'motor'; // CR-10: display-only motor model (can + shaft + wheel), own vertex colours; no wires, no circuit
+  | 'motor'   // CR-10: display-only motor model (can + shaft + wheel), own vertex colours; no wires, no circuit
+  | 'switch' | 'holder'; // CR-11: display-only rocker switch (2 pins) and empty 2-bay battery holder, own vertex colours
 
 export interface PartDefinition {
   readonly id: PartId;

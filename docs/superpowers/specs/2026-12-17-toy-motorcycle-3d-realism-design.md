@@ -134,3 +134,9 @@ side B 4–4.5 · stopper 4.5–5. Offsets: side A 0.5, wheel 1.5 (wheel centre 
 - Policy (owner, 2026-12-17): the "no electrical parts in 3D" rule (content-spec D1) is **removed**. Electrical parts
   may be modelled in 3D; there is still no circuit judgement (D2), and unconfirmed facts (polarity, battery size, how
   wires join) are not drawn. The non-goals above that cite the old rule are kept as history.
+- Battery holder and switch (owner, 2026-12-17, after D1 was removed): new primitives `switch` and `holder` (CR-11) and
+  parts `switch-m` (rocker switch, 2 pins, mounts rigidly in `mdf-side`'s new `switch-hole` at (7.2, 2.8), rocker
+  outside) and `battery-holder` (empty 2-bay holder 5.2 × 1.4 × 3 U, tabs into both plates' new `slot-holder` at
+  (5.5, 1.5), low between the wheels; the real kit's holder board is left out). Catalog 0.8.0. Lesson step 11
+  (「몸체 조립하기」) fits them with the cross pieces; the kit lists them and they leave the extra materials (lesson
+  0.1.7). The model has 12 parts; still no wires, no batteries (Q1) and no circuit judgement (D2).

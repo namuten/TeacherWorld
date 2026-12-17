@@ -160,6 +160,40 @@ describe('motor geometry (CR-10)', () => {
   });
 });
 
+describe('switch and holder geometry (CR-11)', () => {
+  const colours = (g: BufferGeometry) => {
+    const c = g.getAttribute('color');
+    return Array.from({ length: c.count }, (_, i) => [c.getX(i), c.getY(i), c.getZ(i)] as const);
+  };
+  const isRed = ([r, g, b]: readonly number[]) => r! > 0.75 && g! < 0.4 && b! < 0.4;
+  const isBlack = ([r, g, b]: readonly number[]) => r! < 0.25 && g! < 0.25 && b! < 0.28;
+  const isMetal = ([r, g, b]: readonly number[]) => r! > 0.6 && Math.abs(r! - b!) < 0.1 && Math.abs(r! - g!) < 0.06;
+  it('switch: black body through the mount face, red rocker outside, two metal pins at the back', () => {
+    const g = partGeometry(def({ primitive: 'switch', params: {} }));
+    const b = box(g);
+    expect(b.max.z).toBeGreaterThan(0.2); // rocker outside the plate
+    expect(b.min.z).toBeLessThan(-1.1); // body and pins reach in
+    const c = colours(g);
+    expect(c.some(isRed)).toBe(true);
+    expect(c.some(isBlack)).toBe(true);
+    // Two pins (owner, 2026-12-17): metal vertices sit at exactly two x positions.
+    const pos = g.getAttribute('position');
+    const pinX = new Set<number>();
+    c.forEach((rgb, i) => { if (isMetal(rgb)) pinX.add(Math.round(Math.sign(pos.getX(i)))); });
+    expect([...pinX].sort()).toEqual([-1, 1]);
+  });
+  it('holder: a black box with two open bays across its width, no batteries drawn', () => {
+    const g = partGeometry(def({ primitive: 'holder', params: { length: 5.2, height: 1.4, width: 3 } }));
+    const b = box(g);
+    expect(b.max.x - b.min.x).toBeCloseTo(5.2, 1);
+    expect(b.max.y - b.min.y).toBeCloseTo(1.4, 1);
+    expect(b.max.z - b.min.z).toBeCloseTo(3, 1);
+    const c = colours(g);
+    expect(c.some(isBlack)).toBe(true);
+    expect(c.some(isMetal)).toBe(true); // spring contacts
+  });
+});
+
 describe('wood colour', () => {
   it('maps the wood token', () => {
     expect(partColor('wood')).toBe('#d8b98a');

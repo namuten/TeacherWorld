@@ -80,8 +80,8 @@ describe('WorkspaceDemo ?assembly= (toy motorcycle dev route)', () => {
     return screen.getByTestId('perf-fps').textContent ?? '';
   };
 
-  it('preloads the toy-motorcycle fixture (10 instances: front axle + motor, no rear axle)', async () => {
-    expect(await mount('#/dev/workspace?assembly=toy-motorcycle')).toMatch(/parts 10 /);
+  it('preloads the toy-motorcycle fixture (12 instances: front axle, motor, switch, battery holder)', async () => {
+    expect(await mount('#/dev/workspace?assembly=toy-motorcycle')).toMatch(/parts 12 /);
   });
 
   it('ignores an unknown assembly name (0 parts, no error)', async () => {

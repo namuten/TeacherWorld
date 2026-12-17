@@ -215,6 +215,56 @@ function motor(radius: number, length: number, shaft: number, wheelRadius: numbe
   ]);
 }
 
+const PLASTIC: readonly [number, number, number] = [0.16, 0.17, 0.2];
+const BAY_FLOOR: readonly [number, number, number] = [0.33, 0.36, 0.4];
+const METAL: readonly [number, number, number] = [0.76, 0.78, 0.8];
+const ROCKER_RED: readonly [number, number, number] = [0.85, 0.27, 0.23];
+
+/** Axis-aligned box of size (w, h, d) centred at (x, y, z), painted one colour. */
+function paintedBox(w: number, h: number, d: number, x: number, y: number, z: number, rgb: readonly [number, number, number]): BufferGeometry {
+  const g = new BoxGeometry(w, h, d).toNonIndexed();
+  g.translate(x, y, z);
+  return paint(g, rgb);
+}
+
+/**
+ * CR-11 display-only rocker switch: origin = mount face on the plate's outer side. The bezel and red rocker sit on +z
+ * (outside), the body runs through the plate along -z, and two pins (owner-confirmed count) stick out at the back.
+ * No terminals are labelled and no wires are drawn.
+ */
+function rockerSwitch(): BufferGeometry {
+  const rocker = paintedBox(0.7, 0.45, 0.16, 0, 0, 0, ROCKER_RED);
+  rocker.rotateX(0.14);
+  rocker.translate(0, 0, 0.2);
+  return merge([
+    paintedBox(1.0, 0.7, 0.12, 0, 0, 0.06, PLASTIC),
+    rocker,
+    paintedBox(0.85, 0.55, 0.9, 0, 0, -0.45, PLASTIC),
+    paintedBox(0.08, 0.22, 0.35, -0.22, 0, -1.075, METAL),
+    paintedBox(0.08, 0.22, 0.35, 0.22, 0, -1.075, METAL),
+  ]);
+}
+
+/**
+ * CR-11 display-only battery holder: two open bays side by side across `width` (cells would lie along x), open on +y.
+ * Drawn empty — battery size is unconfirmed (Q1). Spring contacts at the bay ends; no wires.
+ */
+function batteryHolder(length: number, height: number, width: number): BufferGeometry {
+  const wall = 0.2;
+  const parts = [
+    paintedBox(length, wall, width, 0, -height / 2 + wall / 2, 0, BAY_FLOOR),
+    paintedBox(length, height, wall, 0, 0, width / 2 - wall / 2, PLASTIC),
+    paintedBox(length, height, wall, 0, 0, -width / 2 + wall / 2, PLASTIC),
+    paintedBox(length, height * 0.8, 0.16, 0, -height * 0.1, 0, PLASTIC),
+    paintedBox(wall, height, width, length / 2 - wall / 2, 0, 0, PLASTIC),
+    paintedBox(wall, height, width, -length / 2 + wall / 2, 0, 0, PLASTIC),
+  ];
+  for (const sx of [1, -1]) for (const sz of [1, -1]) {
+    parts.push(paintedBox(0.12, height * 0.45, width * 0.2, sx * (length / 2 - wall - 0.08), -height * 0.1, sz * width / 4, METAL));
+  }
+  return merge(parts);
+}
+
 function wheel(radius: number, width: number, tyreOn = true, drum = false, ring = false): BufferGeometry {
   if (!tyreOn && drum) return drumWheel(radius, width, ring);
   if (!tyreOn) {
@@ -327,6 +377,10 @@ function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefin
     case 'baseplate':
       if (p['railGap'] !== undefined) return basePlate(n('width', def.size[0]), n('depth', def.size[2]), n('railGap', 6), n('railRows', 1));
       return plate(n('width', def.size[0]), n('depth', def.size[2]), n('height', def.size[1]));
+    case 'switch':
+      return rockerSwitch();
+    case 'holder':
+      return batteryHolder(n('length', 5.2), n('height', 1.4), n('width', 3));
     case 'motor':
       return motor(n('radius', 0.7), n('length', 1.6), n('shaft', 1.5), n('wheelRadius', 0.45), n('wheelAt', 1));
     case 'profile': {
