@@ -19,7 +19,6 @@ const STEP_IDS = [
   'observe-parts',
   'build-02-rear-wheel',
   'build-03-front-wheel',
-  'build-04-wheel-finish',
   'build-05-switch-wire',
   'build-06-switch-body',
   'build-07-holder-switch',
