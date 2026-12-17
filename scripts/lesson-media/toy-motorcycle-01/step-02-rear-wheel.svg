@@ -29,6 +29,9 @@
     <g id="disc"><circle class="wood ns" r="170"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(180)"/><circle class="slot" r="16"/></g>
     <!-- wheel ring: large centre hole, 5 slots -->
     <g id="ring"><path class="ring ns" fill-rule="evenodd" d="M-170,0a170,170 0 1,0 340,0a170,170 0 1,0 -340,0zM-80,0a80,80 0 1,0 160,0a80,80 0 1,0 -160,0z"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(180)"/></g>
+    <!-- rear-wheel disc: 5 slots + medium centre hole (motor side) -->
+    <g id="holedisc"><path class="wood ns" fill-rule="evenodd" d="M-170,0a170,170 0 1,0 340,0a170,170 0 1,0 -340,0zM-55,0a55,55 0 1,0 110,0a55,55 0 1,0 -110,0z"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-36)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(-108)"/><rect class="slot" x="-12" y="-144" width="24" height="64" rx="6" transform="rotate(180)"/></g>
+    <path id="holeedge" class="edge ns" fill-rule="evenodd" d="M-170,0a170,170 0 1,0 340,0a170,170 0 1,0 -340,0zM-55,0a55,55 0 1,0 110,0a55,55 0 1,0 -110,0z"/>
     <!-- disc edge (thickness) -->
     <circle id="edge" class="edge ns" r="170"/>
     <path id="ringedge" class="edge ns" fill-rule="evenodd" d="M-170,0a170,170 0 1,0 340,0a170,170 0 1,0 -340,0zM-80,0a80,80 0 1,0 160,0a80,80 0 1,0 -160,0z"/>
@@ -53,17 +56,17 @@
     </g>
   </defs>
   <rect width="1600" height="900" fill="#f7f4ee"/>
-  <use href="#edge" transform="translate(238,450) scale(0.42,1)"/><use href="#disc" transform="translate(220,450) scale(0.42,1)"/>
+  <use href="#holeedge" transform="translate(238,450) scale(0.42,1)"/><use href="#holedisc" transform="translate(220,450) scale(0.42,1)"/>
   <use href="#hub" transform="translate(500,450) scale(0.42,1)"/>
   <use href="#edge" transform="translate(798,450) scale(0.42,1)"/><use href="#disc" transform="translate(780,450) scale(0.42,1)"/>
   <path class="move" d="M312,450 H430" marker-end="url(#ah)"/>
   <path class="move" d="M690,450 H570" marker-end="url(#ah)"/>
   <path class="big" d="M900,450 H990" marker-end="url(#ahk)"/>
-  <g transform="translate(1310,440) scale(1.0)"><circle class="edge" cx="14" cy="14" r="170"/><use href="#disc"/></g>
+  <g transform="translate(1310,440) scale(1.0)"><circle class="edge" cx="14" cy="14" r="170"/><circle r="56" fill="#c49a5e"/><use href="#holedisc"/><circle class="slot" r="16"/></g>
   <path class="lead" d="M500,345 V230"/>
   <text class="lbl" x="500" y="200" text-anchor="middle">허브</text>
-  <path class="lead" d="M380,760 L240,650 M620,760 L790,650"/>
-  <text class="lbl" x="500" y="820" text-anchor="middle">원판 2장</text>
+  <path class="lead" d="M300,760 L240,650"/>
+  <text class="lbl" x="300" y="820" text-anchor="middle">구멍 원판</text>
   <text class="lbl" x="1310" y="720" text-anchor="middle">뒷바퀴</text>
 
   <circle cx="86" cy="86" r="54" fill="#2b2f36"/>
