@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "making/toy-motorcycle-01",
   "labId": "making",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "published",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "title": "전동 장난감 오토바이 만들기",
   "keyQuestion": "전기로 오토바이를 어떻게 움직일까요?",
   "summary": {
@@ -208,7 +208,7 @@
         "qty": 2
       },
       {
-        "partId": "axle-4",
+        "partId": "axle-5",
         "qty": 2
       },
       {
@@ -357,7 +357,7 @@
           "mdf-side",
           "mdf-cross",
           "mdf-wheel",
-          "axle-4",
+          "axle-5",
           "bushing"
         ]
       },
@@ -842,7 +842,7 @@
         "addParts": [
           {
             "instanceId": "axle-rear",
-            "partId": "axle-4"
+            "partId": "axle-5"
           },
           {
             "instanceId": "wheel-rear",
@@ -891,7 +891,7 @@
               "instanceId": "side-b",
               "portId": "axle-rear"
             },
-            "axialOffset": 3
+            "axialOffset": 4
           },
           {
             "a": {
@@ -913,7 +913,7 @@
               "instanceId": "stop-rear-b",
               "portId": "hub"
             },
-            "axialOffset": 3.5
+            "axialOffset": 4.5
           }
         ]
       },
@@ -966,7 +966,7 @@
         "addParts": [
           {
             "instanceId": "axle-front",
-            "partId": "axle-4"
+            "partId": "axle-5"
           },
           {
             "instanceId": "wheel-front",
@@ -1015,7 +1015,7 @@
               "instanceId": "side-b",
               "portId": "axle-front"
             },
-            "axialOffset": 3
+            "axialOffset": 4
           },
           {
             "a": {
@@ -1037,7 +1037,7 @@
               "instanceId": "stop-front-b",
               "portId": "hub"
             },
-            "axialOffset": 3.5
+            "axialOffset": 4.5
           }
         ]
       },

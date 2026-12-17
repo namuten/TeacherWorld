@@ -42,6 +42,14 @@ function distToSegment(x: number, y: number, a: Pt, b: Pt): number {
   return Math.hypot(x - (a[0] + t * dx), y - (a[1] + t * dy));
 }
 
+/** True when segments p1–p2 and q1–q2 properly cross (shared or touching endpoints do not count). */
+function segmentsCross(p1: readonly [number, number], p2: readonly [number, number], q1: readonly [number, number], q2: readonly [number, number]): boolean {
+  const o = (a: readonly [number, number], b: readonly [number, number], c: readonly [number, number]) =>
+    Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+  const d1 = o(q1, q2, p1), d2 = o(q1, q2, p2), d3 = o(p1, p2, q1), d4 = o(p1, p2, q2);
+  return d1 * d2 < 0 && d3 * d4 < 0;
+}
+
 export const GeometryRef = z.discriminatedUnion('kind', [
   z
     .object({
@@ -52,12 +60,17 @@ export const GeometryRef = z.discriminatedUnion('kind', [
       outline: z.array(z.tuple([z.number(), z.number()])).min(3).optional(),
       /** CR-8: circular through-holes cut from a `profile`. */
       holes: z.array(z.object({ x: z.number(), y: z.number(), r: z.number().positive() })).optional(),
+      /** CR-9: decorative line art (open or closed polylines) drawn on both faces of a `profile`; no collider, no ports. */
+      marks: z
+        .array(z.object({ points: z.array(z.tuple([z.number(), z.number()])).min(2), closed: z.boolean().optional() }))
+        .optional(),
     })
     .superRefine((g, ctx) => {
       const isProfile = g.primitive === 'profile';
       if (isProfile && !g.outline) ctx.addIssue({ code: 'custom', path: ['outline'], message: 'profile requires outline' });
       if (!isProfile && g.outline) ctx.addIssue({ code: 'custom', path: ['outline'], message: 'outline is only valid on profile' });
       if (!isProfile && g.holes) ctx.addIssue({ code: 'custom', path: ['holes'], message: 'holes are only valid on profile' });
+      if (!isProfile && g.marks) ctx.addIssue({ code: 'custom', path: ['marks'], message: 'marks are only valid on profile' });
       const outline = g.outline;
       if (!isProfile || !outline) return;
       const finite = outline.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
@@ -69,6 +82,15 @@ export const GeometryRef = z.discriminatedUnion('kind', [
         const clear = pointInPolygon(h.x, h.y, outline)
           && outline.every((p, k) => distToSegment(h.x, h.y, p, outline[(k + 1) % outline.length]!) >= h.r);
         if (!clear) ctx.addIssue({ code: 'custom', path: ['holes', i], message: 'hole must lie fully inside the outline' });
+      });
+      g.marks?.forEach((m, i) => {
+        const pts = m.closed ? [...m.points, m.points[0]!] : m.points;
+        const segs = pts.slice(1).map((b, k) => [pts[k]!, b] as const);
+        const inside =
+          m.points.every(([x, y]) => pointInPolygon(x, y, outline))
+          && segs.every(([a, b]) => outline.every((p, k) => !segmentsCross(a, b, p, outline[(k + 1) % outline.length]!)))
+          && segs.every(([a, b]) => (g.holes ?? []).every((h) => distToSegment(h.x, h.y, a, b) >= h.r));
+        if (!inside) ctx.addIssue({ code: 'custom', path: ['marks', i], message: 'mark must lie inside the outline and clear of holes' });
       });
     }),
   z.object({ kind: z.literal('glb'), url: z.string().min(1), node: z.string().optional(), scale: z.number().positive().optional() }),

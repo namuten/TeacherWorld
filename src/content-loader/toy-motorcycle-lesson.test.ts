@@ -35,7 +35,7 @@ const STEP_IDS = [
   'experiment-wheel-position',
   'wrap',
 ];
-const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 2, 'axle-4': 2, bushing: 4 };
+const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 2, 'axle-5': 2, bushing: 4 };
 
 /** Global Constraint: no battery size/voltage or motor polarity in student text (Q1, Q3). */
 const FORBIDDEN = [/V/, /볼트/, /AA/, /[+]극/, /[-−]극/, /전압/, /극성/, /1\.5/];
@@ -86,6 +86,27 @@ describe('making/toy-motorcycle-01 (published)', () => {
 
   it('loads with no errors and no warnings', () => {
     expect(issues.filter((i) => i.file.includes('toy-motorcycle-01'))).toEqual([]);
+  });
+
+  it('kit and parts step use axle-5; the axle-4 part stays in the catalog unchanged', () => {
+    const kit = (lesson?.kit?.parts ?? []).map((p) => p.partId);
+    expect(kit).toContain('axle-5');
+    expect(kit).not.toContain('axle-4');
+    const observe = lesson?.steps.find((s) => s.id === 'observe-parts');
+    expect(JSON.stringify(observe)).not.toContain('"axle-4"');
+    const a4 = catalog?.parts.find((p) => p.id === 'axle-4');
+    expect(a4?.geometry.kind === 'procedural' && a4.geometry.params['length']).toBe(4);
+  });
+
+  it('axle steps call the axle by its tray name in every band', () => {
+    const name = index.catalogLabels.get('making-parts')?.names['axle-5'];
+    expect(name).toBeDefined();
+    for (const id of ['build-12-rear-wheel-body', 'build-13-front-axle']) {
+      const step = lesson?.steps.find((s) => s.id === id) as { instruction?: GText } | undefined;
+      for (const band of ['g1-2', 'g3-4', 'g5-6'] as const) {
+        expect(resolveText(step?.instruction, band), `${id} ${band}`).toContain(resolveText(name, band));
+      }
+    }
   });
 
   it('is in the Making lab order', () => {
