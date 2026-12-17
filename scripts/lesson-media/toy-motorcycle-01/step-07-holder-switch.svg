@@ -54,9 +54,9 @@
   </defs>
   <rect width="1600" height="900" fill="#f7f4ee"/>
   <use href="#holder" transform="translate(120,540)"/>
-  <g transform="translate(1100,170) scale(0.7)"><rect x="-106" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect x="-11" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect x="84" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect class="plastic" x="-150" y="0" width="300" height="190" rx="22"/><rect class="redpart" x="-60" y="-70" width="120" height="74" rx="14"/></g>
+  <g transform="translate(1100,170) scale(0.7)"><rect x="-106" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect x="-11" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect class="plastic" x="-150" y="0" width="300" height="190" rx="22"/><rect class="redpart" x="-60" y="-70" width="120" height="74" rx="14"/></g>
   <ellipse class="check" cx="1100" cy="370" rx="170" ry="90"/>
-  <path class="wblack" d="M1150,380 C1260,400 1330,470 1420,500"/>
+  <path class="wblack" d="M1104,384 C1240,410 1330,470 1420,500"/>
   <path class="copper" d="M1424,502 L1480,520"/>
   <path class="wblack" d="M620,700 C800,700 880,420 1035,385"/>
   <path class="copper" d="M1035,385 L1060,380"/>
