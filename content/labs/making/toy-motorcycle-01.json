@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "making/toy-motorcycle-01",
   "labId": "making",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "status": "published",
   "updatedAt": "2026-12-17",
   "title": "전동 장난감 오토바이 만들기",
@@ -216,6 +216,14 @@
         "qty": 1
       },
       {
+        "partId": "switch-m",
+        "qty": 1
+      },
+      {
+        "partId": "battery-holder",
+        "qty": 1
+      },
+      {
         "partId": "axle-5",
         "qty": 1
       },
@@ -233,21 +241,9 @@
       },
       {
         "name": {
-          "ko": "건전지 홀더(2구)"
-        },
-        "qty": "1개"
-      },
-      {
-        "name": {
           "ko": "건전지(규격 확인 필요)"
         },
         "qty": "홀더에 맞게"
-      },
-      {
-        "name": {
-          "ko": "스위치"
-        },
-        "qty": "1개"
       },
       {
         "name": {
@@ -305,7 +301,7 @@
     {
       "kind": "materials",
       "text": {
-        "ko": "2–10, 14단계의 그림은 설명용 도식입니다. 실물 키트를 확인한 뒤 직접 찍은 사진으로 바꿉니다. 3D 화면은 몸체, 바퀴와 모터 모형을 보여 줍니다. 회로가 이어졌는지는 화면에서 판정하지 않습니다."
+        "ko": "2–10, 14단계의 그림은 설명용 도식입니다. 실물 키트를 확인한 뒤 직접 찍은 사진으로 바꿉니다. 3D 화면은 몸체, 바퀴와 모터·스위치·건전지 홀더 모형을 보여 줍니다. 모형에는 전선이 없습니다. 회로가 이어졌는지는 화면에서 판정하지 않습니다."
       }
     },
     {
@@ -355,6 +351,8 @@
           "mdf-wheel",
           "mdf-wheel-rear",
           "motor-m",
+          "switch-m",
+          "battery-holder",
           "axle-5",
           "bushing"
         ]
@@ -390,7 +388,7 @@
         {
           "kind": "tip",
           "text": {
-            "ko": "화면에는 기계 부품과 모터 모형만 나옵니다. 모터 모형에는 전선이 없고, 건전지 홀더·스위치·전선은 책상 위 실물로 이름을 부릅니다. 부품 개수는 실물 키트 확인 뒤 맞춥니다(Q9–Q11)."
+            "ko": "화면에는 몸체·바퀴와 모터·스위치·건전지 홀더 모형이 나옵니다. 모형에는 전선이 없고, 전선과 건전지는 책상 위 실물로 이름을 부릅니다. 부품 개수는 실물 키트 확인 뒤 맞춥니다(Q9–Q11)."
           }
         }
       ]
@@ -748,12 +746,12 @@
     {
       "id": "build-11-body-plates",
       "kind": "assemble",
-      "title": "몸체 옆판 잇기",
+      "title": "몸체 조립하기",
       "durationMin": 3,
       "instruction": {
-        "g1-2": "옆판 2장을 연결 조각 2개로 이어요.",
-        "g3-4": "옆판 2장을 마주 세우고 연결 조각 2개를 홈에 끼워요. 옆판이 나란한지 봐요.",
-        "g5-6": "옆판 2장을 마주 세우고 연결 조각 2개의 양 끝을 홈에 끼워요. 두 옆판이 나란한지 봐요."
+        "g1-2": "옆판에 스위치를 끼우고, 건전지 홀더와 연결 조각 2개로 옆판 2장을 이어요.",
+        "g3-4": "옆판 구멍에 스위치를 끼워요. 옆판 2장을 마주 세우고 연결 조각 2개와 건전지 홀더를 홈에 끼워요.",
+        "g5-6": "옆판 구멍에 스위치를 끼워요. 옆판 2장을 마주 세우고 연결 조각 2개와 건전지 홀더의 양 끝을 홈에 끼워요."
       },
       "goal": {
         "addParts": [
@@ -772,6 +770,14 @@
           {
             "instanceId": "cross-front",
             "partId": "mdf-cross"
+          },
+          {
+            "instanceId": "switch",
+            "partId": "switch-m"
+          },
+          {
+            "instanceId": "holder",
+            "partId": "battery-holder"
           }
         ],
         "connections": [
@@ -814,6 +820,37 @@
               "instanceId": "side-b",
               "portId": "slot-2"
             }
+          },
+          {
+            "a": {
+              "instanceId": "switch",
+              "portId": "mount"
+            },
+            "b": {
+              "instanceId": "side-a",
+              "portId": "switch-hole"
+            },
+            "axialOffset": 0
+          },
+          {
+            "a": {
+              "instanceId": "holder",
+              "portId": "tab-a"
+            },
+            "b": {
+              "instanceId": "side-a",
+              "portId": "slot-holder"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "holder",
+              "portId": "tab-b"
+            },
+            "b": {
+              "instanceId": "side-b",
+              "portId": "slot-holder"
+            }
           }
         ]
       },
@@ -823,6 +860,11 @@
           "id": "h1",
           "level": 1,
           "text": "연결 조각의 양쪽 끝이 옆판의 홈에 하나씩 들어가요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "스위치는 빨간 쪽이 옆판 바깥으로 보이게 끼워요. 건전지 홀더는 두 바퀴 사이 아래쪽에 와요."
         }
       ],
       "teacherNotes": [
@@ -830,6 +872,12 @@
           "kind": "materials",
           "text": {
             "ko": "화면의 몸체는 옆판 2장과 연결 조각 2개로 단순하게 나타낸 것입니다. 실제 몸체 조각 수는 실물 확인 필요(Q11)."
+          }
+        },
+        {
+          "kind": "materials",
+          "text": {
+            "ko": "화면에서는 건전지 홀더를 두 옆판 사이에 바로 끼웁니다. 실물은 홀더를 작은 MDF 판에 붙여 몸체에 끼웁니다(10단계). 화면의 스위치와 홀더는 전선 없는 모형이고, 홀더에는 건전지를 그리지 않았습니다(Q1)."
           }
         }
       ]

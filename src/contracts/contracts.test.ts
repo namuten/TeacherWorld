@@ -183,6 +183,11 @@ describe('profile primitive (CR-8)', () => {
     expect(paths({ ...profile, outline: tri, holes: [{ x: 2, y: 0.7, r: 0.5 }] })).toBeNull();
   });
 
+  it('accepts the switch and holder primitives (CR-11)', () => {
+    for (const primitive of ['switch', 'holder']) {
+      expect(PartDefinition.safeParse(part({ kind: 'procedural', primitive, params: {} })).success, primitive).toBe(true);
+    }
+  });
   it('accepts the motor primitive (CR-10)', () => {
     expect(PartDefinition.safeParse(part({ kind: 'procedural', primitive: 'motor', params: { radius: 0.7 } })).success).toBe(true);
   });

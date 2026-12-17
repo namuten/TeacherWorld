@@ -35,7 +35,7 @@ const STEP_IDS = [
   'experiment-wheel-position',
   'wrap',
 ];
-const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 1, 'mdf-wheel-rear': 1, 'axle-5': 1, bushing: 2, 'motor-m': 1 };
+const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 1, 'mdf-wheel-rear': 1, 'axle-5': 1, bushing: 2, 'motor-m': 1, 'switch-m': 1, 'battery-holder': 1 };
 
 /** Global Constraint: no battery size/voltage or motor polarity in student text (Q1, Q3). */
 const FORBIDDEN = [/V/, /볼트/, /AA/, /[+]극/, /[-−]극/, /전압/, /극성/, /1\.5/];
@@ -112,6 +112,18 @@ describe('making/toy-motorcycle-01 (published)', () => {
       expect(rear, band).toContain('주황 휠');
       expect(rear, band).not.toContain('축');
     }
+  });
+
+  it('step 11 fits the switch and the battery holder; they are kit parts, not extra materials', () => {
+    const kit = Object.fromEntries((lesson?.kit?.parts ?? []).map((p) => [p.partId, p.qty]));
+    expect(kit['switch-m']).toBe(1);
+    expect(kit['battery-holder']).toBe(1);
+    const extras = (lesson?.kit?.extraMaterials ?? []).map((m) => m.name.ko);
+    expect(extras.some((n) => n.includes('스위치') || n.includes('건전지 홀더'))).toBe(false);
+    const step = lesson?.steps.find((s) => s.id === 'build-11-body-plates') as
+      | { goal: { addParts: { partId: string }[] } } | undefined;
+    const parts = step?.goal.addParts.map((p) => p.partId) ?? [];
+    expect(parts).toEqual(expect.arrayContaining(['switch-m', 'battery-holder']));
   });
 
   it('is in the Making lab order', () => {

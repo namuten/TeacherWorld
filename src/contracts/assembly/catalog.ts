@@ -12,6 +12,7 @@ export const PartCategory = z.enum([
 export const ProceduralPrimitive = z.enum([
   'beam', 'plate', 'axle', 'pin', 'gear', 'wheel', 'pulley', 'crank', 'baseplate', 'bush', 'profile',
   'motor', // CR-10: display-only motor model (can + shaft + wheel); no wires, no circuit
+  'switch', 'holder', // CR-11: display-only rocker switch (2 pins) and 2-bay battery holder (empty); no wires, no circuit
 ]);
 
 type Pt = readonly [number, number];

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogId": "making-parts",
-  "catalogVersion": "0.7.0",
+  "catalogVersion": "0.8.0",
   "portTypes": [
     "pin",
     "pin-hole",
@@ -12,7 +12,9 @@
     "slot",
     "motor-mount",
     "motor-hole",
-    "motor-shaft"
+    "motor-shaft",
+    "switch-mount",
+    "switch-hole"
   ],
   "compatibility": [
     {
@@ -46,6 +48,11 @@
       "female": "axle-hole",
       "joint": "revolute",
       "axialSteps": 0.5
+    },
+    {
+      "male": "switch-mount",
+      "female": "switch-hole",
+      "joint": "rigid"
     }
   ],
   "parts": [
@@ -3118,6 +3125,11 @@
             "x": 11,
             "y": 0,
             "r": 0.3
+          },
+          {
+            "x": 7.2,
+            "y": 2.8,
+            "r": 0.3
           }
         ],
         "marks": [
@@ -3934,6 +3946,52 @@
           ],
           "spin": "none",
           "through": true
+        },
+        {
+          "id": "switch-hole",
+          "type": "switch-hole",
+          "gender": "female",
+          "position": [
+            7.2,
+            2.8,
+            0.25
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 0.5,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "none",
+          "through": true
+        },
+        {
+          "id": "slot-holder",
+          "type": "slot",
+          "gender": "female",
+          "position": [
+            5.5,
+            1.5,
+            0.25
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 0.5,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "none",
+          "through": true
         }
       ],
       "tags": [
@@ -4255,6 +4313,156 @@
       "tags": [
         "display",
         "motor"
+      ]
+    },
+    {
+      "id": "switch-m",
+      "schemaVersion": 1,
+      "category": "decor",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "switch",
+        "params": {}
+      },
+      "size": [
+        1.0,
+        0.7,
+        1.5
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            0,
+            0,
+            -0.45
+          ],
+          "size": [
+            0.85,
+            0.55,
+            0.9
+          ]
+        }
+      ],
+      "defaultColor": "white",
+      "ports": [
+        {
+          "id": "mount",
+          "type": "switch-mount",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 0.5,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "none"
+        }
+      ],
+      "tags": [
+        "display",
+        "switch"
+      ]
+    },
+    {
+      "id": "battery-holder",
+      "schemaVersion": 1,
+      "category": "decor",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "holder",
+        "params": {
+          "length": 5.2,
+          "height": 1.4,
+          "width": 3
+        }
+      },
+      "size": [
+        5.2,
+        1.4,
+        3
+      ],
+      "colliders": [
+        {
+          "kind": "box",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            5.2,
+            1.4,
+            3
+          ]
+        }
+      ],
+      "defaultColor": "white",
+      "ports": [
+        {
+          "id": "tab-a",
+          "type": "tab",
+          "gender": "male",
+          "position": [
+            0,
+            0.7,
+            1.5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "depth": 0.5,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "none"
+        },
+        {
+          "id": "tab-b",
+          "type": "tab",
+          "gender": "male",
+          "position": [
+            0,
+            0.7,
+            -1.5
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 0.5,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "none"
+        }
+      ],
+      "portSymmetry": [
+        [
+          "tab-a",
+          "tab-b"
+        ]
+      ],
+      "tags": [
+        "battery",
+        "display"
       ]
     },
     {

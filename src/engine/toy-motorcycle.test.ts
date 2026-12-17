@@ -7,7 +7,7 @@ const OLD_PARTS = [
   'beam-7', 'beam-9', 'beam-11', 'pin', 'pin-long', 'axle-8', 'axle-10', 'gear-8t', 'gear-24t', 'gear-40t', 'wheel-m',
   'crank', 'bushing', 'base-plate', 'weight-1', 'drum', 'crank-long', 'pulley-m', 'hook-pin', 'cam-disc', 'follower-guide',
 ];
-const NEW_PARTS = ['mdf-side', 'mdf-cross', 'mdf-wheel', 'mdf-wheel-rear', 'axle-4', 'axle-5', 'motor-m'];
+const NEW_PARTS = ['mdf-side', 'mdf-cross', 'mdf-wheel', 'mdf-wheel-rear', 'axle-4', 'axle-5', 'motor-m', 'switch-m', 'battery-holder'];
 const WHEELS = new Set(['mdf-wheel', 'mdf-wheel-rear']);
 
 function buildMotorcycle() {
@@ -17,10 +17,10 @@ function buildMotorcycle() {
   return e;
 }
 
-describe('catalog 0.7.0 (toy motorcycle MDF parts)', () => {
+describe('catalog 0.8.0 (toy motorcycle MDF parts)', () => {
   it('validates, keeps all 21 earlier parts and adds the MDF parts', () => {
     expect(PartCatalog.safeParse(MAKING).success).toBe(true);
-    expect(MAKING.catalogVersion).toBe('0.7.0');
+    expect(MAKING.catalogVersion).toBe('0.8.0');
     const ids = MAKING.parts.map((p) => p.id);
     for (const id of [...OLD_PARTS, ...NEW_PARTS]) expect(ids).toContain(id);
     expect(MAKING.portTypes).toEqual(expect.arrayContaining(['tab', 'slot']));
@@ -50,6 +50,19 @@ describe('catalog 0.7.0 (toy motorcycle MDF parts)', () => {
     expect(side.ports.map((q) => q.id)).toContain('motor-hole');
     expect(side.ports.map((q) => q.id)).not.toContain('axle-rear');
   });
+
+  it('adds a display-only switch for the side plate and a battery holder that spans the plates', () => {
+    const sw = MAKING.parts.find((p) => p.id === 'switch-m')!;
+    expect(sw.geometry.kind === 'procedural' && sw.geometry.primitive).toBe('switch');
+    expect(sw.defaultColor).toBe('white');
+    expect(sw.ports.find((q) => q.id === 'mount')).toMatchObject({ type: 'switch-mount', gender: 'male' });
+    expect(MAKING.compatibility).toContainEqual({ male: 'switch-mount', female: 'switch-hole', joint: 'rigid' });
+    const holder = MAKING.parts.find((p) => p.id === 'battery-holder')!;
+    expect(holder.geometry.kind === 'procedural' && holder.geometry.primitive).toBe('holder');
+    expect(holder.ports.map((q) => [q.id, q.type])).toEqual([['tab-a', 'tab'], ['tab-b', 'tab']]);
+    const side = MAKING.parts.find((p) => p.id === 'mdf-side')!;
+    expect(side.ports.map((q) => q.id)).toEqual(expect.arrayContaining(['switch-hole', 'slot-holder']));
+  });
 });
 
 describe('toy-motorcycle demo assembly', () => {
@@ -68,6 +81,8 @@ describe('toy-motorcycle demo assembly', () => {
     expect(count('axle-5')).toBe(1); // the kit has one axle, for the front wheel
     expect(count('bushing')).toBe(2);
     expect(count('motor-m')).toBe(1);
+    expect(count('switch-m')).toBe(1);
+    expect(count('battery-holder')).toBe(1);
     for (const inst of Object.values(a.instances)) {
       expect(e.checkCollision({ moving: { instanceIds: [inst.id] }, pose: inst.pose }), inst.id).toBe(false);
     }
@@ -138,6 +153,21 @@ describe('toy-motorcycle demo assembly', () => {
     // The rear wheel turns about the motor shaft, apart from the frame and the motor can.
     const g = e.derived().rotationGroups.find((r) => r.members.includes('wheel-rear'));
     expect(g?.members.some((m) => part(m) === 'mdf-side' || part(m) === 'motor-m')).toBe(false);
+  });
+
+  it('puts the switch in side A (rocker outside) and the holder between the plates, low between the wheels', () => {
+    const e = buildMotorcycle();
+    const a = e.store.getState().assembly;
+    const part = (id: string) => a.instances[id]!.partId;
+    [7.2, 4.8, 0.25].forEach((v, i) => expect(e.portWorldPose({ instance: 'switch', port: 'mount' })!.position[i]).toBeCloseTo(v, 6));
+    const h = a.instances['holder']!.pose.position;
+    [5.5, 2.8, -1.75].forEach((v, i) => expect(h[i]).toBeCloseTo(v, 6));
+    const conns = Object.values(a.connections);
+    const sw = conns.find((c) => c.male.instance === 'switch')!;
+    expect([part(sw.female.instance), sw.female.port, sw.joint]).toEqual(['mdf-side', 'switch-hole', 'rigid']);
+    const tabs = conns.filter((c) => c.male.instance === 'holder');
+    expect(tabs.map((c) => c.female.instance).sort()).toEqual(['side-a', 'side-b']);
+    for (const c of tabs) expect([c.female.port, c.joint]).toEqual(['slot-holder', 'rigid']);
   });
 
   it('wheel clears both plates by 0.5 U', () => {
