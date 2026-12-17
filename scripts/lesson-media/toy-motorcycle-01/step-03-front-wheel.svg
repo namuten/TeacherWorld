@@ -59,12 +59,9 @@
   <path class="move" d="M312,450 H430" marker-end="url(#ah)"/>
   <path class="move" d="M690,450 H570" marker-end="url(#ah)"/>
   <path class="big" d="M900,450 H990" marker-end="url(#ahk)"/>
-  <g transform="translate(1180,430) scale(0.85)"><circle class="edge" cx="14" cy="14" r="170"/><use href="#disc"/></g>
-  <g transform="translate(1490,470) scale(0.45)"><circle class="edge" cx="14" cy="14" r="170"/><use href="#disc"/></g>
-  <path d="M1358,430 h40 M1358,456 h40" stroke="#2b2f36" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(1310,440) scale(1.0)"><circle class="edge" cx="14" cy="14" r="170"/><use href="#disc"/></g>
   <text class="lbl" x="500" y="820" text-anchor="middle">원판 2장 + 허브</text>
-  <text class="lbl" x="1180" y="720" text-anchor="middle">앞바퀴</text>
-  <text class="lbl" x="1490" y="640" text-anchor="middle" style="font-size:46px">뒷바퀴</text>
+  <text class="lbl" x="1310" y="720" text-anchor="middle">앞바퀴</text>
   <path class="lead" d="M500,345 V230"/>
   <path class="lead" d="M380,760 L240,650 M620,760 L790,650"/>
 
