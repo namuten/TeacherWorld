@@ -1,4 +1,5 @@
 import type { BufferGeometry } from 'three';
+import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import type { PartDefinition } from '@/contracts';
 import { PartCatalog } from '@/contracts';
@@ -75,6 +76,33 @@ describe('profile geometry', () => {
 });
 
 describe('wheel geometry', () => {
+  /** z of the first surface hit by a ray shot straight down the axle (from +z or -z) at radius r. */
+  const hitZ = (g: BufferGeometry, r: number, from: 1 | -1 = 1) => {
+    const ray = new Raycaster(new Vector3(r, 0, 5 * from), new Vector3(0, 0, -from));
+    return ray.intersectObject(new Mesh(g, new MeshBasicMaterial({ side: DoubleSide })))[0]?.point.z;
+  };
+  const RING = { radius: 2, width: 2, tyre: 0, drum: 1, ring: 1 };
+  it('ring: 1 drum opens a centre hole on the +z face down to the core', () => {
+    const plain = partGeometry(def({ primitive: 'wheel', params: { radius: 2, width: 2, tyre: 0, drum: 1 } }));
+    const ring = partGeometry(def({ primitive: 'wheel', params: RING }));
+    expect(hitZ(plain, 0.5)).toBeCloseTo(1, 2);
+    expect(hitZ(ring, 0.5)!).toBeLessThan(0.8);
+  });
+  it('ring: 1 drum shows the hole disc inside the wider ring', () => {
+    const ring = partGeometry(def({ primitive: 'wheel', params: RING }));
+    const discTop = hitZ(ring, 0.75)!;
+    expect(discTop).toBeGreaterThan(0.8);
+    expect(discTop).toBeLessThan(0.98);
+    expect(hitZ(ring, 1.5)).toBeCloseTo(1, 2);
+  });
+  it('ring: 1 drum keeps the -z face closed and the same outer size', () => {
+    const ring = partGeometry(def({ primitive: 'wheel', params: RING }));
+    expect(hitZ(ring, 0.5, -1)).toBeCloseTo(-1, 2);
+    const b = box(ring);
+    expect(b.max.x).toBeLessThanOrEqual(2.0001);
+    expect(b.max.z).toBeCloseTo(1.01, 1);
+    expect(b.min.z).toBeCloseTo(-1.01, 1);
+  });
   const verts = (g: BufferGeometry) => {
     const a = g.getAttribute('position');
     return Array.from({ length: a.count }, (_, i) => [a.getX(i), a.getY(i), a.getZ(i)] as const);
@@ -122,6 +150,7 @@ describe('wood colour', () => {
     expect(partColor('wood-dark')).toBe('#a8794a');
     const parts = PartCatalog.parse(catalogJson).parts;
     expect(parts.find((p) => p.id === 'mdf-wheel')!.defaultColor).toBe('wood-dark');
+    expect(parts.find((p) => p.id === 'mdf-wheel-rear')!.defaultColor).toBe('wood-dark');
     expect(parts.find((p) => p.id === 'mdf-side')!.defaultColor).toBe('wood');
   });
 });

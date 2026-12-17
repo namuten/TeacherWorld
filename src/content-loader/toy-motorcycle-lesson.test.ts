@@ -35,7 +35,7 @@ const STEP_IDS = [
   'experiment-wheel-position',
   'wrap',
 ];
-const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 2, 'axle-5': 2, bushing: 4 };
+const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 1, 'mdf-wheel-rear': 1, 'axle-5': 2, bushing: 4 };
 
 /** Global Constraint: no battery size/voltage or motor polarity in student text (Q1, Q3). */
 const FORBIDDEN = [/V/, /볼트/, /AA/, /[+]극/, /[-−]극/, /전압/, /극성/, /1\.5/];
@@ -107,6 +107,13 @@ describe('making/toy-motorcycle-01 (published)', () => {
         expect(resolveText(step?.instruction, band), `${id} ${band}`).toContain(resolveText(name, band));
       }
     }
+  });
+
+  it('kit and parts step list the front and rear wheels separately', () => {
+    const kit = Object.fromEntries((lesson?.kit?.parts ?? []).map((p) => [p.partId, p.qty]));
+    expect(kit['mdf-wheel']).toBe(1);
+    expect(kit['mdf-wheel-rear']).toBe(1);
+    expect(JSON.stringify(lesson?.steps.find((s) => s.id === 'observe-parts'))).toContain('"mdf-wheel-rear"');
   });
 
   it('is in the Making lab order', () => {
