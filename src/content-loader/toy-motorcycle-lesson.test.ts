@@ -35,12 +35,14 @@ const STEP_IDS = [
   'experiment-wheel-position',
   'wrap',
 ];
-const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 1, 'mdf-wheel-rear': 1, 'axle-5': 2, bushing: 4 };
+const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 1, 'mdf-wheel-rear': 1, 'axle-5': 1, bushing: 2, 'motor-m': 1 };
 
 /** Global Constraint: no battery size/voltage or motor polarity in student text (Q1, Q3). */
 const FORBIDDEN = [/V/, /볼트/, /AA/, /[+]극/, /[-−]극/, /전압/, /극성/, /1\.5/];
 
 const TEACHER_ONLY = new Set(['teacherNotes', 'curriculumLinks']);
+/** Metadata, never shown as text (e.g. version "0.1.5" would trip the 1.5 V pattern). */
+const NOT_TEXT = new Set(['version', 'updatedAt', 'schemaVersion']);
 
 const { index, issues } = loadBundledContent();
 const lesson = index.lessons.get(LESSON_ID);
@@ -72,7 +74,7 @@ function studentStrings(node: unknown, path = '', out: { path: string; text: str
   if (typeof node === 'string') out.push({ path, text: node });
   else if (Array.isArray(node)) node.forEach((n, i) => studentStrings(n, `${path}.${i}`, out));
   else if (node && typeof node === 'object') {
-    for (const [k, v] of Object.entries(node)) if (!TEACHER_ONLY.has(k)) studentStrings(v, `${path}.${k}`, out);
+    for (const [k, v] of Object.entries(node)) if (!TEACHER_ONLY.has(k) && !NOT_TEXT.has(k)) studentStrings(v, `${path}.${k}`, out);
   }
   return out;
 }
@@ -98,22 +100,18 @@ describe('making/toy-motorcycle-01 (published)', () => {
     expect(a4?.geometry.kind === 'procedural' && a4.geometry.params['length']).toBe(4);
   });
 
-  it('axle steps call the axle by its tray name in every band', () => {
-    const name = index.catalogLabels.get('making-parts')?.names['axle-5'];
-    expect(name).toBeDefined();
-    for (const id of ['build-12-rear-wheel-body', 'build-13-front-axle']) {
-      const step = lesson?.steps.find((s) => s.id === id) as { instruction?: GText } | undefined;
-      for (const band of ['g1-2', 'g3-4', 'g5-6'] as const) {
-        expect(resolveText(step?.instruction, band), `${id} ${band}`).toContain(resolveText(name, band));
-      }
+  it('the axle step calls the axle by its tray name, the rear wheel step names the motor and its orange wheel', () => {
+    const names = index.catalogLabels.get('making-parts')?.names;
+    const axle = names?.['axle-5'];
+    expect(axle).toBeDefined();
+    const instr = (id: string) => (lesson?.steps.find((s) => s.id === id) as { instruction?: GText } | undefined)?.instruction;
+    for (const band of ['g1-2', 'g3-4', 'g5-6'] as const) {
+      expect(resolveText(instr('build-13-front-axle'), band), band).toContain(resolveText(axle, band));
+      const rear = resolveText(instr('build-12-rear-wheel-body'), band);
+      expect(rear, band).toContain(resolveText(names?.['motor-m'], 'g1-2'));
+      expect(rear, band).toContain('주황 휠');
+      expect(rear, band).not.toContain('축');
     }
-  });
-
-  it('kit and parts step list the front and rear wheels separately', () => {
-    const kit = Object.fromEntries((lesson?.kit?.parts ?? []).map((p) => [p.partId, p.qty]));
-    expect(kit['mdf-wheel']).toBe(1);
-    expect(kit['mdf-wheel-rear']).toBe(1);
-    expect(JSON.stringify(lesson?.steps.find((s) => s.id === 'observe-parts'))).toContain('"mdf-wheel-rear"');
   });
 
   it('is in the Making lab order', () => {

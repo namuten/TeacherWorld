@@ -142,6 +142,24 @@ describe('wheel geometry', () => {
   });
 });
 
+describe('motor geometry (CR-10)', () => {
+  const MOTOR = { radius: 0.7, length: 1.6, shaft: 1.5, wheelRadius: 0.45, wheelAt: 1 };
+  it('is a can outside the mount face with the shaft and orange wheel reaching in along -z', () => {
+    const b = box(partGeometry(def({ primitive: 'motor', params: MOTOR })));
+    expect(b.max.x).toBeCloseTo(0.7, 1);
+    expect(b.min.x).toBeCloseTo(-0.7, 1);
+    expect(b.max.z).toBeGreaterThan(1.6);
+    expect(b.max.z).toBeLessThan(1.8);
+    expect(b.min.z).toBeCloseTo(-1.5, 1);
+  });
+  it('carries its own grey and orange vertex colours', () => {
+    const c = partGeometry(def({ primitive: 'motor', params: MOTOR })).getAttribute('color');
+    const rgb = Array.from({ length: c.count }, (_, i) => [c.getX(i), c.getY(i), c.getZ(i)] as const);
+    expect(rgb.some(([r, g, b]) => r > 0.85 && g < 0.6 && b < 0.3)).toBe(true); // orange wheel
+    expect(rgb.some(([r, g, b]) => Math.abs(r - g) < 0.06 && Math.abs(g - b) < 0.08 && r > 0.6)).toBe(true); // grey can
+  });
+});
+
 describe('wood colour', () => {
   it('maps the wood token', () => {
     expect(partColor('wood')).toBe('#d8b98a');

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogId": "making-parts",
-  "catalogVersion": "0.6.0",
+  "catalogVersion": "0.7.0",
   "portTypes": [
     "pin",
     "pin-hole",
@@ -9,7 +9,10 @@
     "axle-hole",
     "anchor",
     "tab",
-    "slot"
+    "slot",
+    "motor-mount",
+    "motor-hole",
+    "motor-shaft"
   ],
   "compatibility": [
     {
@@ -32,6 +35,17 @@
       "male": "tab",
       "female": "slot",
       "joint": "rigid"
+    },
+    {
+      "male": "motor-mount",
+      "female": "motor-hole",
+      "joint": "rigid"
+    },
+    {
+      "male": "motor-shaft",
+      "female": "axle-hole",
+      "joint": "revolute",
+      "axialSteps": 0.5
     }
   ],
   "parts": [
@@ -3098,7 +3112,7 @@
           {
             "x": 0,
             "y": 0,
-            "r": 0.3
+            "r": 0.5
           },
           {
             "x": 11,
@@ -3840,8 +3854,8 @@
       "defaultColor": "wood",
       "ports": [
         {
-          "id": "axle-rear",
-          "type": "pin-hole",
+          "id": "motor-hole",
+          "type": "motor-hole",
           "gender": "female",
           "position": [
             0,
@@ -4162,6 +4176,85 @@
         "mdf",
         "rear",
         "wheel"
+      ]
+    },
+    {
+      "id": "motor-m",
+      "schemaVersion": 1,
+      "category": "decor",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "motor",
+        "params": {
+          "radius": 0.7,
+          "length": 1.6,
+          "shaft": 1.5,
+          "wheelRadius": 0.45,
+          "wheelAt": 1
+        }
+      },
+      "size": [
+        1.4,
+        1.4,
+        3.3
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0.85
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.7,
+          "length": 1.6
+        }
+      ],
+      "defaultColor": "white",
+      "ports": [
+        {
+          "id": "mount",
+          "type": "motor-mount",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 0.5,
+          "spin": "free"
+        },
+        {
+          "id": "shaft",
+          "type": "motor-shaft",
+          "gender": "male",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 3,
+          "spin": "free"
+        }
+      ],
+      "tags": [
+        "display",
+        "motor"
       ]
     },
     {

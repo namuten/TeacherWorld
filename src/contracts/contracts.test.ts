@@ -183,6 +183,10 @@ describe('profile primitive (CR-8)', () => {
     expect(paths({ ...profile, outline: tri, holes: [{ x: 2, y: 0.7, r: 0.5 }] })).toBeNull();
   });
 
+  it('accepts the motor primitive (CR-10)', () => {
+    expect(PartDefinition.safeParse(part({ kind: 'procedural', primitive: 'motor', params: { radius: 0.7 } })).success).toBe(true);
+  });
+
   describe('profile marks (CR-9)', () => {
     const SQ: [number, number][] = [[0, 0], [4, 0], [4, 3], [0, 3]];
     it('accepts marks on a profile and keeps them', () => {
