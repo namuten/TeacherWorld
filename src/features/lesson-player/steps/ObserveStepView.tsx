@@ -37,6 +37,7 @@ export function ObserveStepView({ step }: { step: ObserveStep }) {
           {!stepSpecimen(step) && <HotspotDetail />}
         </>
       )}
+      {/* subject.type === 'assembly' (CR-12): the 3D workspace renders above this view (PlayerPage). */}
       {step.prompts.length > 0 && (
         <Section title={t('player.prompts')}>
           <ul className={`flex list-disc flex-col gap-2 pl-8 ${ts.body}`}>

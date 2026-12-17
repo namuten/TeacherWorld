@@ -366,6 +366,8 @@ UI feedback (sounds, "딸깍" snap animation, toast) subscribes to these events.
 
 MVP = kinematic solver (`kind: 'kinematic'`). Rapier implementation, if ever approved, implements the same interface.
 
+Hosts: experiment steps (`experiment.simulation`, per-trial params) and observe steps with an `assembly` subject (`subject.simulation`, CR-12: run/stop toggle and back-to-start only, no trials or record table).
+
 ```ts
 export type SimStatus = 'idle' | 'running' | 'paused' | 'jammed';
 

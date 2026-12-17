@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "making/toy-motorcycle-01",
   "labId": "making",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "status": "published",
   "updatedAt": "2026-12-17",
   "title": "전동 장난감 오토바이 만들기",
@@ -301,7 +301,7 @@
     {
       "kind": "materials",
       "text": {
-        "ko": "2–10, 14단계의 그림은 설명용 도식입니다. 실물 키트를 확인한 뒤 직접 찍은 사진으로 바꿉니다. 3D 화면은 몸체, 바퀴와 모터·스위치·건전지 홀더 모형을 보여 줍니다. 모형에는 전선이 없습니다. 회로가 이어졌는지는 화면에서 판정하지 않습니다."
+        "ko": "2–10단계의 그림은 설명용 도식입니다. 실물 키트를 확인한 뒤 직접 찍은 사진으로 바꿉니다. 3D 화면은 몸체, 바퀴와 모터·스위치·건전지 홀더 모형을 보여 줍니다. 14단계에서는 3D 오토바이를 스위치로 켜서 달리는 모습을 보여 줍니다. 모형에는 전선이 없습니다. 회로가 이어졌는지는 화면에서 판정하지 않습니다."
       }
     },
     {
@@ -1054,17 +1054,18 @@
       "title": "시운전",
       "durationMin": 4,
       "subject": {
-        "type": "media",
-        "media": [
-          {
-            "id": "img-test-drive",
-            "kind": "image",
-            "src": "assets/content/making/toy-motorcycle-01/step-14-test-drive.webp",
-            "alt": {
-              "ko": "시운전 순서를 보여 주는 네 칸 그림. 1 바닥에 놓기, 2 선생님 확인, 3 스위치 켜기, 4 손 떼기. 마지막 칸에서 오토바이가 달리고, 두 손은 멀리 떨어져 있어요."
-            }
-          }
-        ]
+        "type": "assembly",
+        "camera": "front",
+        "simulation": {
+          "scenarioId": "vehicle",
+          "params": {
+            "driver": "wheel-rear",
+            "inputRpm": -30,
+            "crankTurns": 1.25
+          },
+          "runLabel": "스위치 켜기",
+          "stopLabel": "스위치 끄기"
+        }
       },
       "prompts": [
         {
@@ -1091,6 +1092,12 @@
           "kind": "answer",
           "text": {
             "ko": "움직이는 방향은 기록만 하고 판정하지 않습니다(Q24)."
+          }
+        },
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "3D 화면에서는 스위치를 켜면 앞바퀴 쪽으로 달리고, 끄면 바로 멈춥니다. 실물이 가는 방향(Q24)과 끈 뒤에 더 굴러가는 거리는 실물로 확인합니다."
           }
         },
         {

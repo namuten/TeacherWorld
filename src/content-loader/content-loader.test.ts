@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PartCatalog } from '@/contracts';
-import { buildContentIndex, compileAssembly, getLesson, gradeToBand, listLessons, partName } from './index';
+import { buildContentIndex, compileAssembly, compileLessonAssembly, getCatalogForLab, getLesson, gradeToBand, listLessons, partName } from './index';
 
 function readFixture(name: 'valid' | 'invalid') {
   const root = join(import.meta.dirname, 'fixtures', name);
@@ -158,5 +158,53 @@ describe('publishedOnly (Stage 6, QA stage6-review #1)', () => {
     expect(pruned.labs.size).toBe(0);
     expect(getLesson(pruned, lesson.id)).toBeUndefined();
     expect(pruned.catalogs.size).toBe(index.catalogs.size);
+  });
+});
+
+describe('observe assembly subject (CR-12)', () => {
+  const KEY = 'content/labs/making/pin-beam-01.json';
+  const LAB = 'content/labs/making/lab.json';
+  const withObserve = (at: number, subject: object, capabilities?: string[]) => {
+    const raw = readFixture('valid');
+    const lesson = structuredClone(raw.files[KEY]) as { steps: unknown[] };
+    lesson.steps.splice(at, 0, { id: 'look', kind: 'observe', title: '봐요', durationMin: 2, prompts: ['무엇이 보이나요?'], subject });
+    const files: Record<string, unknown> = { ...raw.files, [KEY]: lesson };
+    if (capabilities) files[LAB] = { ...(raw.files[LAB] as object), capabilities };
+    return buildContentIndex({ files }, { knownScenarioIds: ['vehicle'] });
+  };
+  const errors = (r: ReturnType<typeof withObserve>) => r.issues.filter((i) => i.level === 'error');
+
+  it('accepts an assembly subject after an assemble step', () => {
+    expect(errors(withObserve(2, { type: 'assembly', simulation: { scenarioId: 'vehicle', params: { driver: 'beam-a' } } }))).toEqual([]);
+  });
+
+  it('rejects an assembly subject before any assemble step', () => {
+    const e = errors(withObserve(1, { type: 'assembly' }));
+    expect(e.some((i) => i.message === 'observe assembly subject needs an earlier assemble step' && i.path === 'steps.1.subject')).toBe(true);
+  });
+
+  it('rejects an unknown scenario and a driver that is not in the build', () => {
+    const a = errors(withObserve(2, { type: 'assembly', simulation: { scenarioId: 'rocket', params: {} } }));
+    expect(a.some((i) => i.message === 'unknown simulation scenario rocket')).toBe(true);
+    const b = errors(withObserve(2, { type: 'assembly', simulation: { scenarioId: 'vehicle', params: { driver: 'wheel-x' } } }));
+    expect(b.some((i) => i.message === 'simulation driver wheel-x is not in the assembly')).toBe(true);
+  });
+
+  it('requires the assembly and simulation capabilities', () => {
+    const a = errors(withObserve(2, { type: 'assembly' }, []));
+    expect(a.some((i) => i.message === 'observe assembly subject requires the lab "assembly" capability')).toBe(true);
+    const b = errors(withObserve(2, { type: 'assembly', simulation: { scenarioId: 'vehicle', params: {} } }, ['assembly']));
+    expect(b.some((i) => i.message === 'observe assembly simulation requires the lab "simulation" capability')).toBe(true);
+  });
+
+  it('compiles an observe entry whose start is the build so far', () => {
+    const { index } = withObserve(2, { type: 'assembly' });
+    const lesson = index.lessons.get('making/pin-beam-01')!;
+    const compiled = compileLessonAssembly(lesson, lesson.gradeBands[0]!, getCatalogForLab(index, 'making')!);
+    const build = compiled.steps.find((s) => s.stepId === 'build-01')!;
+    const look = compiled.steps.find((s) => s.stepId === 'look');
+    expect(look).toMatchObject({ kind: 'observe', solution: [], goals: [], stepGoalCount: 0, trials: [] });
+    expect(look!.start).toEqual(build.end);
+    expect(look!.end).toEqual(look!.start);
   });
 });

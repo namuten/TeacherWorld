@@ -12,7 +12,8 @@ export interface TrialAssemblyPlan {
 }
 export interface StepAssemblyPlan {
   readonly stepId: string;
-  readonly kind: 'assemble' | 'experiment';
+  /** `observe`: an observe step with an `assembly` subject (CR-12); start = end, no solution. */
+  readonly kind: 'assemble' | 'experiment' | 'observe';
   readonly solution: readonly EngineCommand[];
   readonly goals: readonly StepGoal[];
   /** Leading entries of `goals` that belong to this step (the rest are carried from earlier steps). */

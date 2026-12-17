@@ -25,15 +25,22 @@ export interface StepSimulationState {
   readonly setInput: (id: string, value: number) => void;
 }
 
-/**
- * Simulation lifecycle for an experiment step + trial. Rebuilds whenever the assembly changes while
- * idle (e.g. a trial load). Outputs are polled at 4 Hz while running — never per frame into React;
- * the scene advances and animates the simulation itself.
- */
+/** Simulation lifecycle for an experiment step + trial (see `useSimulationState`). */
 export function useStepSimulation(step: ExperimentStep | null, trialId: string | null): StepSimulationState {
   const { runtime } = usePlayer();
   const engine = runtime?.engine ?? null;
   const sim = useMemo(() => (step && engine ? createStepSimulation(step, trialId, engine) : null), [step, trialId, engine]);
+  return useSimulationState(sim);
+}
+
+/**
+ * Lifecycle and actions for a simulation (experiment trial or observe `assembly` subject). Rebuilds
+ * whenever the assembly changes while idle (e.g. a trial load). Outputs are polled at 4 Hz while
+ * running — never per frame into React; the scene advances and animates the simulation itself.
+ */
+export function useSimulationState(sim: Simulation | null): StepSimulationState {
+  const { runtime } = usePlayer();
+  const engine = runtime?.engine ?? null;
   const [status, setStatus] = useState<SimStatus>('idle');
   const [outputs, setOutputs] = useState<SimOutputs | null>(null);
   const [warning, setWarning] = useState<SimWarning | null>(null);

@@ -4,7 +4,7 @@ import { usePrefsStore } from '../shared/prefs-store';
 import { t, toast } from '@/ui';
 import { noteEscHandled, useFullscreen } from '../presentation/use-fullscreen';
 import { usePinRequired } from '../presentation/use-pin';
-import { KIND_LABEL, PHASE_ORDER, hostsWorkspace } from '../shared/kind';
+import { KIND_LABEL, PHASE_ORDER, hostsWorkspace, showsWorkspace } from '../shared/kind';
 import { stepPath } from '../shared/lesson-urls';
 import type { KeyBinding } from './keyboard';
 import { forBand, usePlayer } from './player-context';
@@ -139,9 +139,10 @@ export function usePlayerControls(): PlayerControls {
     }
   };
 
+  // Observe assembly steps (CR-12) reset with their own 「처음 자리로」: a driving simulation locks the engine.
   const canReset = hostsWorkspace(step.kind);
-  /** Camera menu: assembly/experiment workspaces and 3D specimens. */
-  const canCamera = canReset || !!stepSpecimen(step);
+  /** Camera menu: every 3D workspace (incl. observe assembly steps) and 3D specimens. */
+  const canCamera = showsWorkspace(step) || !!stepSpecimen(step);
   const requestReset = () => {
     if (canReset) ui.set({ confirmReset: true });
   };

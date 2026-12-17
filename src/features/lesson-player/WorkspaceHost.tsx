@@ -1,6 +1,6 @@
 import { Box, MonitorX, RefreshCw } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { AssembleStep, ExperimentStep } from '@/contracts';
+import type { AssembleStep, ExperimentStep, ObserveStep } from '@/contracts';
 import type { AssemblyEngine } from '@/engine';
 import { Workspace, useWorkspaceApi, type KeyRegistrar, type WorkspaceEvent, type WorkspaceInteraction } from '@/scene';
 import { usePrefsStore } from '../shared/prefs-store';
@@ -12,6 +12,8 @@ import { useSessionStore } from './session-store';
 import { PartToolbar, PartsTray } from './assembly-tools';
 import { SimControls } from './experiment';
 import { useExperiment } from './experiment-context';
+import { RunControls } from './observe-sim';
+import { useObserveSim } from './observe-sim-context';
 import { usePlayback } from './playback-store';
 import { usePlayerUi } from './ui-store';
 import { workspaceBridge } from './workspace-bridge';
@@ -21,7 +23,7 @@ import { toStepView } from './workspace-view';
 type Status = 'loading' | 'ready' | 'unavailable' | 'contextLost';
 
 export interface WorkspaceHostProps {
-  step: AssembleStep | ExperimentStep;
+  step: AssembleStep | ExperimentStep | ObserveStep;
   engine: AssemblyEngine | null;
   registerKeys: KeyRegistrar;
   className?: string;
@@ -31,6 +33,7 @@ export interface WorkspaceHostProps {
 export function WorkspaceHost({ step, engine, registerKeys, className }: WorkspaceHostProps) {
   const { lesson, presenting, runtime } = usePlayer();
   const exp = useExperiment();
+  const obs = useObserveSim();
   const selected = usePlayerUi((s) => s.selected);
   const setUi = usePlayerUi((s) => s.set);
   const quality = usePrefsStore((s) => s.quality);
@@ -140,7 +143,7 @@ export function WorkspaceHost({ step, engine, registerKeys, className }: Workspa
         <Suspense fallback={<div className="grid h-full place-items-center"><Spinner label={t('workspace.loading')} /></div>}>
           <Workspace
             engine={engine}
-            simulation={exp?.sim.sim ?? undefined}
+            simulation={exp?.sim.sim ?? obs?.sim.sim ?? undefined}
             step={view}
             interaction={interaction}
             quality={quality}
@@ -168,6 +171,14 @@ export function WorkspaceHost({ step, engine, registerKeys, className }: Workspa
         <div className={presenting ? 'pointer-events-none absolute inset-x-4 top-20 flex justify-center' : 'absolute top-3 left-3 max-w-[calc(100%-1.5rem)]'}>
           <div className={presenting ? 'pointer-events-auto max-w-full' : undefined}>
             <SimControls large={presenting} />
+          </div>
+        </div>
+      )}
+      {obs && (
+        // CR-12: observe assembly step — switch on/off + 처음 자리로, placed like the experiment SimControls.
+        <div className={presenting ? 'pointer-events-none absolute inset-x-4 top-20 flex justify-center' : 'absolute top-3 left-3 max-w-[calc(100%-1.5rem)]'}>
+          <div className={presenting ? 'pointer-events-auto max-w-full' : undefined}>
+            <RunControls large={presenting} />
           </div>
         </div>
       )}

@@ -30,10 +30,22 @@ export const Hotspot = z.object({
   anchor: z.string().min(1),
 });
 
+const SimParams = z.record(z.string(), z.union([z.number(), z.string(), z.boolean()]));
+
+/** CR-12: a scenario run on the step's assembly, with optional run/stop button labels (default 실행/멈춤). */
+export const SimConfig = z.object({
+  scenarioId: KebabId,
+  params: SimParams,
+  runLabel: GTextInput.optional(),
+  stopLabel: GTextInput.optional(),
+});
+
 export const ObserveSubject = z.discriminatedUnion('type', [
   z.object({ type: z.literal('parts'), partIds: z.array(PartId).min(1) }),
   z.object({ type: z.literal('model'), model: MediaRef, hotspots: z.array(Hotspot).optional() }),
   z.object({ type: z.literal('media'), media: z.array(MediaRef).min(1) }),
+  /** CR-12: the lesson's assembly as built so far (view-only), optionally driven by a simulation. */
+  z.object({ type: z.literal('assembly'), camera: CameraPresetId.optional(), simulation: SimConfig.optional() }),
 ]);
 
 export const Prediction = z.object({
@@ -113,8 +125,6 @@ export const Trial = BandFilter.extend({
   expected: z.array(ExpectedObservation).min(1),
   extension: z.boolean().optional(),
 });
-
-const SimParams = z.record(z.string(), z.union([z.number(), z.string(), z.boolean()]));
 
 export const ExperimentStep = StepBase.extend({
   kind: z.literal('experiment'),
@@ -206,6 +216,9 @@ export const STEP_KINDS = ['intro', 'observe', 'assemble', 'experiment', 'explai
 export type StepKind = (typeof STEP_KINDS)[number];
 export type IntroStep = z.infer<typeof IntroStep>;
 export type ObserveStep = z.infer<typeof ObserveStep>;
+export type ObserveSubject = z.infer<typeof ObserveSubject>;
+export type ObserveAssemblySubject = Extract<ObserveSubject, { type: 'assembly' }>;
+export type SimConfig = z.infer<typeof SimConfig>;
 export type AssembleStep = z.infer<typeof AssembleStep>;
 export type ExperimentStep = z.infer<typeof ExperimentStep>;
 export type ExplainStep = z.infer<typeof ExplainStep>;

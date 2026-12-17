@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  EngineCommand, GTextInput, Lesson, PartCatalog, PartDefinition, QuizItem, SavedAssembly, StepGoal, resolveText,
+  EngineCommand, GTextInput, Lesson, ObserveSubject, PartCatalog, PartDefinition, QuizItem, SavedAssembly, StepGoal, resolveText,
 } from './index';
 
 const minimalLesson = {
@@ -65,6 +65,23 @@ describe('Lesson', () => {
   it('rejects a non-image webtoon page', () => {
     const video = { ...webtoonPage, kind: 'video' };
     expect(Lesson.safeParse({ ...minimalLesson, webtoon: { title: '웹툰', pages: [video] } }).success).toBe(false);
+  });
+});
+
+describe('observe assembly subject (CR-12)', () => {
+  it('accepts an assembly subject with and without a simulation', () => {
+    expect(ObserveSubject.safeParse({ type: 'assembly' }).success).toBe(true);
+    const r = ObserveSubject.safeParse({
+      type: 'assembly',
+      camera: 'side-left',
+      simulation: { scenarioId: 'vehicle', params: { driver: 'wheel-rear', inputRpm: -30 }, runLabel: '스위치 켜기', stopLabel: '스위치 끄기' },
+    });
+    expect(r.success).toBe(true);
+    expect(r.data).toMatchObject({ simulation: { runLabel: { all: { ko: '스위치 켜기' } } } });
+  });
+  it('rejects a bad camera or scenario id on an assembly subject', () => {
+    expect(ObserveSubject.safeParse({ type: 'assembly', camera: 'below' }).success).toBe(false);
+    expect(ObserveSubject.safeParse({ type: 'assembly', simulation: { scenarioId: 'Vehicle', params: {} } }).success).toBe(false);
   });
 });
 

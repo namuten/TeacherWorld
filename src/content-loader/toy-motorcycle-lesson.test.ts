@@ -5,8 +5,8 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { resolveText, type GText, type MediaRef } from '@/contracts';
-import { createAssemblyEngine } from '@/engine';
+import { resolveText, type GText, type MediaRef, type ObserveAssemblySubject, type ObserveStep } from '@/contracts';
+import { createAssemblyEngine, createScenarioSimulation } from '@/engine';
 import { loadBundledContent } from './bundled';
 import { captionLines } from './caption';
 import { compileLessonAssembly } from './compile-lesson';
@@ -187,5 +187,30 @@ describe('making/toy-motorcycle-01 (published)', () => {
     const raw = JSON.parse(readFileSync(join(repoRoot, 'content/labs/making/toy-motorcycle-01.json'), 'utf8')) as unknown;
     const hits = studentStrings(raw).filter((s) => FORBIDDEN.some((re) => re.test(s.text)));
     expect(hits).toEqual([]);
+  });
+});
+
+describe.each(['g1-2', 'g3-4', 'g5-6'] as const)('step 14 3D test drive @ %s', (band) => {
+  it('drives toward the front wheel and auto-stops', () => {
+    const step = lesson!.steps.find((s) => s.id === 'build-14-test-drive')!;
+    expect(step.kind === 'observe' && step.subject.type).toBe('assembly');
+    const subject = (step as ObserveStep).subject as ObserveAssemblySubject;
+    expect(subject.simulation).toMatchObject({ scenarioId: 'vehicle', params: { driver: 'wheel-rear' } });
+    const entry = compileLessonAssembly(lesson!, band, catalog!).steps.find((s) => s.stepId === step.id)!;
+    expect(entry.kind).toBe('observe');
+    expect(Object.keys(entry.start.instances)).toHaveLength(12);
+    const engine = createAssemblyEngine({ catalog: catalog!, initial: entry.start });
+    const sim = createScenarioSimulation('vehicle', { engine, params: subject.simulation!.params });
+    expect(sim.build(engine.store.getState().assembly, catalog!, [])).toEqual({ ok: true });
+    sim.start();
+    for (let t = 0; t < 1; t += 1 / 50) sim.step(1 / 50);
+    expect(sim.frame().rootOffset[0]).toBeGreaterThan(0);
+    expect(Math.abs(sim.outputs().perInstance['wheel-front']!.rpm)).toBeGreaterThan(0);
+    for (let t = 0; t < 30; t += 1 / 50) sim.step(1 / 50);
+    expect(sim.status).toBe('paused');
+    const turns = Number(subject.simulation!.params['crankTurns']);
+    expect(sim.outputs().vehicle!.distance).toBeCloseTo(turns * 2 * Math.PI * 2, 3);
+    sim.stop();
+    engine.dispose();
   });
 });

@@ -27,8 +27,9 @@ export interface CompiledTrialAssembly {
 
 export interface CompiledStepAssembly {
   readonly stepId: string;
-  readonly kind: 'assemble' | 'experiment';
-  /** Empty for experiment steps (they do not change the build lineage). */
+  /** `observe`: an observe step with an `assembly` subject (CR-12) — start = end = the build so far. */
+  readonly kind: 'assemble' | 'experiment' | 'observe';
+  /** Empty for experiment and observe steps (they do not change the build lineage). */
   readonly solution: readonly EngineCommand[];
   /**
    * Goals to validate: this step's own goals first, then the carried structural goals of earlier steps
@@ -153,6 +154,9 @@ export function compileLessonAssembly(
         engine.dispatch({ type: 'loadAssembly', assembly: start }, { source: 'script' });
       }
       steps.push({ stepId: step.id, kind: 'experiment', solution: [], goals: [], stepGoalCount: 0, start, end: start, trials });
+    } else if (step.kind === 'observe' && step.subject.type === 'assembly') {
+      const start = engine.serialize();
+      steps.push({ stepId: step.id, kind: 'observe', solution: [], goals: [], stepGoalCount: 0, start, end: start, trials: [] });
     }
   }
   engine.dispose();

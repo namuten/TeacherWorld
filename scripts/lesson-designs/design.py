@@ -339,6 +339,12 @@ class R:
                 f = lambda r: r if isinstance(r, str) else '<br>'.join(f'{b}: {x}' for b, x in r)
                 self.w(f'  | {i} | `{m["id"]}` ({m["kind"]}) | {f(cap)} | {f(alt)} |')
             self.w()
+        elif sub['type'] == 'assembly':
+            self.w('- 무엇을 보나요: 3D 조립 모형 (앞 단계까지 만든 것)')
+            sim = sub.get('simulation')
+            if sim:
+                one = lambda v, d: d if v is None else (lambda r: r if isinstance(r, str) else ' / '.join(x for _, x in r))(self.bt(v, sb))
+                self.w(f'- 화면 조작: 「{one(sim.get("runLabel"), "실행")}」 / 「{one(sim.get("stopLabel"), "멈춤")}」 / 「처음 자리로」 — 주행 시뮬레이션({sim["scenarioId"]})')
         self.w('- 살펴볼 점:')
         for p in s.get('prompts') or []:
             r = self.bt(p, sb)
