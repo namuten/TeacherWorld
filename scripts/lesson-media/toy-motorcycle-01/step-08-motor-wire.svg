@@ -54,11 +54,11 @@
   </defs>
   <rect width="1600" height="900" fill="#f7f4ee"/>
   <use href="#holder" transform="translate(90,600) scale(0.9)"/>
-  <g transform="translate(470,160) scale(0.55)"><rect x="-106" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect x="-11" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect x="84" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect class="plastic" x="-150" y="0" width="300" height="190" rx="22"/><rect class="redpart" x="-60" y="-70" width="120" height="74" rx="14"/></g>
+  <g transform="translate(470,160) scale(0.55)"><rect x="-106" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect x="-11" y="190" width="22" height="120" rx="6" fill="#c3c9d0" stroke="#4c535b" stroke-width="4"/><rect class="plastic" x="-150" y="0" width="300" height="190" rx="22"/><rect class="redpart" x="-60" y="-70" width="120" height="74" rx="14"/></g>
   <ellipse class="check" cx="470" cy="315" rx="140" ry="74"/>
   <use href="#motor" transform="translate(1200,450)"/>
   <path class="wblack" d="M200,600 C190,460 330,330 420,320"/>
-  <path class="wblack" d="M522,320 C720,320 760,393 924,393"/>
+  <path class="wblack" d="M472,322 C700,322 760,393 924,393"/>
   <path class="wred" d="M330,600 C380,520 700,507 924,507"/>
   <circle cx="924" cy="393" r="14" fill="#2b2f36"/><circle cx="924" cy="507" r="14" fill="#2b2f36"/>
   <text class="lbl" x="770" y="270" text-anchor="middle">스위치에서 온 선</text>
