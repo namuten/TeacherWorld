@@ -9,6 +9,7 @@ export const PART_COLORS: Readonly<Record<string, string>> = {
   white: '#f4f4f4',
   orange: '#ee7d2b',
   wood: '#d8b98a',
+  'wood-dark': '#a8794a', // MDF wheels: darker than the plates so they read from the side
 };
 
 export function partColor(token: string): string {

@@ -1,5 +1,5 @@
 import type { BufferGeometry} from 'three';
-import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Path, Shape, TorusGeometry } from 'three';
+import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute, Path, RingGeometry, Shape, TorusGeometry } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { GeometryRef, PartDefinition } from '@/contracts';
 
@@ -121,7 +121,52 @@ function gear(teeth: number, thickness: number): BufferGeometry {
   return merge([body, hub]);
 }
 
-function wheel(radius: number, width: number, tyreOn = true): BufferGeometry {
+/** Flat dark ring (inner–outer radius) facing ±Z at depth z. */
+function faceRing(inner: number, outer: number, z: number, seg = 40): BufferGeometry {
+  const g = new RingGeometry(inner, outer, seg).toNonIndexed();
+  if (z < 0) g.rotateY(Math.PI);
+  g.translate(0, 0, z);
+  return shade(g, SHADE_DARK);
+}
+
+/**
+ * MDF drum wheel: two face discs with a darker recessed core between them; crown-hub prongs show in the gap;
+ * each face has a rim groove, a hub ring and five slots (layered laser-cut MDF look).
+ */
+function drumWheel(radius: number, width: number): BufferGeometry {
+  const face = Math.min(0.25, width / 4);
+  const core = Math.max(0.5, radius - 0.3);
+  const gap = width - 2 * face;
+  const parts = [
+    shade(cylZ(radius, face, 0, 0, width / 2 - face / 2, 36), SHADE_BODY),
+    shade(cylZ(radius, face, 0, 0, -width / 2 + face / 2, 36), SHADE_BODY),
+    shade(cylZ(core, gap, 0, 0, 0, 28), SHADE_DARK),
+    shade(cylZ(0.4, width + 0.02, 0, 0, 0, 14), SHADE_DARK),
+  ];
+  // Crown-hub prongs: six ribs across the gap, slightly proud of the core.
+  for (let i = 0; i < 6; i++) {
+    const a = (i * 2 * Math.PI) / 6 + Math.PI / 6;
+    const rib = new BoxGeometry(0.22, 0.2, gap).toNonIndexed();
+    rib.rotateZ(a);
+    rib.translate(Math.cos(a) * (core - 0.05), Math.sin(a) * (core - 0.05), 0);
+    parts.push(shade(rib, SHADE_BODY));
+  }
+  for (const side of [1, -1]) {
+    const z = side * (width / 2 + 0.005);
+    parts.push(faceRing(radius - 0.22, radius - 0.14, z), faceRing(0.55, 0.62, z, 24));
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 2 * Math.PI) / 5;
+      const slot = new BoxGeometry(0.35, 0.12, 0.01).toNonIndexed();
+      slot.rotateZ(a);
+      slot.translate(Math.cos(a) * radius * 0.55, Math.sin(a) * radius * 0.55, z);
+      parts.push(shade(slot, SHADE_DARK));
+    }
+  }
+  return merge(parts);
+}
+
+function wheel(radius: number, width: number, tyreOn = true, drum = false): BufferGeometry {
+  if (!tyreOn && drum) return drumWheel(radius, width);
   if (!tyreOn) {
     // Flat MDF disc: no torus, so the silhouette stays inside `radius`.
     return merge([shade(cylZ(radius, width, 0, 0, 0, 36), SHADE_BODY), shade(cylZ(0.4, width + 0.02, 0, 0, 0, 14), SHADE_DARK)]);
@@ -149,6 +194,10 @@ function plate(w: number, d: number, h: number): BufferGeometry {
 
 type Outline = [number, number][];
 type Hole = { x: number; y: number; r: number };
+type Mark = { points: [number, number][]; closed?: boolean | undefined };
+
+const MARK_WIDTH = 0.06;
+const MARK_DEPTH = 0.02;
 
 const finite = (...v: number[]) => v.every(Number.isFinite);
 
@@ -164,7 +213,29 @@ function validOutline(outline: Outline | undefined): outline is Outline {
 }
 
 /** Flat plate: `outline` (U, x/y) extruded `thickness` along Z (centred), with circular through-holes. */
-function profile(outline: Outline, holes: Hole[], thickness: number): BufferGeometry {
+/** Line art: each segment of each valid mark is a thin dark strip laid on both faces of the plate. */
+function markStrokes(marks: Mark[], thickness: number): BufferGeometry[] {
+  const strokes: BufferGeometry[] = [];
+  for (const m of marks) {
+    if (m.points.length < 2 || !m.points.every(([x, y]) => finite(x, y))) continue;
+    const pts = m.closed ? [...m.points, m.points[0]!] : m.points;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [ax, ay] = pts[i]!;
+      const [bx, by] = pts[i + 1]!;
+      const len = Math.hypot(bx - ax, by - ay);
+      if (len < 1e-6) continue;
+      for (const side of [1, -1]) {
+        const g = new BoxGeometry(len + MARK_WIDTH, MARK_WIDTH, MARK_DEPTH).toNonIndexed();
+        g.rotateZ(Math.atan2(by - ay, bx - ax));
+        g.translate((ax + bx) / 2, (ay + by) / 2, side * (thickness / 2 + MARK_DEPTH / 2));
+        strokes.push(shade(g, SHADE_DARK));
+      }
+    }
+  }
+  return strokes;
+}
+
+function profile(outline: Outline, holes: Hole[], thickness: number, marks: Mark[] = []): BufferGeometry {
   const shape = new Shape();
   outline.forEach(([x, y], i) => (i === 0 ? shape.moveTo(x, y) : shape.lineTo(x, y)));
   shape.closePath();
@@ -176,7 +247,7 @@ function profile(outline: Outline, holes: Hole[], thickness: number): BufferGeom
   }
   const g = shade(new ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, curveSegments: 20 }).toNonIndexed(), SHADE_BODY);
   g.translate(0, 0, -thickness / 2);
-  return merge([g]);
+  return merge([g, ...markStrokes(marks, thickness)]);
 }
 
 function sizeBox(def: PartDefinition): BufferGeometry {
@@ -196,7 +267,7 @@ function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefin
     case 'gear':
       return gear(n('teeth', 24), n('thickness', 1));
     case 'wheel':
-      return wheel(n('radius', 2), n('width', 1), n('tyre', 1) !== 0);
+      return wheel(n('radius', 2), n('width', 1), n('tyre', 1) !== 0, n('drum', 0) === 1);
     case 'pulley':
       return pulley(n('radius', 1), n('thickness', 0.5), n('flange', 0), n('hubs', 1));
     case 'crank':
@@ -209,7 +280,7 @@ function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefin
     case 'profile': {
       const thickness = n('thickness', 0.5);
       if (!validOutline(ref.outline) || !finite(thickness) || thickness <= 0) return sizeBox(def);
-      return profile(ref.outline, ref.holes ?? [], thickness);
+      return profile(ref.outline, ref.holes ?? [], thickness, ref.marks ?? []);
     }
     case 'plate':
       return plate(n('width', def.size[0]), n('depth', def.size[2]), n('height', def.size[1]));
@@ -221,7 +292,7 @@ export function partGeometry(def: PartDefinition): BufferGeometry {
   const geo = def.geometry;
   const key =
     geo.kind === 'procedural'
-      ? `${geo.primitive}:${JSON.stringify(geo.params)}:${JSON.stringify(geo.outline ?? null)}:${JSON.stringify(geo.holes ?? null)}${geo.primitive === 'profile' ? `:${def.size.join(',')}` : ''}`
+      ? `${geo.primitive}:${JSON.stringify(geo.params)}:${JSON.stringify(geo.outline ?? null)}:${JSON.stringify(geo.holes ?? null)}:${JSON.stringify(geo.marks ?? null)}${geo.primitive === 'profile' ? `:${def.size.join(',')}` : ''}`
       : `box:${def.size.join(',')}`;
   let g = cache.get(key);
   if (!g) {

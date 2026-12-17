@@ -182,4 +182,35 @@ describe('profile primitive (CR-8)', () => {
   it('accepts a hole fully inside the outline', () => {
     expect(paths({ ...profile, outline: tri, holes: [{ x: 2, y: 0.7, r: 0.5 }] })).toBeNull();
   });
+
+  describe('profile marks (CR-9)', () => {
+    const SQ: [number, number][] = [[0, 0], [4, 0], [4, 3], [0, 3]];
+    it('accepts marks on a profile and keeps them', () => {
+      const marks = [{ points: [[1, 1], [3, 1]] }, { points: [[1, 2], [2, 2.5], [3, 2]], closed: true }];
+      const r = PartDefinition.safeParse(part({ ...profile, outline: SQ, marks }));
+      expect(r.success).toBe(true);
+      if (r.success && r.data.geometry.kind === 'procedural') expect(r.data.geometry.marks).toEqual(marks);
+    });
+    it('rejects marks on non-profile primitives', () => {
+      expect(paths({ kind: 'procedural', primitive: 'wheel', params: { radius: 2 }, marks: [{ points: [[0, 0], [1, 0]] }] })).toContain('geometry.marks');
+    });
+    it('rejects a mark with fewer than 2 points', () => {
+      expect(PartDefinition.safeParse(part({ ...profile, outline: SQ, marks: [{ points: [[1, 1]] }] })).success).toBe(false);
+    });
+    it('rejects a mark segment crossing a notch of a concave outline', () => {
+      const U: [number, number][] = [[0, 0], [6, 0], [6, 4], [4, 4], [4, 1], [2, 1], [2, 4], [0, 4]];
+      expect(paths({ ...profile, outline: U, marks: [{ points: [[1, 3], [5, 3]] }] })).toContain('geometry.marks.0');
+      expect(paths({ ...profile, outline: U, marks: [{ points: [[1, 0.5], [5, 0.5]] }] })).toBeNull();
+    });
+    it('rejects a closed mark whose closing segment leaves the outline', () => {
+      const U: [number, number][] = [[0, 0], [6, 0], [6, 4], [4, 4], [4, 1], [2, 1], [2, 4], [0, 4]];
+      expect(paths({ ...profile, outline: U, marks: [{ points: [[1, 3], [1, 0.5], [5, 0.5], [5, 3]], closed: true }] })).toContain('geometry.marks.0');
+    });
+    it('rejects a mark crossing a hole', () => {
+      expect(paths({ ...profile, outline: SQ, holes: [{ x: 2, y: 1.5, r: 0.4 }], marks: [{ points: [[1, 1.5], [3, 1.5]] }] })).toContain('geometry.marks.0');
+    });
+    it('rejects marks outside the outline', () => {
+      expect(paths({ ...profile, outline: SQ, marks: [{ points: [[1, 1], [9, 1]] }] })).toContain('geometry.marks.0');
+    });
+  });
 });

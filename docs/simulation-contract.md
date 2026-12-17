@@ -66,6 +66,7 @@ export type GeometryRef =
       kind: 'procedural'; primitive: ProceduralPrimitive; params: Record<string, number>;
       outline?: [number, number][];                   // CR-8: closed polygon in U, >= 3 points; required iff primitive === 'profile'
       holes?: { x: number; y: number; r: number }[];  // CR-8: circular through-holes, r > 0; only with 'profile'
+      marks?: { points: [number, number][]; closed?: boolean }[]; // CR-9: decorative polylines (>= 2 points, inside outline), both faces; only with 'profile'
     }
   | { kind: 'glb'; url: string; node?: string; scale?: number }; // url relative to /assets/models/
 
