@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 /**
- * Draft lesson making/toy-motorcycle-01: every band steps through all 19 steps without page errors;
+ * Draft lesson making/toy-motorcycle-01: every band steps through all 18 steps without page errors;
  * on each assemble step the 조립 시연 completes the goal. (Production exclusion is a unit test:
  * src/content-loader/toy-motorcycle-production.test.ts.)
  */
@@ -19,8 +19,8 @@ const lesson = JSON.parse(
   readFileSync(join(process.cwd(), 'content/labs/making/toy-motorcycle-01.json'), 'utf8'),
 ) as { gradeBands: Band[]; steps: StepDef[] };
 
-test('toy-motorcycle-01 has 19 steps and all three bands', () => {
-  expect(lesson.steps).toHaveLength(19);
+test('toy-motorcycle-01 has 18 steps and all three bands', () => {
+  expect(lesson.steps).toHaveLength(18);
   expect(lesson.gradeBands).toEqual(['g1-2', 'g3-4', 'g5-6']);
 });
 

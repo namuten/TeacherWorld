@@ -140,3 +140,8 @@ side B 4–4.5 · stopper 4.5–5. Offsets: side A 0.5, wheel 1.5 (wheel centre 
   (5.5, 1.5), low between the wheels; the real kit's holder board is left out). Catalog 0.8.0. Lesson step 11
   (「몸체 조립하기」) fits them with the cross pieces; the kit lists them and they leave the extra materials (lesson
   0.1.7). The model has 12 parts; still no wires, no batteries (Q1) and no circuit judgement (D2).
+- Step 4 removed (owner, 2026-12-17): lesson step `build-04-wheel-finish` (「뒷바퀴 마무리」) and its picture are
+  deleted (lesson 0.1.8, 18 steps, assembly 34 min). The source video does fit a ring on the rear wheel, so the ring
+  stays on the 3D rear wheel (`mdf-wheel-rear`, `ring: 1`) and in step 2's teacher note ("키트에 링이 있으면…"). Other
+  step ids and picture badge numbers are unchanged, so number 4 is a gap; the app's "n / 18" now matches the badges
+  from step 5 on.
