@@ -117,3 +117,9 @@ side B 4–4.5 · stopper 4.5–5. Offsets: side A 0.5, wheel 1.5 (wheel centre 
   (double fender lines, hub rings, fork, grip, headlight, tank + cap, seat, side panel, stripe, muffler + pipe, tail
   lamp, slot outlines; still no engine shape). Drum faces gain a rim groove and hub ring; six crown-hub prongs show in
   the gap between the face discs. `mdf-side` stays under the 20 000-vertex budget.
+- Rear wheel (owner, 2026-12-17: it joins the motor and differs from the front wheel): new catalog part
+  `mdf-wheel-rear` (catalog 0.6.0), same size, ports and colliders as `mdf-wheel`, with `ring: 1` — its +z face is a
+  disc with a centre hole (0.32 R) under a wider ring (0.47 R), so the dark core shows through. The demo and lesson
+  step 12 use it for the rear wheel; the kit lists one front and one rear wheel (lesson 0.1.4). Korean names
+  「나무 앞바퀴」/「나무 뒷바퀴」. Inside the assembled body the ring face is hidden between the plates; it shows while
+  the wheel is picked from the tray.

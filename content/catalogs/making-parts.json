@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogId": "making-parts",
-  "catalogVersion": "0.5.0",
+  "catalogVersion": "0.6.0",
   "portTypes": [
     "pin",
     "pin-hole",
@@ -4088,6 +4088,80 @@
       "tags": [
         "wheel",
         "mdf"
+      ]
+    },
+    {
+      "id": "mdf-wheel-rear",
+      "schemaVersion": 1,
+      "category": "wheel",
+      "geometry": {
+        "kind": "procedural",
+        "primitive": "wheel",
+        "params": {
+          "radius": 2,
+          "width": 2,
+          "tyre": 0,
+          "drum": 1,
+          "ring": 1
+        }
+      },
+      "size": [
+        4,
+        4,
+        2
+      ],
+      "colliders": [
+        {
+          "kind": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 2,
+          "length": 2
+        }
+      ],
+      "defaultColor": "wood-dark",
+      "ports": [
+        {
+          "id": "hub",
+          "type": "axle-hole",
+          "gender": "female",
+          "position": [
+            0,
+            0,
+            1
+          ],
+          "axis": [
+            0,
+            0,
+            -1
+          ],
+          "depth": 2,
+          "up": [
+            1,
+            0,
+            0
+          ],
+          "spin": "quarter",
+          "through": true
+        }
+      ],
+      "mechanics": {
+        "wheel": {
+          "radius": 2
+        }
+      },
+      "tags": [
+        "mdf",
+        "rear",
+        "wheel"
       ]
     },
     {

@@ -129,16 +129,37 @@ function faceRing(inner: number, outer: number, z: number, seg = 40): BufferGeom
   return shade(g, SHADE_DARK);
 }
 
+/** Flat annulus (inner–outer radius) of thickness `len`, from z0 to z0 + len along Z. */
+function annulusZ(inner: number, outer: number, len: number, z0: number): BufferGeometry {
+  const shape = new Shape();
+  shape.absarc(0, 0, outer, 0, Math.PI * 2, false);
+  const hole = new Path();
+  hole.absarc(0, 0, inner, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+  const g = new ExtrudeGeometry(shape, { depth: len, bevelEnabled: false, curveSegments: 18 }).toNonIndexed();
+  g.translate(0, 0, z0);
+  return g;
+}
+
 /**
  * MDF drum wheel: two face discs with a darker recessed core between them; crown-hub prongs show in the gap;
  * each face has a rim groove, a hub ring and five slots (layered laser-cut MDF look).
+ * `ring` (rear wheel, joins the motor): the +z face is a disc with a centre hole under a wider ring, so the dark
+ * core shows through the hole.
  */
-function drumWheel(radius: number, width: number): BufferGeometry {
+function drumWheel(radius: number, width: number, ring = false): BufferGeometry {
   const face = Math.min(0.25, width / 4);
   const core = Math.max(0.5, radius - 0.3);
   const gap = width - 2 * face;
+  const top = width / 2 - face; // inner side of the +z face
+  const plusFace = ring
+    ? [
+        shade(annulusZ(radius * 0.32, radius, face / 2, top), SHADE_BODY),
+        shade(annulusZ(radius * 0.47, radius, face / 2, top + face / 2), SHADE_BODY),
+      ]
+    : [shade(cylZ(radius, face, 0, 0, width / 2 - face / 2, 36), SHADE_BODY)];
   const parts = [
-    shade(cylZ(radius, face, 0, 0, width / 2 - face / 2, 36), SHADE_BODY),
+    ...plusFace,
     shade(cylZ(radius, face, 0, 0, -width / 2 + face / 2, 36), SHADE_BODY),
     shade(cylZ(core, gap, 0, 0, 0, 28), SHADE_DARK),
     shade(cylZ(0.4, width + 0.02, 0, 0, 0, 14), SHADE_DARK),
@@ -153,7 +174,8 @@ function drumWheel(radius: number, width: number): BufferGeometry {
   }
   for (const side of [1, -1]) {
     const z = side * (width / 2 + 0.005);
-    parts.push(faceRing(radius - 0.22, radius - 0.14, z), faceRing(0.55, 0.62, z, 24));
+    parts.push(faceRing(radius - 0.22, radius - 0.14, z));
+    if (!(ring && side === 1)) parts.push(faceRing(0.55, 0.62, z, 24)); // the hub ring would float over the hole
     for (let i = 0; i < 5; i++) {
       const a = (i * 2 * Math.PI) / 5;
       const slot = new BoxGeometry(0.35, 0.12, 0.01).toNonIndexed();
@@ -165,8 +187,8 @@ function drumWheel(radius: number, width: number): BufferGeometry {
   return merge(parts);
 }
 
-function wheel(radius: number, width: number, tyreOn = true, drum = false): BufferGeometry {
-  if (!tyreOn && drum) return drumWheel(radius, width);
+function wheel(radius: number, width: number, tyreOn = true, drum = false, ring = false): BufferGeometry {
+  if (!tyreOn && drum) return drumWheel(radius, width, ring);
   if (!tyreOn) {
     // Flat MDF disc: no torus, so the silhouette stays inside `radius`.
     return merge([shade(cylZ(radius, width, 0, 0, 0, 36), SHADE_BODY), shade(cylZ(0.4, width + 0.02, 0, 0, 0, 14), SHADE_DARK)]);
@@ -267,7 +289,7 @@ function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefin
     case 'gear':
       return gear(n('teeth', 24), n('thickness', 1));
     case 'wheel':
-      return wheel(n('radius', 2), n('width', 1), n('tyre', 1) !== 0, n('drum', 0) === 1);
+      return wheel(n('radius', 2), n('width', 1), n('tyre', 1) !== 0, n('drum', 0) === 1, n('ring', 0) === 1);
     case 'pulley':
       return pulley(n('radius', 1), n('thickness', 0.5), n('flange', 0), n('hubs', 1));
     case 'crank':

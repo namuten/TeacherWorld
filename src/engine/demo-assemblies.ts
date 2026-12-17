@@ -28,7 +28,7 @@ function toyMotorcycle(): EngineCommand[] {
   const axle = (end: 'rear' | 'front'): EngineCommand[] => [
     add(`axle-${end}`, 'axle-5'),
     link(`axle-${end}`, 'shaft', 'side-a', `axle-${end}`, 0.5),
-    add(`wheel-${end}`, 'mdf-wheel'),
+    add(`wheel-${end}`, end === 'rear' ? 'mdf-wheel-rear' : 'mdf-wheel'), // the rear wheel joins the motor (ring face)
     link(`axle-${end}`, 'shaft', `wheel-${end}`, 'hub', 1.5),
   ];
   const stoppers = (end: 'rear' | 'front'): EngineCommand[] => [
