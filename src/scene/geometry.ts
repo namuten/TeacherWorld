@@ -187,6 +187,34 @@ function drumWheel(radius: number, width: number, ring = false): BufferGeometry 
   return merge(parts);
 }
 
+/** Solid RGB vertex colour (for parts drawn in several colours on a white `defaultColor`). */
+function paint(g: BufferGeometry, rgb: readonly [number, number, number]): BufferGeometry {
+  const n = g.getAttribute('position').count;
+  const c = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) c.set(rgb, i * 3);
+  g.setAttribute('color', new Float32BufferAttribute(c, 3));
+  return g;
+}
+
+const MOTOR_CAN: readonly [number, number, number] = [0.76, 0.79, 0.82];
+const MOTOR_CAP: readonly [number, number, number] = [0.42, 0.45, 0.49];
+const MOTOR_WHEEL: readonly [number, number, number] = [0.93, 0.49, 0.17];
+
+/**
+ * CR-10 display-only DC motor: origin = mount face; the can sits on +z (outside the plate), the shaft runs along -z and
+ * carries the orange wheel centred `wheelAt` U in. No terminals or wires are drawn (polarity is unconfirmed).
+ */
+function motor(radius: number, length: number, shaft: number, wheelRadius: number, wheelAt: number): BufferGeometry {
+  const gap = 0.05;
+  return merge([
+    paint(cylZ(radius, length, 0, 0, gap + length / 2, 32), MOTOR_CAN),
+    paint(cylZ(radius * 0.85, 0.14, 0, 0, gap + length + 0.07, 28), MOTOR_CAP),
+    paint(cylZ(radius * 0.35, gap * 2, 0, 0, gap / 2, 18), MOTOR_CAP),
+    paint(cylZ(0.08, shaft, 0, 0, -shaft / 2, 10), MOTOR_CAP),
+    paint(cylZ(wheelRadius, 0.3, 0, 0, -wheelAt, 24), MOTOR_WHEEL),
+  ]);
+}
+
 function wheel(radius: number, width: number, tyreOn = true, drum = false, ring = false): BufferGeometry {
   if (!tyreOn && drum) return drumWheel(radius, width, ring);
   if (!tyreOn) {
@@ -299,6 +327,8 @@ function build(ref: Extract<GeometryRef, { kind: 'procedural' }>, def: PartDefin
     case 'baseplate':
       if (p['railGap'] !== undefined) return basePlate(n('width', def.size[0]), n('depth', def.size[2]), n('railGap', 6), n('railRows', 1));
       return plate(n('width', def.size[0]), n('depth', def.size[2]), n('height', def.size[1]));
+    case 'motor':
+      return motor(n('radius', 0.7), n('length', 1.6), n('shaft', 1.5), n('wheelRadius', 0.45), n('wheelAt', 1));
     case 'profile': {
       const thickness = n('thickness', 0.5);
       if (!validOutline(ref.outline) || !finite(thickness) || thickness <= 0) return sizeBox(def);

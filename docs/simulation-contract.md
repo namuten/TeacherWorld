@@ -71,7 +71,8 @@ export type GeometryRef =
   | { kind: 'glb'; url: string; node?: string; scale?: number }; // url relative to /assets/models/
 
 export type ProceduralPrimitive =
-  | 'beam' | 'plate' | 'axle' | 'pin' | 'gear' | 'wheel' | 'pulley' | 'crank' | 'baseplate' | 'bush' | 'profile';
+  | 'beam' | 'plate' | 'axle' | 'pin' | 'gear' | 'wheel' | 'pulley' | 'crank' | 'baseplate' | 'bush' | 'profile'
+  | 'motor'; // CR-10: display-only motor model (can + shaft + wheel), own vertex colours; no wires, no circuit
 
 export interface PartDefinition {
   readonly id: PartId;

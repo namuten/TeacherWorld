@@ -123,3 +123,11 @@ side B 4–4.5 · stopper 4.5–5. Offsets: side A 0.5, wheel 1.5 (wheel centre 
   step 12 use it for the rear wheel; the kit lists one front and one rear wheel (lesson 0.1.4). Korean names
   「나무 앞바퀴」/「나무 뒷바퀴」. Inside the assembled body the ring face is hidden between the plates; it shows while
   the wheel is picked from the tray.
+- Motor model (owner, 2026-12-17; source video 3:47–4:31): the rear wheel has no axle — the motor goes into side A's
+  rear hole from outside and its orange wheel fits into the rear wheel's hole; only the front wheel uses the (single)
+  axle. This reverses the earlier "no electrical parts in 3D" decision for the motor only: new primitive `motor`
+  (CR-10) and part `motor-m` (catalog 0.7.0) — grey can, shaft and orange wheel in its own vertex colours on a white
+  `defaultColor`, no terminals or wires. Ports: `mount` (motor-mount → mdf-side `motor-hole`, rigid) and `shaft`
+  (motor-shaft → wheel `axle-hole`, revolute, so the rear wheel turns apart from the frame). `mdf-side`'s rear port is
+  now `motor-hole` (hole r 0.5). Demo and lesson step 12 (motor + rear wheel), kit 1 axle / 2 stoppers / 1 motor,
+  Q7 teacher notes closed (lesson 0.1.5). The assembled model has 10 parts.

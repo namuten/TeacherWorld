@@ -7,7 +7,7 @@ const OLD_PARTS = [
   'beam-7', 'beam-9', 'beam-11', 'pin', 'pin-long', 'axle-8', 'axle-10', 'gear-8t', 'gear-24t', 'gear-40t', 'wheel-m',
   'crank', 'bushing', 'base-plate', 'weight-1', 'drum', 'crank-long', 'pulley-m', 'hook-pin', 'cam-disc', 'follower-guide',
 ];
-const NEW_PARTS = ['mdf-side', 'mdf-cross', 'mdf-wheel', 'mdf-wheel-rear', 'axle-4', 'axle-5'];
+const NEW_PARTS = ['mdf-side', 'mdf-cross', 'mdf-wheel', 'mdf-wheel-rear', 'axle-4', 'axle-5', 'motor-m'];
 const WHEELS = new Set(['mdf-wheel', 'mdf-wheel-rear']);
 
 function buildMotorcycle() {
@@ -17,10 +17,10 @@ function buildMotorcycle() {
   return e;
 }
 
-describe('catalog 0.6.0 (toy motorcycle MDF parts)', () => {
+describe('catalog 0.7.0 (toy motorcycle MDF parts)', () => {
   it('validates, keeps all 21 earlier parts and adds the MDF parts', () => {
     expect(PartCatalog.safeParse(MAKING).success).toBe(true);
-    expect(MAKING.catalogVersion).toBe('0.6.0');
+    expect(MAKING.catalogVersion).toBe('0.7.0');
     const ids = MAKING.parts.map((p) => p.id);
     for (const id of [...OLD_PARTS, ...NEW_PARTS]) expect(ids).toContain(id);
     expect(MAKING.portTypes).toEqual(expect.arrayContaining(['tab', 'slot']));
@@ -35,6 +35,20 @@ describe('catalog 0.6.0 (toy motorcycle MDF parts)', () => {
     expect(rear.mechanics?.wheel?.radius).toBe(2);
     expect(rear.geometry.kind === 'procedural' && rear.geometry.params['ring']).toBe(1);
     expect(MAKING.parts.find((p) => p.id === 'bushing')!.colorOptions).toEqual(['gray', 'orange']);
+  });
+
+  it('adds a display-only motor that mounts in the side plate and carries the rear wheel (source video 3:47–4:02)', () => {
+    const motor = MAKING.parts.find((p) => p.id === 'motor-m')!;
+    expect(motor.geometry.kind === 'procedural' && motor.geometry.primitive).toBe('motor');
+    expect(motor.defaultColor).toBe('white'); // colours come from the geometry (grey can, orange wheel)
+    const port = (id: string) => motor.ports.find((q) => q.id === id)!;
+    expect(port('mount')).toMatchObject({ type: 'motor-mount', gender: 'male' });
+    expect(port('shaft')).toMatchObject({ type: 'motor-shaft', gender: 'male' });
+    expect(MAKING.compatibility).toContainEqual({ male: 'motor-mount', female: 'motor-hole', joint: 'rigid' });
+    expect(MAKING.compatibility).toContainEqual({ male: 'motor-shaft', female: 'axle-hole', joint: 'revolute', axialSteps: 0.5 });
+    const side = MAKING.parts.find((p) => p.id === 'mdf-side')!;
+    expect(side.ports.map((q) => q.id)).toContain('motor-hole');
+    expect(side.ports.map((q) => q.id)).not.toContain('axle-rear');
   });
 });
 
@@ -51,8 +65,9 @@ describe('toy-motorcycle demo assembly', () => {
     expect(count('mdf-cross')).toBe(2);
     expect(count('mdf-wheel')).toBe(1);
     expect(count('mdf-wheel-rear')).toBe(1);
-    expect(count('axle-5')).toBe(2);
-    expect(count('bushing')).toBe(4);
+    expect(count('axle-5')).toBe(1); // the kit has one axle, for the front wheel
+    expect(count('bushing')).toBe(2);
+    expect(count('motor-m')).toBe(1);
     for (const inst of Object.values(a.instances)) {
       expect(e.checkCollision({ moving: { instanceIds: [inst.id] }, pose: inst.pose }), inst.id).toBe(false);
     }
@@ -104,6 +119,27 @@ describe('toy-motorcycle demo assembly', () => {
     expect(a.instances['wheel-rear']!.pose.position[0]).toBeLessThan(a.instances['wheel-front']!.pose.position[0]);
   });
 
+  it('mounts the motor outside side A and hangs the rear wheel on its shaft, no rear axle', () => {
+    const e = buildMotorcycle();
+    const a = e.store.getState().assembly;
+    const part = (id: string) => a.instances[id]!.partId;
+    expect(e.portWorldPose({ instance: 'motor', port: 'mount' })!.position[2]).toBeCloseTo(0.25, 6);
+    expect(a.instances['motor']!.pose.position[2]).toBeGreaterThanOrEqual(0.25);
+    const rear = a.instances['wheel-rear']!.pose.position;
+    [0, 2, -1.75].forEach((v, i) => expect(rear[i]).toBeCloseTo(v, 6));
+    const conns = Object.values(a.connections);
+    const mount = conns.find((c) => c.male.instance === 'motor' && c.male.port === 'mount')!;
+    expect(part(mount.female.instance)).toBe('mdf-side');
+    expect(mount.joint).toBe('rigid');
+    const shaft = conns.find((c) => c.male.instance === 'motor' && c.male.port === 'shaft')!;
+    expect(shaft.female.instance).toBe('wheel-rear');
+    expect(shaft.joint).toBe('revolute');
+    expect(conns.filter((c) => c.female.instance === 'wheel-rear' && part(c.male.instance).startsWith('axle'))).toHaveLength(0);
+    // The rear wheel turns about the motor shaft, apart from the frame and the motor can.
+    const g = e.derived().rotationGroups.find((r) => r.members.includes('wheel-rear'));
+    expect(g?.members.some((m) => part(m) === 'mdf-side' || part(m) === 'motor-m')).toBe(false);
+  });
+
   it('wheel clears both plates by 0.5 U', () => {
     const e = buildMotorcycle();
     const a = e.store.getState().assembly;
@@ -131,9 +167,9 @@ describe('toy-motorcycle demo assembly', () => {
       expect(Math.abs(n[1]!), s.id).toBeLessThan(0.01); // horizontal → plate is vertical
       expect(rot(s.pose.rotation, [0, 1, 0])[1]).toBeCloseTo(1, 6); // plate's local up is world up
     }
-    for (const id of ['axle-rear', 'axle-front']) {
+    for (const id of ['axle-front', 'motor']) {
       const dir = e.portWorldPose({ instance: id, port: 'shaft' })!;
-      expect(Math.abs(rot(a.instances[id]!.pose.rotation, [0, 0, 1])[1]!), id).toBeLessThan(0.01);
+      expect(Math.abs(rot(a.instances[id]!.pose.rotation, [0, 0, 1])[1]!), id).toBeLessThan(0.01); // shaft horizontal
       expect(dir).toBeDefined();
     }
     for (const w of Object.values(a.instances).filter((i) => WHEELS.has(i.partId))) {
@@ -142,26 +178,25 @@ describe('toy-motorcycle demo assembly', () => {
     }
   });
 
-  it('axles turn in the side plates (revolute) and carry their wheels rigidly', () => {
+  it('the front axle turns in the side plates (revolute) and carries the front wheel rigidly', () => {
     const e = buildMotorcycle();
     const a = e.store.getState().assembly;
     const part = (id: string) => a.instances[id]!.partId;
     const conns = Object.values(a.connections).filter((c) => part(c.male.instance) === 'axle-5');
     const toSide = conns.filter((c) => part(c.female.instance) === 'mdf-side');
     const toWheel = conns.filter((c) => WHEELS.has(part(c.female.instance)));
-    expect(toSide).toHaveLength(4);
-    expect(toWheel).toHaveLength(2);
+    expect(toSide).toHaveLength(2);
+    expect(toWheel).toHaveLength(1);
+    expect(toWheel[0]!.female.instance).toBe('wheel-front');
     for (const c of toSide) expect(c.joint).toBe('revolute');
     for (const c of toWheel) expect(c.joint).toBe('rigid');
     // Cross pieces join both side plates rigidly.
     const tabs = Object.values(a.connections).filter((c) => part(c.male.instance) === 'mdf-cross');
     expect(tabs.length).toBeGreaterThanOrEqual(4);
     for (const c of tabs) expect(c.joint).toBe('rigid');
-    // Each wheel spins with its axle, not with the frame.
-    for (const w of Object.values(a.instances).filter((i) => WHEELS.has(i.partId))) {
-      const g = e.derived().rotationGroups.find((r) => r.members.includes(w.id));
-      expect(g?.members.some((m) => part(m) === 'axle-5')).toBe(true);
-      expect(g?.members.some((m) => part(m) === 'mdf-side')).toBe(false);
-    }
+    // The front wheel spins with its axle, not with the frame.
+    const g = e.derived().rotationGroups.find((r) => r.members.includes('wheel-front'));
+    expect(g?.members.some((m) => part(m) === 'axle-5')).toBe(true);
+    expect(g?.members.some((m) => part(m) === 'mdf-side')).toBe(false);
   });
 });
