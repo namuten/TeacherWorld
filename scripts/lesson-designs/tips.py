@@ -495,7 +495,8 @@ TIPS.update({
 # Draft with media observe steps (toy motorcycle, 2026-12-16). No kit table of record yet; `pending` mirrors the open questions.
 TIPS.update({
 'toy-motorcycle-01': {
- 'alias': {'side-a': '옆판 A', 'side-b': '옆판 B', 'cross-rear': '뒤 연결 조각', 'cross-front': '앞 연결 조각',
+ 'alias': {'side-a': '옆판 A', 'side-b': '옆판 B', 'cross-rear': '뒤 연결 조각', 'cross-front': '앞 연결 조각', 'cross-floor': '바닥 연결 조각',
+           'cross-seat': '안장 연결 조각', 'cross-handle': '운전대 연결 조각',
            'axle-rear': '뒷축', 'wheel-rear': '뒷바퀴', 'stop-rear-a': '뒷 멈춤쇠 A', 'stop-rear-b': '뒷 멈춤쇠 B',
            'axle-front': '앞축', 'wheel-front': '앞바퀴', 'stop-front-a': '앞 멈춤쇠 A', 'stop-front-b': '앞 멈춤쇠 B'},
  'sim': '',
@@ -525,8 +526,8 @@ TIPS.update({
   'build-07-holder-switch': ['배선은 연결 순서(홀더 검은 선 → 스위치)만 적었어요. 건전지는 아직 넣지 않아요.'],
   'build-08-motor-wire': ['배선은 연결 모양(홀더 검은 선 → 스위치 → 모터 한쪽, 홀더 빨간 선 → 모터 다른 쪽)만 적었고, 모터 단자의 +/−는 적지 않았어요(Q3).'],
   'build-10-holder-fix': ['건전지는 교사가 마지막에 넣어요. 그림에 금지 표시를 넣어 "아직 넣지 않아요"를 눈에 띄게 했어요.'],
-  'build-11-body-plates': ['여기서부터 3D 조립이에요. 화면의 몸체는 옆판 2장과 연결 조각 2개로 단순하게 나타냈어요(실제 조각 수는 Q11).'],
-  'build-14-test-drive': ['시운전 규칙: 바닥에 놓기 → 선생님 확인 → 스위치 켜기 → 손 떼기. 순서를 네 칸 그림으로 보여 줘요.'],
+  'build-11-body-plates': ['여기서부터 3D 조립이에요. 옆판 2장을 연결 조각 5개(앞, 뒤, 바닥, 안장, 운전대)로 잇고, 건전지 홀더를 바닥 조각 아래에 붙여요. 실물은 앞·뒤 조각을 세워 끼우지만, 화면에서 손으로 끼우면 눕혀져 들어가도 완성으로 봐요.'],
+  'build-14-test-drive': ['시운전 규칙: 바닥에 놓기 → 선생님 확인 → 스위치 켜기 → 손 떼기. 화면에서는 완성된 3D 오토바이를 「스위치 켜기」로 달리게 해요.'],
  },
 },
 })

@@ -136,7 +136,7 @@ describe('ObserveSimProvider on the toy motorcycle (review focus #1, #2)', () =>
     rerender(wrap(s13)); // leave step 14 while it drives
     expect(enters.at(-1)).toEqual({ id: s13.id, ok: true });
     expect(runtime.engine.store.getState().locked).toBe(false);
-    expect(Object.keys(runtime.engine.store.getState().assembly.instances).length).toBeLessThan(12);
+    expect(Object.keys(runtime.engine.store.getState().assembly.instances).length).toBeLessThan(15); // step 13's start, not the full build
     runtime.engine.dispose();
   });
 });

@@ -135,7 +135,7 @@ test.describe('making/toy-motorcycle-01', () => {
     await page.getByTestId('teacher-controls').getByRole('button', { name: /이전/ }).click();
     await expect(page).toHaveURL(/\/toy-motorcycle-01\/build-13-front-axle\?band=g1-2$/, { timeout: 15_000 });
     await expect(page.getByTestId('parts-tray').getByRole('button').first()).toBeEnabled({ timeout: 15_000 });
-    // Step 13 must start from its own (8-part) start, not the 12-part build left by a failed load.
+    // Step 13 must start from its own (11-part) start, not the 15-part build left by a failed load.
     const progress = page.getByTestId('goal-progress');
     await expect(progress.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0', { timeout: 10_000 });
     await expect(progress).not.toContainText('완성했어요');
