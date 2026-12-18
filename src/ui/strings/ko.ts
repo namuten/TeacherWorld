@@ -156,6 +156,7 @@ export const ko = {
   'sim.run': '실행',
   'sim.pause': '멈춤',
   'sim.reset': '처음으로',
+  'sim.backToStart': '처음 자리로',
   'sim.speed': '속도',
   'sim.speedValue': '{x}배',
   'sim.input': '돌리는 빠르기',

@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, Clapperboard, PanelRightClose, PanelRightOpen, SkipForward, Square } from 'lucide-react';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useBlocker, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
-import { resolveText, type AssembleStep, type ExperimentStep } from '@/contracts';
+import { resolveText, type AssembleStep, type ExperimentStep, type ObserveStep } from '@/contracts';
 import { getCatalogForLab, getLesson, stepsForBand } from '@/content-loader';
 import { WorkspaceProvider } from '@/scene';
 import { useContent } from '../shared/content';
@@ -10,7 +10,7 @@ import { Button, ConfirmDialog, IconButton, RichText, StateMessage, announce, cn
 import { BlankScreen, HelpOverlay, LockBadge, PinDialog, Spotlight, TimeUpOverlay, TimerBadge, TimerPanel } from '../presentation/overlays';
 import { lastFullscreenChange, useFullscreen } from '../presentation/use-fullscreen';
 import { PageHeader } from '../shared/PageHeader';
-import { KIND_COLOR, KIND_LABEL, hostsWorkspace } from '../shared/kind';
+import { KIND_COLOR, KIND_LABEL, hostsWorkspace, observeAssembly, showsWorkspace } from '../shared/kind';
 import { chooseBand, labPath, lessonIdFrom, lessonPath, stepPath } from '../shared/lesson-urls';
 import { HintList, TeacherNotesList } from './HintPanel';
 import { createKeyboardDispatcher, type KeyboardDispatcher } from './keyboard';
@@ -30,6 +30,7 @@ import { HotspotDetail, HotspotList } from './steps/HotspotPanel';
 import { ResumeBanner } from './ResumeBanner';
 import { useGoalProgress, type GoalProgress as Progress } from './use-engine';
 import { ExperimentProvider, RecordTable } from './experiment';
+import { ObserveSimProvider } from './observe-sim';
 import { GoalProgress } from './GoalProgress';
 
 function RedirectToFirst({ to }: { to: string }) {
@@ -151,7 +152,7 @@ function usePresentationSync(controls: PlayerControls) {
 /** Loads the step's assembly on entry and snapshots it on exit; toasts when the goals are met. */
 function useStepAssembly() {
   const { runtime, step, band, lesson } = usePlayer();
-  const is3D = hostsWorkspace(step.kind);
+  const is3D = showsWorkspace(step);
   useEffect(() => {
     if (!runtime || !is3D) return;
     // Read once per entry (not reactive): later trial switches go through runtime.loadTrial.
@@ -213,11 +214,13 @@ function PlayerView() {
   useStudentModeGuard(locked);
   const confirmOpen = usePlayerUi((s) => s.confirmReset);
   const setUi = usePlayerUi((s) => s.set);
-  const is3D = hostsWorkspace(step.kind);
+  const is3D = showsWorkspace(step);
 
   const specimen = stepSpecimen(step);
+  // CR-12: an observe step showing the build so far uses the specimen layout (3D on top, prompts below).
+  const assemblyView = observeAssembly(step);
   const workspace = is3D ? (
-    <WorkspaceHost step={step as AssembleStep | ExperimentStep} engine={engine} registerKeys={dispatcher.registerSceneKeys} className="h-full w-full bg-viewport-bg" />
+    <WorkspaceHost step={step as AssembleStep | ExperimentStep | ObserveStep} engine={engine} registerKeys={dispatcher.registerSceneKeys} className="h-full w-full bg-viewport-bg" />
   ) : specimen ? (
     <SpecimenHost
       key={step.id}
@@ -267,8 +270,8 @@ function PlayerView() {
           <TopBar controls={controls} isFullscreen={isFullscreen} locked={locked} />
           <div className="flex min-h-0 flex-1">
             <main className="min-w-0 flex-1 overflow-auto" id="main">
-              {specimen ? (
-                // Observe with a 3D specimen: model on top, hotspot list / detail / prompts below.
+              {specimen || assemblyView ? (
+                // Observe with a 3D specimen or the assembly so far: 3D on top, hotspots / prompts below.
                 <div className="flex h-full flex-col">
                   <div className="h-[55%] min-h-72 shrink-0">{workspace}</div>
                   <div className="min-h-0 flex-1 overflow-auto">
@@ -297,10 +300,17 @@ function PlayerView() {
       ))}
     </div>
   );
-  return step.kind === 'experiment' ? (
-    <ExperimentProvider key={step.id} step={step}>
+  if (step.kind === 'experiment') {
+    return (
+      <ExperimentProvider key={step.id} step={step}>
+        {body}
+      </ExperimentProvider>
+    );
+  }
+  return step.kind === 'observe' && assemblyView?.simulation ? (
+    <ObserveSimProvider key={step.id} step={step}>
       {body}
-    </ExperimentProvider>
+    </ObserveSimProvider>
   ) : (
     body
   );
@@ -488,7 +498,7 @@ function PresentationLayout({ controls, workspace, locked, progress }: { control
       {/* Bottom stack: CaptionBar above the ControlDock, so the caption grows upward and never sits under the dock (even when the dock wraps at 150%). */}
       <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex max-h-[calc(100dvh-6rem)] flex-col items-center gap-3 px-4" data-testid="bottom-stack">
         {/* Observe with a specimen: the selected hotspot's description, else the step's question (prompt). */}
-        {workspace && controls.hasHotspots && (selectedHotspot ? <HotspotDetail className="pointer-events-auto" /> : <PromptCaption />)}
+        {workspace && (controls.hasHotspots || !!observeAssembly(step)) && (selectedHotspot ? <HotspotDetail className="pointer-events-auto" /> : <PromptCaption />)}
         {workspace && caption && <CaptionBar text={caption} />}
       <div
         data-testid="control-dock"

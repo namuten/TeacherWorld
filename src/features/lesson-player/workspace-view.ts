@@ -1,4 +1,4 @@
-import type { AssembleStep, ExperimentStep } from '@/contracts';
+import type { AssembleStep, ExperimentStep, ObserveStep } from '@/contracts';
 import type { WorkspaceStepView } from '@/scene';
 import type { StepAssemblyPlan } from './assembly-plan';
 
@@ -7,9 +7,14 @@ import type { StepAssemblyPlan } from './assembly-plan';
  * contract enum (CR-4): the assemble goal's camera, or the active trial's `setupGoal.camera` on
  * experiment steps (fallback overview). `start`/`end`/`solution` come from the compiled plan: the scene
  * uses them for resetToStepStart, showGhost and playSolution. Experiment steps use the active trial's
- * setup for both ends.
+ * setup for both ends. Observe `assembly` steps (CR-12) show the plan start, view-only.
  */
-export function toStepView(step: AssembleStep | ExperimentStep, plan?: StepAssemblyPlan, trialId?: string | null): WorkspaceStepView {
+export function toStepView(step: AssembleStep | ExperimentStep | ObserveStep, plan?: StepAssemblyPlan, trialId?: string | null): WorkspaceStepView {
+  if (step.kind === 'observe') {
+    // CR-12: the build so far, view-only — no tray, highlights or solution.
+    const camera = step.subject.type === 'assembly' ? step.subject.camera : undefined;
+    return { stepId: step.id, cameraPreset: camera ?? 'overview', tray: [], highlights: [], ...(plan ? { start: plan.start, end: plan.start, solution: [] } : {}) };
+  }
   const goal = step.kind === 'assemble' ? step.goal : step.trials.find((t) => t.id === trialId)?.setupGoal;
   const counts = new Map<string, number>();
   if (step.kind === 'assemble') step.goal.addParts.forEach((p) => counts.set(p.partId, (counts.get(p.partId) ?? 0) + 1));

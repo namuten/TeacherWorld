@@ -278,7 +278,10 @@ export type Hotspot = {
 export type ObserveSubject =
   | { type: "parts"; partIds: string[] }                       // Making: look at kit parts
   | { type: "model"; model: MediaRef; hotspots?: Hotspot[] }   // any lab: 3D/2D specimen
-  | { type: "media"; media: MediaRef[] };                      // photos/video only
+  | { type: "media"; media: MediaRef[] }                       // photos/video only
+  | { type: "assembly"; camera?: CameraPresetId;               // CR-12: the assembly built so far, view-only
+      simulation?: { scenarioId: string; params: Record<string, number | string | boolean>;
+                     runLabel?: GText; stopLabel?: GText } }; // run/stop button labels (default 실행/멈춤)
 
 export type Prediction = {
   question: GText;
@@ -508,7 +511,7 @@ export type GlossaryEntry = {
 
 1. **Step order:** first step is `intro`, last is `wrapUp`; at least one `quiz`; at least one `explain`. Labs with `assembly` capability: at least one `assemble` before the first `experiment`.
 2. **Unique IDs:** step IDs unique in lesson (step ID `webtoon` is reserved for the webtoon route); quiz item/choice/hint/trial/variable IDs unique in their parent; instanceIds unique in lesson.
-3. **Capabilities:** `assemble` steps and `setupGoal` only in labs with `assembly`; `experiment.simulation` only with `simulation`; `observe.subject.type = "model"` with hotspots only with `specimenObserve` or `assembly`.
+3. **Capabilities:** `assemble` steps and `setupGoal` only in labs with `assembly`; `experiment.simulation` only with `simulation`; `observe.subject.type = "model"` with hotspots only with `specimenObserve` or `assembly`. `observe.subject.type = "assembly"` only with `assembly` and after an assemble step; its `simulation` only with `simulation`, with a known `scenarioId` and a `params.driver` (when given) that is in the assembly at that step (CR-12).
 4. **Catalog:** every `partId` exists in the lab's catalog; every `portId` exists on that part; every `kit.parts` entry covers the max simultaneous count used in the build (loader computes it from goals).
 5. **Assembly replay:** replaying goals in order never references an instance before it is added or after it is removed.
 6. **Simulation:** `scenarioId` exists in the engine scenario registry; params match the scenario's declared param names.

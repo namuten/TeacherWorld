@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AssembleStep, ExperimentStep } from '@/contracts';
+import type { AssembleStep, ExperimentStep, ObserveStep } from '@/contracts';
 import { getCatalogForLab, getLesson, loadBundledContent } from '@/content-loader';
 import { buildLessonPlan } from './assembly-plan';
 import { toStepView } from './workspace-view';
@@ -44,5 +44,14 @@ describe('toStepView', () => {
   it('omits assembly fields without a plan', () => {
     const step = lesson.steps.find((s) => s.id === 'build-02') as AssembleStep;
     expect(toStepView(step).start).toBeUndefined();
+  });
+
+  it('shows the build so far for an observe assembly step (CR-12)', () => {
+    const p = plan.steps.get('build-02')!;
+    const observePlan = { ...p, kind: 'observe' as const, solution: [], goals: [], stepGoalCount: 0, end: p.start, trials: [] };
+    const step = { id: 'look', kind: 'observe', title: { all: { ko: '봐요' } }, durationMin: 2, prompts: [], subject: { type: 'assembly', camera: 'side-left' } } as ObserveStep;
+    expect(toStepView(step, observePlan)).toEqual({ stepId: 'look', cameraPreset: 'side-left', tray: [], highlights: [], start: p.start, end: p.start, solution: [] });
+    const plain = { ...step, subject: { type: 'assembly' } } as ObserveStep;
+    expect(toStepView(plain, observePlan).cameraPreset).toBe('overview');
   });
 });

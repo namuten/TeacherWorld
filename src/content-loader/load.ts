@@ -147,6 +147,19 @@ function validateLesson(lesson: Lesson, file: string, index: ContentIndex, optio
       }
       dupes(hotspots.map((h) => h.id)).forEach((d) => err(`duplicate hotspot id ${d}`, `${sp}.subject`));
     }
+    // CR-12 — the assembly built so far, optionally driven by a simulation.
+    if (step.kind === 'observe' && step.subject.type === 'assembly') {
+      const path = `${sp}.subject`;
+      if (!caps.has('assembly')) err('observe assembly subject requires the lab "assembly" capability', path);
+      if (!steps.slice(0, i).some((s) => s.kind === 'assemble')) err('observe assembly subject needs an earlier assemble step', path);
+      const sim = step.subject.simulation;
+      if (sim) {
+        if (!caps.has('simulation')) err('observe assembly simulation requires the lab "simulation" capability', path);
+        checkScenario(sim.scenarioId, path);
+        const driver = sim.params['driver'];
+        if (typeof driver === 'string' && !live.has(driver)) err(`simulation driver ${driver} is not in the assembly`, path);
+      }
+    }
     if (step.kind === 'explain') step.misconceptionIds?.forEach((m) => misconceptions.has(m) || err(`unknown misconception ${m}`, sp));
     if (step.kind === 'quiz') validateQuiz(step, sp);
     if (step.kind === 'wrapUp' && step.nextLessonId && !index.lessons.has(step.nextLessonId)) {
@@ -213,12 +226,16 @@ function validateLesson(lesson: Lesson, file: string, index: ContentIndex, optio
     goal.highlight?.forEach((h) => live.has(h) || err(`highlight ${h} is not in the assembly`, path));
   }
 
+  function checkScenario(id: string, path: string): void {
+    const known = options.knownScenarioIds;
+    if (!known) warn(`scenario "${id}" not checked (engine registry unavailable)`, path);
+    else if (!known.includes(id)) err(`unknown simulation scenario ${id}`, path);
+  }
+
   function validateExperiment(step: Extract<LessonStep, { kind: 'experiment' }>, sp: string): void {
     if (step.simulation) {
       if (!caps.has('simulation')) err('experiment.simulation requires the lab "simulation" capability', sp);
-      const known = options.knownScenarioIds;
-      if (!known) warn(`scenario "${step.simulation.scenarioId}" not checked (engine registry unavailable)`, sp);
-      else if (!known.includes(step.simulation.scenarioId)) err(`unknown simulation scenario ${step.simulation.scenarioId}`, sp);
+      checkScenario(step.simulation.scenarioId, sp);
     }
     const indep = new Map(step.variables.independent.map((v) => [v.id, v]));
     [...step.variables.independent, ...step.variables.dependent].forEach((v) => checkBands(v.bands, `${sp}.variables.${v.id}.bands`));

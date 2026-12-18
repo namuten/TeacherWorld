@@ -1,4 +1,4 @@
-import type { StepKind } from '@/contracts';
+import type { LessonStep, ObserveAssemblySubject, StepKind } from '@/contracts';
 import type { StringKey } from '@/ui';
 
 export const KIND_LABEL: Record<StepKind, StringKey> = {
@@ -25,6 +25,16 @@ export const PHASE_ORDER: readonly StepKind[] = ['intro', 'observe', 'assemble',
 /** Step kinds that host the 3D <Workspace>. */
 export function hostsWorkspace(kind: StepKind): boolean {
   return kind === 'assemble' || kind === 'experiment';
+}
+
+/** CR-12: the observe step's `assembly` subject (the build so far, view-only), or null. */
+export function observeAssembly(step: LessonStep): ObserveAssemblySubject | null {
+  return step.kind === 'observe' && step.subject.type === 'assembly' ? step.subject : null;
+}
+
+/** Steps that render the 3D <Workspace>: assemble/experiment, and observe steps with an `assembly` subject. */
+export function showsWorkspace(step: LessonStep): boolean {
+  return hostsWorkspace(step.kind) || observeAssembly(step) !== null;
 }
 
 /** Groups consecutive steps of the same kind into phases (ui-design-guide §2). */
