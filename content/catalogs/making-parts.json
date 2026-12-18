@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogId": "making-parts",
-  "catalogVersion": "0.9.0",
+  "catalogVersion": "0.9.1",
   "portTypes": [
     "pin",
     "pin-hole",
@@ -16,7 +16,9 @@
     "switch-mount",
     "switch-hole",
     "holder-mount",
-    "holder-seat"
+    "holder-seat",
+    "tab-wide",
+    "slot-wide"
   ],
   "compatibility": [
     {
@@ -59,6 +61,11 @@
     {
       "male": "holder-mount",
       "female": "holder-seat",
+      "joint": "rigid"
+    },
+    {
+      "male": "tab-wide",
+      "female": "slot-wide",
       "joint": "rigid"
     }
   ],
@@ -4034,7 +4041,7 @@
         },
         {
           "id": "slot-floor",
-          "type": "slot",
+          "type": "slot-wide",
           "gender": "female",
           "position": [
             5.5,
@@ -4235,7 +4242,7 @@
       "ports": [
         {
           "id": "tab-a",
-          "type": "tab",
+          "type": "tab-wide",
           "gender": "male",
           "position": [
             1,
@@ -4257,7 +4264,7 @@
         },
         {
           "id": "tab-b",
-          "type": "tab",
+          "type": "tab-wide",
           "gender": "male",
           "position": [
             1,

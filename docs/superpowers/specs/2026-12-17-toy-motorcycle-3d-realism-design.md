@@ -152,3 +152,7 @@ side B 4–4.5 · stopper 4.5–5. Offsets: side A 0.5, wheel 1.5 (wheel centre 
   wheel, and a slightly wider handlebar. New part `mdf-floor` (3 × 0.5 × 3, 「바닥 연결 조각」) carries the battery
   holder underneath through new port types `holder-mount` → `holder-seat` (rigid); the holder no longer tabs into the
   plates. Catalog 0.9.0, lesson 0.1.10 (step 11; step 10's text: the holder goes on the bottom piece). 15 parts.
+- Bottom piece slot and name (owner, 2026-12-18): the bottom piece now fits only its own slot — `mdf-floor` tabs use
+  the new port type `tab-wide`, `mdf-side` `slot-floor` uses `slot-wide` (rigid pair), so a small piece can't go into the
+  bottom slot and the bottom piece can't go into the others (catalog 0.9.1). The lesson and guides call it by its tray
+  name 「바닥 연결 조각」 everywhere (lesson 0.1.11).

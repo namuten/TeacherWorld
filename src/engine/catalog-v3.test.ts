@@ -33,7 +33,7 @@ const STAND: EngineCommand[] = [
 describe('catalog 0.3.0 (Stage 3 parts)', () => {
   it('validates, keeps every 0.2.0 part, and adds the new ids', () => {
     expect(PartCatalog.safeParse(MAKING).success).toBe(true);
-    expect(MAKING.catalogVersion).toBe('0.9.0');
+    expect(MAKING.catalogVersion).toBe('0.9.1');
     const ids = MAKING.parts.map((p) => p.id);
     for (const id of [...NEW_PARTS, 'beam-7', 'beam-9', 'beam-11', 'pin', 'pin-long', 'axle-8', 'axle-10', 'gear-8t', 'gear-24t', 'gear-40t', 'wheel-m', 'crank', 'bushing']) {
       expect(ids).toContain(id);
