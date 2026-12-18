@@ -44,10 +44,10 @@ function buildMotorcycle() {
   return e;
 }
 
-describe('catalog 0.9.0 (toy motorcycle MDF parts)', () => {
+describe('catalog 0.9.1 (toy motorcycle MDF parts)', () => {
   it('validates, keeps all 21 earlier parts and adds the MDF parts', () => {
     expect(PartCatalog.safeParse(MAKING).success).toBe(true);
-    expect(MAKING.catalogVersion).toBe('0.9.0');
+    expect(MAKING.catalogVersion).toBe('0.9.1');
     const ids = MAKING.parts.map((p) => p.id);
     for (const id of [...OLD_PARTS, ...NEW_PARTS]) expect(ids).toContain(id);
     expect(MAKING.portTypes).toEqual(expect.arrayContaining(['tab', 'slot']));
@@ -90,7 +90,7 @@ describe('catalog 0.9.0 (toy motorcycle MDF parts)', () => {
     expect(MAKING.compatibility).toContainEqual({ male: 'holder-mount', female: 'holder-seat', joint: 'rigid' });
     const floor = MAKING.parts.find((p) => p.id === 'mdf-floor')!;
     expect(floor.ports.map((q) => [q.id, q.type, q.gender])).toEqual([
-      ['tab-a', 'tab', 'male'], ['tab-b', 'tab', 'male'], ['holder-seat', 'holder-seat', 'female'],
+      ['tab-a', 'tab-wide', 'male'], ['tab-b', 'tab-wide', 'male'], ['holder-seat', 'holder-seat', 'female'],
     ]);
     const side = MAKING.parts.find((p) => p.id === 'mdf-side')!;
     const ids = side.ports.map((q) => q.id);
@@ -114,6 +114,25 @@ describe('catalog 0.9.0 (toy motorcycle MDF parts)', () => {
         expect(inside(corner, outline), `${piece.slot} ${corner.join(',')}`).toBe(true);
       }
     }
+  });
+});
+
+describe('bottom piece slot (owner, 2026-12-18)', () => {
+  it('the bottom piece fits only the bottom slot, and the small pieces never fit it', () => {
+    expect(MAKING.compatibility).toContainEqual({ male: 'tab-wide', female: 'slot-wide', joint: 'rigid' });
+    const e = createAssemblyEngine({ catalog: MAKING });
+    const at = { position: [0, 0, 0], rotation: [0, 0, 0, 1] } as const;
+    for (const [id, partId] of [['side', 'mdf-side'], ['floor', 'mdf-floor'], ['cross', 'mdf-cross']] as const) {
+      expect(e.dispatch({ type: 'addPart', instanceId: id, partId, pose: at }).ok).toBe(true);
+    }
+    const connect = (m: string, f: string) => e.dispatch({ type: 'connect', male: { instance: m, port: 'tab-a' }, female: { instance: 'side', port: f } });
+    for (const slot of PIECES.map((p) => p.slot).filter((s) => s !== 'slot-floor')) {
+      expect(connect('floor', slot), slot).toMatchObject({ ok: false, reason: 'incompatible-ports' });
+    }
+    expect(connect('cross', 'slot-floor')).toMatchObject({ ok: false, reason: 'incompatible-ports' });
+    expect(connect('floor', 'slot-floor').ok).toBe(true);
+    expect(connect('cross', 'slot-seat').ok).toBe(true);
+    e.dispose();
   });
 });
 

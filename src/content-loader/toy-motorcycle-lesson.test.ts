@@ -143,6 +143,10 @@ describe('making/toy-motorcycle-01 (published)', () => {
     }
   });
 
+  it('calls the bottom piece by its tray name 「바닥 연결 조각」 everywhere, never 「바닥 조각」', () => {
+    expect(JSON.stringify(lesson)).not.toContain('바닥 조각');
+  });
+
   it('names the four small pieces 「연결 조각」 and the bottom one 「바닥 연결 조각」 in the tray', () => {
     const ko = JSON.parse(readFileSync(join(repoRoot, 'content/catalogs/making-parts.ko.json'), 'utf8')) as {
       names: Record<string, Record<string, string>>;
