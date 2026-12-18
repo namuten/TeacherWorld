@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "making/toy-motorcycle-01",
   "labId": "making",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "status": "published",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "title": "전동 장난감 오토바이 만들기",
   "keyQuestion": "전기로 오토바이를 어떻게 움직일까요?",
   "summary": {
@@ -201,7 +201,11 @@
       },
       {
         "partId": "mdf-cross",
-        "qty": 2
+        "qty": 4
+      },
+      {
+        "partId": "mdf-floor",
+        "qty": 1
       },
       {
         "partId": "mdf-wheel",
@@ -348,6 +352,7 @@
         "partIds": [
           "mdf-side",
           "mdf-cross",
+          "mdf-floor",
           "mdf-wheel",
           "mdf-wheel-rear",
           "motor-m",
@@ -682,15 +687,15 @@
             "kind": "image",
             "src": "assets/content/making/toy-motorcycle-01/step-10-holder-fix.webp",
             "alt": {
-              "ko": "빈 건전지 홀더를 나무 몸체 위에 눌러 붙이는 그림. 몸체에는 양면테이프가 붙어 있어요. 오른쪽에 건전지는 아직 넣지 않는다는 금지 표시가 있어요."
+              "ko": "빈 건전지 홀더를 나무 바닥 조각 위에 눌러 붙이는 그림. 바닥 조각에는 양면테이프가 붙어 있어요. 오른쪽에 건전지는 아직 넣지 않는다는 금지 표시가 있어요."
             }
           }
         ]
       },
       "prompts": [
         {
-          "g1-2": "홀더를 몸체에 꾹 눌러 붙여요.",
-          "all": "건전지 홀더를 몸체 자리에 맞춰 꾹 눌러 붙여요."
+          "g1-2": "홀더를 바닥 조각에 꾹 눌러 붙여요.",
+          "all": "건전지 홀더를 바닥 연결 조각에 맞춰 꾹 눌러 붙여요."
         },
         {
           "g1-2": "건전지는 아직 넣지 않아요.",
@@ -712,9 +717,9 @@
       "title": "몸체 조립하기",
       "durationMin": 3,
       "instruction": {
-        "g1-2": "옆판에 스위치를 끼우고, 건전지 홀더와 연결 조각 2개로 옆판 2장을 이어요.",
-        "g3-4": "옆판 구멍에 스위치를 끼워요. 옆판 2장을 마주 세우고 연결 조각 2개와 건전지 홀더를 홈에 끼워요.",
-        "g5-6": "옆판 구멍에 스위치를 끼워요. 옆판 2장을 마주 세우고 연결 조각 2개와 건전지 홀더의 양 끝을 홈에 끼워요."
+        "g1-2": "옆판에 스위치를 끼우고, 연결 조각 5개로 옆판 2장을 이어요. 건전지 홀더는 바닥 연결 조각 아래에 붙여요.",
+        "g3-4": "옆판 구멍에 스위치를 끼워요. 연결 조각 5개를 옆판 홈에 끼우고, 건전지 홀더를 바닥 연결 조각 아래에 붙여요.",
+        "g5-6": "스위치를 끼우고, 연결 조각 5개의 양 끝을 옆판 홈에 끼워요. 건전지 홀더는 바닥 연결 조각 아래에 붙여요."
       },
       "goal": {
         "addParts": [
@@ -735,6 +740,18 @@
             "partId": "mdf-cross"
           },
           {
+            "instanceId": "cross-floor",
+            "partId": "mdf-floor"
+          },
+          {
+            "instanceId": "cross-seat",
+            "partId": "mdf-cross"
+          },
+          {
+            "instanceId": "cross-handle",
+            "partId": "mdf-cross"
+          },
+          {
             "instanceId": "switch",
             "partId": "switch-m"
           },
@@ -751,8 +768,9 @@
             },
             "b": {
               "instanceId": "side-a",
-              "portId": "slot-1"
-            }
+              "portId": "slot-rear"
+            },
+            "orient": 1
           },
           {
             "a": {
@@ -761,7 +779,7 @@
             },
             "b": {
               "instanceId": "side-b",
-              "portId": "slot-1"
+              "portId": "slot-rear"
             }
           },
           {
@@ -771,8 +789,9 @@
             },
             "b": {
               "instanceId": "side-a",
-              "portId": "slot-2"
-            }
+              "portId": "slot-front"
+            },
+            "orient": 1
           },
           {
             "a": {
@@ -781,7 +800,67 @@
             },
             "b": {
               "instanceId": "side-b",
-              "portId": "slot-2"
+              "portId": "slot-front"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "cross-floor",
+              "portId": "tab-a"
+            },
+            "b": {
+              "instanceId": "side-a",
+              "portId": "slot-floor"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "cross-floor",
+              "portId": "tab-b"
+            },
+            "b": {
+              "instanceId": "side-b",
+              "portId": "slot-floor"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "cross-seat",
+              "portId": "tab-a"
+            },
+            "b": {
+              "instanceId": "side-a",
+              "portId": "slot-seat"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "cross-seat",
+              "portId": "tab-b"
+            },
+            "b": {
+              "instanceId": "side-b",
+              "portId": "slot-seat"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "cross-handle",
+              "portId": "tab-a"
+            },
+            "b": {
+              "instanceId": "side-a",
+              "portId": "slot-handle"
+            }
+          },
+          {
+            "a": {
+              "instanceId": "cross-handle",
+              "portId": "tab-b"
+            },
+            "b": {
+              "instanceId": "side-b",
+              "portId": "slot-handle"
             }
           },
           {
@@ -798,21 +877,11 @@
           {
             "a": {
               "instanceId": "holder",
-              "portId": "tab-a"
+              "portId": "mount"
             },
             "b": {
-              "instanceId": "side-a",
-              "portId": "slot-holder"
-            }
-          },
-          {
-            "a": {
-              "instanceId": "holder",
-              "portId": "tab-b"
-            },
-            "b": {
-              "instanceId": "side-b",
-              "portId": "slot-holder"
+              "instanceId": "cross-floor",
+              "portId": "holder-seat"
             }
           }
         ]
@@ -822,25 +891,25 @@
         {
           "id": "h1",
           "level": 1,
-          "text": "연결 조각의 양쪽 끝이 옆판의 홈에 하나씩 들어가요."
+          "text": "연결 조각은 앞, 뒤, 바닥, 안장, 운전대 자리에 하나씩 들어가요."
         },
         {
           "id": "h2",
           "level": 2,
-          "text": "스위치는 빨간 쪽이 옆판 바깥으로 보이게 끼워요. 건전지 홀더는 두 바퀴 사이 아래쪽에 와요."
+          "text": "스위치는 빨간 쪽이 옆판 바깥으로 보이게 끼워요. 건전지 홀더는 바닥 조각 아래, 두 바퀴 사이에 붙여요."
         }
       ],
       "teacherNotes": [
         {
           "kind": "materials",
           "text": {
-            "ko": "화면의 몸체는 옆판 2장과 연결 조각 2개로 단순하게 나타낸 것입니다. 실제 몸체 조각 수는 실물 확인 필요(Q11)."
+            "ko": "옆판 2장을 연결 조각 5개(앞, 뒤, 바닥, 안장, 운전대)로 잇습니다. 영상 도안 판에도 직사각형 조각이 5개 있습니다(Q11). 화면은 바닥 조각만 크게, 나머지 4개는 같은 크기로 나타냅니다. 실물은 앞·뒤 조각을 세워 끼웁니다. 화면에서 손으로 끼우면 눕혀져 들어가도 완성으로 봅니다(조립 시연은 세워서 끼웁니다)."
           }
         },
         {
           "kind": "materials",
           "text": {
-            "ko": "화면에서는 건전지 홀더를 두 옆판 사이에 바로 끼웁니다. 실물은 홀더를 작은 MDF 판에 붙여 몸체에 끼웁니다(10단계). 화면의 스위치와 홀더는 전선 없는 모형이고, 홀더에는 건전지를 그리지 않았습니다(Q1)."
+            "ko": "건전지 홀더는 10단계에서 바닥 조각에 붙여 두고, 바닥 조각째로 몸체에 끼웁니다. 화면에서는 이 단계에서 홀더를 바닥 조각 아래에 붙입니다. 화면의 스위치와 홀더는 전선 없는 모형이고, 홀더에는 건전지를 그리지 않았습니다(Q1)."
           }
         }
       ]

@@ -46,7 +46,7 @@
 | `build-08-motor-wire` | hands-on / observe-media | 3 | **실물 전용**. 스위치 쪽 선 → 모터, 빨강 리드선 → 모터 직접 | 극성 Q3 (실물 확인 전 막힘) |
 | `build-09-motor-wheel` | hands-on / observe-media | 3 | 실물 (휠 부품 신규 시 조립 가능) | Q7, Q8 |
 | `build-10-holder-fix` | hands-on / observe-media | 3 | 신규 홀더 부품 시 assemble 가능. 건전지는 넣지 않음 | Q8, Q12 |
-| `build-11-body-plates` | assemble | 3 | 신규 몸체 조각 부품 필요 | Q11, Q12 |
+| `build-11-body-plates` | assemble | 3 | 3D 조립 (연결 조각 5개: 앞, 뒤, 바닥, 안장, 운전대. 소유자 확인 2026-12-18) | Q12 |
 | `build-12-rear-wheel-body` | assemble | 3 | 신규. 3D는 배치 순간 충돌만 검사 | 시뮬 계약 §8 |
 | `build-13-front-axle` | assemble | 4 | `axle-8` 또는 `axle-10` 후보 가능 | Q6, Q10 |
 | `build-14-test-drive` | observe (3D 조립 + 주행 시뮬레이션, CR-12) | 4 | 3D 주행 근사 사용 (2026-12-17 소유자): 「스위치 켜기」로 뒷바퀴가 돌아 앞바퀴 쪽으로 달림. 방향은 판정 안 함 (Q24) | Q24, Q1 |

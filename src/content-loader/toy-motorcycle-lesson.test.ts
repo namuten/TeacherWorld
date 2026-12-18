@@ -34,7 +34,7 @@ const STEP_IDS = [
   'experiment-wheel-position',
   'wrap',
 ];
-const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 2, 'mdf-wheel': 1, 'mdf-wheel-rear': 1, 'axle-5': 1, bushing: 2, 'motor-m': 1, 'switch-m': 1, 'battery-holder': 1 };
+const FINAL_PARTS = { 'mdf-side': 2, 'mdf-cross': 4, 'mdf-floor': 1, 'mdf-wheel': 1, 'mdf-wheel-rear': 1, 'axle-5': 1, bushing: 2, 'motor-m': 1, 'switch-m': 1, 'battery-holder': 1 };
 
 /** Global Constraint: no battery size/voltage or motor polarity in student text (Q1, Q3). */
 const FORBIDDEN = [/V/, /볼트/, /AA/, /[+]극/, /[-−]극/, /전압/, /극성/, /1\.5/];
@@ -117,12 +117,38 @@ describe('making/toy-motorcycle-01 (published)', () => {
     const kit = Object.fromEntries((lesson?.kit?.parts ?? []).map((p) => [p.partId, p.qty]));
     expect(kit['switch-m']).toBe(1);
     expect(kit['battery-holder']).toBe(1);
+    // Owner, 2026-12-18: five connecting pieces (앞, 뒤, 바닥, 안장, 운전대); the bottom one is the larger mdf-floor.
+    expect(kit['mdf-cross']).toBe(4);
+    expect(kit['mdf-floor']).toBe(1);
     const extras = (lesson?.kit?.extraMaterials ?? []).map((m) => m.name.ko);
     expect(extras.some((n) => n.includes('스위치') || n.includes('건전지 홀더'))).toBe(false);
     const step = lesson?.steps.find((s) => s.id === 'build-11-body-plates') as
-      | { goal: { addParts: { partId: string }[] } } | undefined;
+      | { goal: { addParts: { partId: string }[] }; instruction: GText } | undefined;
     const parts = step?.goal.addParts.map((p) => p.partId) ?? [];
-    expect(parts).toEqual(expect.arrayContaining(['switch-m', 'battery-holder']));
+    expect(parts).toEqual(expect.arrayContaining(['switch-m', 'battery-holder', 'mdf-floor']));
+    expect(parts.filter((p) => p === 'mdf-cross')).toHaveLength(4);
+    for (const band of ['g1-2', 'g3-4', 'g5-6'] as const) expect(resolveText(step!.instruction, band), band).toContain('연결 조각 5개');
+  });
+
+  it('step 11 text names the battery holder in every band and asks for nothing the hand snap cannot do (final review)', () => {
+    const step = lesson?.steps.find((s) => s.id === 'build-11-body-plates') as
+      | { instruction: GText; hints: { text: GText }[] } | undefined;
+    // The holder is a step-11 goal (hasPart + holder → cross-floor), so every band's instruction names it.
+    for (const band of ['g1-2', 'g3-4', 'g5-6'] as const) {
+      expect(resolveText(step!.instruction, band), band).toMatch(/건전지 홀더.*바닥 연결 조각/);
+    }
+    // A piece snapped by hand seats flat (connect takes the smallest turn), so no hint asks students to stand one up.
+    for (const band of ['g1-2', 'g3-4', 'g5-6'] as const) {
+      for (const h of step!.hints) expect(resolveText(h.text, band), band).not.toMatch(/세워/);
+    }
+  });
+
+  it('names the four small pieces 「연결 조각」 and the bottom one 「바닥 연결 조각」 in the tray', () => {
+    const ko = JSON.parse(readFileSync(join(repoRoot, 'content/catalogs/making-parts.ko.json'), 'utf8')) as {
+      names: Record<string, Record<string, string>>;
+    };
+    expect(ko.names['mdf-cross']?.['g1-2']).toBe('연결 조각');
+    expect(ko.names['mdf-floor']?.['g1-2']).toBe('바닥 연결 조각');
   });
 
   it('is in the Making lab order', () => {
@@ -198,7 +224,7 @@ describe.each(['g1-2', 'g3-4', 'g5-6'] as const)('step 14 3D test drive @ %s', (
     expect(subject.simulation).toMatchObject({ scenarioId: 'vehicle', params: { driver: 'wheel-rear' } });
     const entry = compileLessonAssembly(lesson!, band, catalog!).steps.find((s) => s.stepId === step.id)!;
     expect(entry.kind).toBe('observe');
-    expect(Object.keys(entry.start.instances)).toHaveLength(12);
+    expect(Object.keys(entry.start.instances)).toHaveLength(15);
     const engine = createAssemblyEngine({ catalog: catalog!, initial: entry.start });
     const sim = createScenarioSimulation('vehicle', { engine, params: subject.simulation!.params });
     expect(sim.build(engine.store.getState().assembly, catalog!, [])).toEqual({ ok: true });

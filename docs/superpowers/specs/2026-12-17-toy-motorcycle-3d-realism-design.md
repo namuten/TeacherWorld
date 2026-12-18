@@ -145,3 +145,10 @@ side B 4–4.5 · stopper 4.5–5. Offsets: side A 0.5, wheel 1.5 (wheel centre 
   stays on the 3D rear wheel (`mdf-wheel-rear`, `ring: 1`) and in step 2's teacher note ("키트에 링이 있으면…"). Other
   step ids and picture badge numbers are unchanged, so number 4 is a gap; the app's "n / 18" now matches the badges
   from step 5 on.
+- Five body pieces (owner, 2026-12-18; `docs/superpowers/specs/2026-12-18-motorcycle-five-body-pieces-design.md`): the
+  plates are joined by 5 connecting pieces — rear and front upright outside the wheels, bottom, seat and handlebar flat
+  (`mdf-side` slots `slot-rear`, `slot-front`, `slot-floor`, `slot-seat`, `slot-handle`; `slot-1`, `slot-2`,
+  `slot-holder` removed). The outline gains a small front bumper (to x 14.1) so the front piece clears the front
+  wheel, and a slightly wider handlebar. New part `mdf-floor` (3 × 0.5 × 3, 「바닥 연결 조각」) carries the battery
+  holder underneath through new port types `holder-mount` → `holder-seat` (rigid); the holder no longer tabs into the
+  plates. Catalog 0.9.0, lesson 0.1.10 (step 11; step 10's text: the holder goes on the bottom piece). 15 parts.

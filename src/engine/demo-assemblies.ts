@@ -10,11 +10,12 @@ type Pose = { readonly position: readonly [number, number, number]; readonly rot
 const ORIGIN = { position: [0, 0, 0], rotation: [0, 0, 0, 1] } as const;
 
 const add = (instanceId: string, partId: string, pose: Pose = ORIGIN): EngineCommand => ({ type: 'addPart', instanceId, partId, pose });
-const link = (m: string, mp: string, f: string, fp: string, axialOffset?: number): EngineCommand => ({
+const link = (m: string, mp: string, f: string, fp: string, axialOffset?: number, orient?: 1): EngineCommand => ({
   type: 'connect',
   male: { instance: m, port: mp },
   female: { instance: f, port: fp },
   ...(axialOffset !== undefined ? { axialOffset } : {}),
+  ...(orient !== undefined ? { orient } : {}),
 });
 
 /**
@@ -24,12 +25,14 @@ const link = (m: string, mp: string, f: string, fp: string, axialOffset?: number
  * Front: along `axle-5` (0 = its outer end) stopper 0–0.5 · side A 0.5–1 · wheel 1.5–3.5 · side B 4–4.5 · stopper 4.5–5.
  * Rear (source video 3:47–4:02, no axle): the motor mounts in side A's motor hole from outside and its shaft carries
  * the ring rear wheel 1 U in, i.e. at the same place the front wheel sits on its axle.
- * Side B, the cross pieces' and the battery holder's second tabs close loops on ports that are already aligned.
+ * Body (owner, 2026-12-18; docs/superpowers/specs/2026-12-18-motorcycle-five-body-pieces-design.md): five pieces join
+ * the plates — rear and front upright (`orient` 1) outside the wheels, bottom (`mdf-floor`), seat and handlebar flat.
+ * The battery holder hangs under the bottom piece. Side B and each piece's second tab close loops on aligned ports.
  */
 function toyMotorcycle(): EngineCommand[] {
-  const cross = (id: string, slot: string): EngineCommand[] => [
-    add(id, 'mdf-cross'),
-    link(id, 'tab-a', 'side-a', slot),
+  const piece = (id: string, slot: string, partId = 'mdf-cross', orient?: 1): EngineCommand[] => [
+    add(id, partId),
+    link(id, 'tab-a', 'side-a', slot, undefined, orient),
     link(id, 'tab-b', 'side-b', slot),
   ];
   return [
@@ -41,18 +44,20 @@ function toyMotorcycle(): EngineCommand[] {
     link('axle-front', 'shaft', 'wheel-front', 'hub', 1.5),
     add('side-b', 'mdf-side'),
     link('axle-front', 'shaft', 'side-b', 'axle-front', 4),
-    ...cross('cross-rear', 'slot-1'),
-    ...cross('cross-front', 'slot-2'),
+    ...piece('cross-rear', 'slot-rear', 'mdf-cross', 1),
+    ...piece('cross-front', 'slot-front', 'mdf-cross', 1),
+    ...piece('cross-floor', 'slot-floor', 'mdf-floor'),
+    ...piece('cross-seat', 'slot-seat'),
+    ...piece('cross-handle', 'slot-handle'),
     add('stop-front-a', 'bushing'),
     link('axle-front', 'shaft', 'stop-front-a', 'hub', 0),
     add('stop-front-b', 'bushing'),
     link('axle-front', 'shaft', 'stop-front-b', 'hub', 4.5),
-    // Switch in side A's switch hole (rocker outside); battery holder tabbed into both plates, low between the wheels.
+    // Switch in side A's switch hole (rocker outside); battery holder under the bottom piece, low between the wheels.
     add('switch', 'switch-m'),
     link('switch', 'mount', 'side-a', 'switch-hole', 0),
     add('holder', 'battery-holder'),
-    link('holder', 'tab-a', 'side-a', 'slot-holder'),
-    link('holder', 'tab-b', 'side-b', 'slot-holder'),
+    link('holder', 'mount', 'cross-floor', 'holder-seat'),
     add('motor', 'motor-m'),
     link('motor', 'mount', 'side-a', 'motor-hole', 0),
     add('wheel-rear', 'mdf-wheel-rear'), // the rear wheel joins the motor (ring face)
