@@ -15,6 +15,12 @@ const WEBTOON_IDS = [
   'cooking/fried-egg-01',
   'cooking/mini-pizza-01',
   'cooking/egg-soup-01',
+  'cooking/carrot-egg-01',
+  'cooking/enoki-jeon-01',
+  'cooking/squid-strips-01',
+  'cooking/spinach-namul-01',
+  'cooking/quail-eggs-01',
+  'cooking/dakbokkeumtang-01',
 ];
 
 describe('parseHubFocus', () => {
