@@ -49,7 +49,7 @@ export function ObserveStepView({ step }: { step: ObserveStep }) {
           </ul>
         </Section>
       )}
-      {step.media && step.media.length > 0 && (
+      {step.media && step.media.length > 0 && !stepCookingModel(step) && (
         <Section title="참고 조리 사진">
           <div className={step.media.length === 1 ? 'max-w-md' : step.media.length === 3 ? 'grid grid-cols-1 gap-3 sm:grid-cols-3' : 'grid grid-cols-1 gap-3 sm:grid-cols-2'}>
             {step.media.map((m) => (

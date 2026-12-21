@@ -26,6 +26,7 @@ import { getLessonRuntime } from './lesson-runtime';
 import { usePlayback } from './playback-store';
 import { SpecimenHost } from './SpecimenHost';
 import { CookingHost } from './CookingHost';
+import { CookingPhotoRail } from './CookingPhotoRail';
 import { stepCookingModel, stepSpecimen } from './hotspots';
 import { HotspotDetail, HotspotList } from './steps/HotspotPanel';
 import { ResumeBanner } from './ResumeBanner';
@@ -321,8 +322,9 @@ function PlayerView() {
 }
 
 function SidePanel({ controls, progress }: { controls: PlayerControls; progress: Progress | null }) {
-  const { step } = usePlayer();
+  const { step, band } = usePlayer();
   const tx = useText();
+  const cookingPhotos = stepCookingModel(step) && step.media && step.media.length > 0 ? step.media : null;
   const collapsed = usePrefsStore((s) => s.panelCollapsed);
   const tab = usePlayerUi((s) => s.tab);
   const setUi = usePlayerUi((s) => s.set);
@@ -373,7 +375,12 @@ function SidePanel({ controls, progress }: { controls: PlayerControls; progress:
             {step.kind === 'experiment' && <RecordTable />}
           </>
         )}
-        {active === 'hints' && <HintList revealed={controls.hintsRevealed} onReveal={locked ? undefined : controls.hint} />}
+        {active === 'hints' && (
+          <>
+            <HintList revealed={controls.hintsRevealed} onReveal={locked ? undefined : controls.hint} />
+            {cookingPhotos && <CookingPhotoRail media={cookingPhotos} band={band} embedded />}
+          </>
+        )}
         {active === 'teacher' && <TeacherNotesList />}
       </div>
     </aside>
@@ -449,8 +456,9 @@ function PromptCaption() {
 }
 
 function PresentationLayout({ controls, workspace, locked, progress }: { controls: PlayerControls; workspace: ReactNode; locked: boolean; progress: Progress | null }) {
-  const { step, steps, stepIndex } = usePlayer();
+  const { step, steps, stepIndex, band } = usePlayer();
   const tx = useText();
+  const cookingPhotos = stepCookingModel(step) && step.media && step.media.length > 0 ? step.media : null;
   const [dock, setDock] = useState(true);
   const timer = useRef<number | undefined>(undefined);
   const wake = () => {
@@ -492,6 +500,13 @@ function PresentationLayout({ controls, workspace, locked, progress }: { control
         <div className="animate-slide-in-right pointer-events-auto absolute top-24 right-4 z-10 max-h-[calc(100dvh-20rem)] w-[min(36rem,40vw)] overflow-auto rounded-card border-2 border-border-strong bg-surface p-5 shadow-2xl" data-testid="hint-card">
           <HintList revealed={controls.hintsRevealed} onReveal={locked ? undefined : controls.hint} />
         </div>
+      )}
+      {cookingPhotos && controls.hintsRevealed === 0 && (
+        <CookingPhotoRail
+          media={cookingPhotos}
+          band={band}
+          className="pointer-events-auto absolute top-24 right-4 z-10 max-h-[calc(100dvh-18rem)] w-64 rounded-card border-2 border-border-strong bg-surface/95 shadow-2xl xl:w-76"
+        />
       )}
       {/* Specimen hotspots: the DOM list on the left (every label revealable, even off-screen anchors). */}
       {workspace && controls.hasHotspots && (
