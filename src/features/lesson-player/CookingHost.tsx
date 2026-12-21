@@ -1,7 +1,7 @@
 import { Check, Droplets, Flame, RotateCcw, Scissors, Snowflake, Sparkles, Timer, Utensils } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import type { MediaRef } from '@/contracts';
-import { CookingWorkspace, parseCookingSrc, type EggSoupAction, type EggSoupState, type MiniPizzaState } from '@/scene';
+import { CookingWorkspace, parseCookingSrc, type EggSoupAction, type EggSoupState, type KoreanDishState, type MiniPizzaState } from '@/scene';
 import { Badge, Button, Spinner, cn, t } from '@/ui';
 import { ErrorBoundary } from '../shared/ErrorBoundary';
 import { Media } from '../shared/Media';
@@ -35,6 +35,112 @@ const INITIAL_SOUP: EggSoupState = {
   saltAdded: false,
 };
 
+const INITIAL_KOREAN: KoreanDishState = { step: 0, heatOn: false, progress: 0 };
+
+interface DishStepSpec {
+  readonly label: string;
+  readonly sfx: 'chop' | 'spread' | 'place' | 'sprinkle' | 'bakeDone' | 'cool';
+}
+
+const KOREAN_STEPS: Readonly<Record<string, { readonly steps: readonly DishStepSpec[]; readonly doneText: string }>> = {
+  'carrot-egg:prep': {
+    steps: [
+      { label: '1. 당근 가늘게 채 썰기', sfx: 'chop' },
+      { label: '2. 달걀 3개·소금 1/6t 곱게 풀기', sfx: 'spread' },
+    ],
+    doneText: '당근 채 썰기와 달걀 풀기 완료',
+  },
+  'carrot-egg:cook': {
+    steps: [
+      { label: '1. 식용유 1T에 당근 2분 볶기', sfx: 'spread' },
+      { label: '2. 소금 1/6t 간해 한쪽으로 모으기', sfx: 'place' },
+      { label: '3. 달걀물 붓고 저어 몽글하게 익히기', sfx: 'place' },
+      { label: '4. 불 끄고 참기름 1t·통깨 뿌리기', sfx: 'bakeDone' },
+    ],
+    doneText: '부드러운 당근 달걀볶음 완성',
+  },
+  'enoki-jeon:prep': {
+    steps: [
+      { label: '1. 팽이버섯 밑동 자르고 3cm 썰기', sfx: 'chop' },
+      { label: '2. 당근·쪽파 잘게 다지기', sfx: 'chop' },
+      { label: '3. 달걀·부침가루 3T·소금 반죽 버무리기', sfx: 'spread' },
+    ],
+    doneText: '팽이버섯전 반죽 준비 완료',
+  },
+  'enoki-jeon:cook': {
+    steps: [
+      { label: '1. 식용유 2T 팬에 한 숟갈씩 얇게 펴기', sfx: 'place' },
+      { label: '2. 중불 앞면 2분 노릇하게 굽기', sfx: 'spread' },
+      { label: '3. 3D 뒤집기로 뒷면 2분 굽기', sfx: 'place' },
+      { label: '4. 초간장(간장 1T·식초 1T) 곁들이기', sfx: 'bakeDone' },
+    ],
+    doneText: '노릇노릇 팽이버섯전 완성',
+  },
+  'squid-strips:prep': {
+    steps: [
+      { label: '1. 진미채 가위로 먹기 좋게 자르기', sfx: 'chop' },
+      { label: '2. 미지근한 물 살짝 헹궈 물기 꼭 짜기', sfx: 'cool' },
+    ],
+    doneText: '부드러운 진미채 손질 완료',
+  },
+  'squid-strips:mix': {
+    steps: [
+      { label: '1. 마요네즈 1T 먼저 조물조물 버무리기', sfx: 'spread' },
+      { label: '2. 불 없이 섞은 양념장 넣고 버무리기', sfx: 'place' },
+      { label: '3. 참기름 1/2T·통깨 뿌려 마무리', sfx: 'bakeDone' },
+    ],
+    doneText: '촉촉한 진미채 무침 완성',
+  },
+  'spinach-namul:blanch': {
+    steps: [
+      { label: '1. 뿌리 다듬어 흐르는 물에 씻기', sfx: 'cool' },
+      { label: '2. 소금 1t 끓는 물에 30초 데치기', sfx: 'spread' },
+      { label: '3. 찬물(얼음물)에 헹궈 식히기', sfx: 'cool' },
+    ],
+    doneText: '초록빛 유지! 30초 데치기와 냉각 완료',
+  },
+  'spinach-namul:mix': {
+    steps: [
+      { label: '1. 물기 꼭 짜고 먹기 좋게 썰기', sfx: 'chop' },
+      { label: '2. 국간장·다진마늘·참기름 무치기', sfx: 'spread' },
+      { label: '3. 통깨 1t 뿌려 담기', sfx: 'bakeDone' },
+    ],
+    doneText: '향긋한 시금치나물 완성',
+  },
+  'quail-eggs:prep': {
+    steps: [
+      { label: '1. 소금 1t 끓는 물에 메추리알 8분 삶기', sfx: 'spread' },
+      { label: '2. 찬물에 식혀 껍질 벗기기', sfx: 'cool' },
+      { label: '3. 꽈리고추 꼭지 떼고 썰기', sfx: 'chop' },
+    ],
+    doneText: '메추리알 껍질 벗기기와 꽈리고추 손질 완료',
+  },
+  'quail-eggs:braise': {
+    steps: [
+      { label: '1. 물 150mL·간장 3T·맛술 1T 끓이기', sfx: 'spread' },
+      { label: '2. 메추리알 넣고 중불 8분 졸이기', sfx: 'place' },
+      { label: '3. 꽈리고추·올리고당 1T 넣고 2분 + 통깨', sfx: 'bakeDone' },
+    ],
+    doneText: '윤기 좌르르 메추리알 조림 완성',
+  },
+  'dakbokkeumtang:prep': {
+    steps: [
+      { label: '1. 닭 끓는 물 3분 데쳐 찬물 헹구기', sfx: 'cool' },
+      { label: '2. 감자·당근·양파 큼직하게, 파·고추 썰기', sfx: 'chop' },
+      { label: '3. 양념장 재료 모두 섞기', sfx: 'spread' },
+    ],
+    doneText: '닭볶음탕 재료와 양념장 준비 완료',
+  },
+  'dakbokkeumtang:braise': {
+    steps: [
+      { label: '1. 닭·감자·당근·양념장·물 500mL 15분 끓이기', sfx: 'place' },
+      { label: '2. 양파 넣고 10분 더 졸이기', sfx: 'spread' },
+      { label: '3. 대파·청양고추 넣고 3분 더 끓여 완성', sfx: 'bakeDone' },
+    ],
+    doneText: '얼큰하고 깊은 닭볶음탕 완성',
+  },
+};
+
 /**
  * Interactive 3D cooking host for `cooking:<dish>?stage=...` observe steps.
  * Supports `mini-pizza` (slice, layer, bake/cool) and `egg-soup` (slice/whisk, sauté/boil, pour/20s wait).
@@ -50,6 +156,7 @@ export function CookingHost({ model, className }: { model: MediaRef; className?:
   const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable' | 'contextLost'>('loading');
   const [pizza, setPizza] = useState<MiniPizzaState>(INITIAL_PIZZA);
   const [soup, setSoup] = useState<EggSoupState>(INITIAL_SOUP);
+  const [korean, setKorean] = useState<KoreanDishState>(INITIAL_KOREAN);
 
   // Mini-pizza bake & cool progression.
   useEffect(() => {
@@ -197,6 +304,7 @@ export function CookingHost({ model, className }: { model: MediaRef; className?:
     if (locked) return;
     if (spec.dish === 'mini-pizza') setPizza(INITIAL_PIZZA);
     else if (spec.dish === 'egg-soup') setSoup(INITIAL_SOUP);
+    else setKorean(INITIAL_KOREAN);
   };
 
   if (spec.dish === 'unknown' || status === 'unavailable') {
@@ -235,12 +343,26 @@ export function CookingHost({ model, className }: { model: MediaRef; className?:
               onContextRestored={() => setStatus('ready')}
               className="absolute inset-0"
             />
-          ) : (
+          ) : spec.dish === 'egg-soup' ? (
             <CookingWorkspace
               dish="egg-soup"
               stage={spec.stage}
               state={soup}
               onAction={onSoupAction}
+              quality={quality}
+              contrast={highContrast ? 'high' : 'normal'}
+              reducedMotion={reducedMotion}
+              onReady={() => setStatus('ready')}
+              onWebglUnavailable={() => setStatus('unavailable')}
+              onContextLost={() => setStatus('contextLost')}
+              onContextRestored={() => setStatus('ready')}
+              className="absolute inset-0"
+            />
+          ) : (
+            <CookingWorkspace
+              dish={spec.dish}
+              stage={spec.stage}
+              state={korean}
               quality={quality}
               contrast={highContrast ? 'high' : 'normal'}
               reducedMotion={reducedMotion}
@@ -379,6 +501,37 @@ export function CookingHost({ model, className }: { model: MediaRef; className?:
               </Badge>
             </>
           )}
+
+          {spec.dish !== 'mini-pizza' && spec.dish !== 'egg-soup' && (() => {
+            const cfg = KOREAN_STEPS[`${spec.dish}:${spec.stage}`];
+            if (!cfg) return null;
+            return (
+              <>
+                {cfg.steps.map((st, idx) => {
+                  const n = idx + 1;
+                  const done = korean.step >= n;
+                  const next = korean.step === idx;
+                  return (
+                    <Button
+                      key={st.label}
+                      size={btnSize}
+                      variant={next ? 'primary' : 'secondary'}
+                      disabled={locked || !next}
+                      icon={done ? <Check aria-hidden className="size-5" /> : <Utensils aria-hidden className="size-5" />}
+                      onClick={() => {
+                        if (locked || !next) return;
+                        playCookingSfx(st.sfx, soundOn);
+                        setKorean({ step: n, heatOn: n > 0, progress: n / cfg.steps.length });
+                      }}
+                    >
+                      {st.label}
+                    </Button>
+                  );
+                })}
+                {korean.step >= cfg.steps.length && <Badge tone="success">{cfg.doneText}</Badge>}
+              </>
+            );
+          })()}
 
           <Button size={btnSize} variant="ghost" disabled={locked} icon={<RotateCcw aria-hidden className="size-5" />} onClick={reset}>
             처음부터

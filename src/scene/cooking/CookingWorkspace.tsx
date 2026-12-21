@@ -7,8 +7,9 @@ import { qualityProfile, type ResolvedQuality } from '../quality';
 import { QualityGovernor } from '../QualityGovernor';
 import { hasWebGL } from '../webgl';
 import { WorkspaceScene } from '../WorkspaceScene';
-import type { EggSoupStage, MiniPizzaStage } from './cooking-src';
+import type { EggSoupStage, KoreanDishId, KoreanDishStage, MiniPizzaStage } from './cooking-src';
 import { EggSoupScene, type EggSoupAction, type EggSoupState } from './EggSoupScene';
+import { KoreanDishesScene, type KoreanDishState } from './KoreanDishesScene';
 
 export interface MiniPizzaState {
   /** Prep stage: whole → sliced */
@@ -41,6 +42,11 @@ export type CookingWorkspaceProps = (
       readonly stage: EggSoupStage;
       readonly state: EggSoupState;
       readonly onAction?: (action: EggSoupAction) => void;
+    }
+  | {
+      readonly dish: KoreanDishId;
+      readonly stage: KoreanDishStage;
+      readonly state: KoreanDishState;
     }
 ) & {
   readonly quality?: 'auto' | 'low' | 'high';
@@ -983,8 +989,10 @@ export default function CookingWorkspace(props: CookingWorkspaceProps) {
           ) : (
             <PizzaTrayScene stage={props.stage} state={props.state} onAction={props.onAction} reducedMotion={reducedMotion} />
           )
-        ) : (
+        ) : props.dish === 'egg-soup' ? (
           <EggSoupScene stage={props.stage} state={props.state} onAction={props.onAction} reducedMotion={reducedMotion} />
+        ) : (
+          <KoreanDishesScene dish={props.dish} stage={props.stage} state={props.state} reducedMotion={reducedMotion} />
         )}
       </Canvas>
     </div>

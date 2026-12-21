@@ -15,9 +15,10 @@ export const SpecimenWorkspace = lazy(() => import('./specimen/SpecimenWorkspace
 export type { SpecimenApi, SpecimenEvent, SpecimenWorkspaceProps } from './specimen/types';
 /** Interactive 3D cooking workspace (prep, assemble, bake/cool). Lazy chunk. */
 export const CookingWorkspace = lazy(() => import('./cooking/CookingWorkspace'));
-export type { CookingWorkspaceProps, MiniPizzaState } from './cooking/CookingWorkspace';
+export type { CookingWorkspaceProps, MiniPizzaAction, MiniPizzaState } from './cooking/CookingWorkspace';
 export type { EggSoupAction, EggSoupState } from './cooking/EggSoupScene';
-export { parseCookingSrc, type CookingSceneSpec, type EggSoupStage, type MiniPizzaStage } from './cooking/cooking-src';
+export type { KoreanDishState } from './cooking/KoreanDishesScene';
+export { parseCookingSrc, type CookingSceneSpec, type EggSoupStage, type KoreanDishId, type KoreanDishStage, type MiniPizzaStage } from './cooking/cooking-src';
 export { WorkspaceProvider } from './WorkspaceProvider';
 export { useWorkspaceApi } from './workspace-context';
 export { useAnchorScreenPosition } from './use-anchor-screen-position';
