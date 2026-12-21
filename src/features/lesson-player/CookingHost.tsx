@@ -9,6 +9,7 @@ import { usePrefsStore } from '../shared/prefs-store';
 import { useReducedMotion } from '../shared/use-document-prefs';
 import { usePlayer } from './player-context';
 import { useSessionStore } from './session-store';
+import { playCookingSfx } from './cooking-sfx';
 
 const INITIAL_STATE: MiniPizzaState = {
   tomatoSliced: false,
@@ -29,6 +30,7 @@ const INITIAL_STATE: MiniPizzaState = {
 export function CookingHost({ model, className }: { model: MediaRef; className?: string }) {
   const quality = usePrefsStore((s) => s.quality);
   const highContrast = usePrefsStore((s) => s.highContrast);
+  const soundOn = usePrefsStore((s) => s.sound);
   const reducedMotion = useReducedMotion();
   const { presenting } = usePlayer();
   const locked = useSessionStore((s) => s.locked);
@@ -55,7 +57,11 @@ export function CookingHost({ model, className }: { model: MediaRef; className?:
       setState((s) => {
         if (s.heatPhase === 'baking') {
           const next = Math.min(1, s.heatProgress + 0.06);
-          return next >= 1 ? { ...s, heatPhase: 'baked', heatProgress: 1, coolProgress: 0 } : { ...s, heatProgress: next };
+          if (next >= 1) {
+            playCookingSfx('bakeDone', soundOn);
+            return { ...s, heatPhase: 'baked', heatProgress: 1, coolProgress: 0 };
+          }
+          return { ...s, heatProgress: next };
         }
         if (s.heatPhase === 'cooling') {
           const nextCool = Math.min(1, s.coolProgress + 0.06);
@@ -66,11 +72,15 @@ export function CookingHost({ model, className }: { model: MediaRef; className?:
       });
     }, 80);
     return () => window.clearInterval(id);
-  }, [state.heatPhase, reducedMotion]);
+  }, [state.heatPhase, reducedMotion, soundOn]);
 
   const onAction = useCallback(
     (action: 'slice-tomato' | 'slice-pepper' | 'add-sauce' | 'add-tomato' | 'add-pepper' | 'add-cheese') => {
       if (locked) return;
+      if (action === 'slice-tomato' || action === 'slice-pepper') playCookingSfx('chop', soundOn);
+      else if (action === 'add-sauce') playCookingSfx('spread', soundOn);
+      else if (action === 'add-tomato' || action === 'add-pepper') playCookingSfx('place', soundOn);
+      else if (action === 'add-cheese') playCookingSfx('sprinkle', soundOn);
       setState((s) => {
         switch (action) {
           case 'slice-tomato':
@@ -88,7 +98,7 @@ export function CookingHost({ model, className }: { model: MediaRef; className?:
         }
       });
     },
-    [locked],
+    [locked, soundOn],
   );
 
   const startBake = () => {
@@ -97,6 +107,7 @@ export function CookingHost({ model, className }: { model: MediaRef; className?:
   };
   const startCool = () => {
     if (locked) return;
+    playCookingSfx('cool', soundOn);
     setState((s) => ({ ...s, heatPhase: 'cooling' }));
   };
   const reset = () => {
