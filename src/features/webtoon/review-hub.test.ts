@@ -14,6 +14,7 @@ const WEBTOON_IDS = [
   'insect/insect-body-01',
   'cooking/fried-egg-01',
   'cooking/mini-pizza-01',
+  'cooking/egg-soup-01',
 ];
 
 describe('parseHubFocus', () => {
