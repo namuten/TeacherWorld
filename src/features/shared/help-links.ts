@@ -28,6 +28,7 @@ export const DESIGNED_LESSON_SLUGS: ReadonlySet<string> = new Set([
   'fish-bird-01',
   'fried-egg-01',
   'mini-pizza-01',
+  'egg-soup-01',
   // drafts (Making lab)
   'rolling-car-01',
   'strong-bridge-01',

@@ -7,7 +7,8 @@ import { qualityProfile, type ResolvedQuality } from '../quality';
 import { QualityGovernor } from '../QualityGovernor';
 import { hasWebGL } from '../webgl';
 import { WorkspaceScene } from '../WorkspaceScene';
-import type { MiniPizzaStage } from './cooking-src';
+import type { EggSoupStage, MiniPizzaStage } from './cooking-src';
+import { EggSoupScene, type EggSoupAction, type EggSoupState } from './EggSoupScene';
 
 export interface MiniPizzaState {
   /** Prep stage: whole → sliced */
@@ -26,10 +27,22 @@ export interface MiniPizzaState {
   readonly coolProgress: number;
 }
 
-export interface CookingWorkspaceProps {
-  readonly stage: MiniPizzaStage;
-  readonly state: MiniPizzaState;
-  readonly onAction?: (action: 'slice-tomato' | 'slice-pepper' | 'add-sauce' | 'add-tomato' | 'add-pepper' | 'add-cheese') => void;
+export type MiniPizzaAction = 'slice-tomato' | 'slice-pepper' | 'add-sauce' | 'add-tomato' | 'add-pepper' | 'add-cheese';
+
+export type CookingWorkspaceProps = (
+  | {
+      readonly dish: 'mini-pizza';
+      readonly stage: MiniPizzaStage;
+      readonly state: MiniPizzaState;
+      readonly onAction?: (action: MiniPizzaAction) => void;
+    }
+  | {
+      readonly dish: 'egg-soup';
+      readonly stage: EggSoupStage;
+      readonly state: EggSoupState;
+      readonly onAction?: (action: EggSoupAction) => void;
+    }
+) & {
   readonly quality?: 'auto' | 'low' | 'high';
   readonly contrast?: 'normal' | 'high';
   readonly reducedMotion?: boolean;
@@ -38,7 +51,7 @@ export interface CookingWorkspaceProps {
   readonly onContextRestored?: () => void;
   readonly onReady?: () => void;
   readonly className?: string;
-}
+};
 
 const TOMATO_TARGETS: readonly [number, number][] = [
   [-0.85, -0.55],
@@ -116,7 +129,7 @@ const easeOutBack = (t: number) => {
 };
 
 /** Wooden cutting board + animated 3D knife chopping, burst particles & fanning slices. */
-function PrepScene({ state, onAction, reducedMotion }: { state: MiniPizzaState; onAction?: CookingWorkspaceProps['onAction']; reducedMotion: boolean }) {
+function PrepScene({ state, onAction, reducedMotion }: { state: MiniPizzaState; onAction?: (a: MiniPizzaAction) => void; reducedMotion: boolean }) {
   const boardRef = useRef<Group>(null);
   const knifeRef = useRef<Group>(null);
   const knifePitchRef = useRef<Group>(null);
@@ -451,7 +464,7 @@ function PizzaTrayScene({
 }: {
   stage: 'assemble' | 'bake';
   state: MiniPizzaState;
-  onAction?: CookingWorkspaceProps['onAction'];
+  onAction?: (a: MiniPizzaAction) => void;
   reducedMotion: boolean;
 }) {
   const crustMatRef = useRef<MeshStandardMaterial>(null);
@@ -900,19 +913,17 @@ function PizzaTrayScene({
  * and stage-specific 3D cooking animations (knife chopping, spoon spreading, parabolic toppings,
  * cheese sprinkling, oven baking & fan cooling).
  */
-export default function CookingWorkspace({
-  stage,
-  state,
-  onAction,
-  quality = 'auto',
-  contrast = 'normal',
-  reducedMotion = false,
-  onWebglUnavailable,
-  onContextLost,
-  onContextRestored,
-  onReady,
-  className,
-}: CookingWorkspaceProps) {
+export default function CookingWorkspace(props: CookingWorkspaceProps) {
+  const {
+    quality = 'auto',
+    contrast = 'normal',
+    reducedMotion = false,
+    onWebglUnavailable,
+    onContextLost,
+    onContextRestored,
+    onReady,
+    className,
+  } = props;
   const [webgl] = useState(() => hasWebGL());
   const controls = useRef<CameraControls>(null);
   const root = useRef<RootState | null>(null);
@@ -940,7 +951,7 @@ export default function CookingWorkspace({
 
   useEffect(() => {
     invalidate();
-  }, [stage, state, contrast, resolved, invalidate]);
+  }, [props.dish, props.stage, props.state, contrast, resolved, invalidate]);
 
   if (!webgl) return null;
 
@@ -966,10 +977,14 @@ export default function CookingWorkspace({
             }}
           />
         )}
-        {stage === 'prep' ? (
-          <PrepScene state={state} onAction={onAction} reducedMotion={reducedMotion} />
+        {props.dish === 'mini-pizza' ? (
+          props.stage === 'prep' ? (
+            <PrepScene state={props.state} onAction={props.onAction} reducedMotion={reducedMotion} />
+          ) : (
+            <PizzaTrayScene stage={props.stage} state={props.state} onAction={props.onAction} reducedMotion={reducedMotion} />
+          )
         ) : (
-          <PizzaTrayScene stage={stage} state={state} onAction={onAction} reducedMotion={reducedMotion} />
+          <EggSoupScene stage={props.stage} state={props.state} onAction={props.onAction} reducedMotion={reducedMotion} />
         )}
       </Canvas>
     </div>

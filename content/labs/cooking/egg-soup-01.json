@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "id": "cooking/egg-soup-01",
+  "labId": "cooking",
+  "version": "0.1.0",
+  "status": "published",
+  "updatedAt": "2026-12-21",
+  "review": {
+    "scienceReviewer": "SciencePlay Lab 콘텐츠 팀",
+    "reviewedAt": "2026-12-21",
+    "teacherPilot": false
+  },
+  "title": "대파 달걀국 만들기",
+  "keyQuestion": {
+    "g1-2": "달걀물을 붓고 왜 잠깐 기다릴까요?",
+    "g3-4": "끓는 국물에 달걀물을 붓고 왜 20초 뒤 저을까요?"
+  },
+  "summary": "3D 도마에서 대파를 송송 썰고 달걀을 푼 뒤, 참기름에 대파를 볶아 끓인 국물에 달걀물을 가늘게 부어 몽글몽글하게 익는 원리를 알아봐요.",
+  "gradeBands": [
+    "g1-2",
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "observe-prep": 12,
+        "observe-boil": 14,
+        "observe-pour": 15,
+        "explain": 7,
+        "quiz": 6
+      }
+    }
+  ],
+  "prerequisites": [
+    "cooking/fried-egg-01"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "대파 달걀국을 만드는 순서를 차례대로 말해요."
+    },
+    {
+      "id": "o2",
+      "text": "참기름에 대파를 먼저 볶으면 구수한 향이 살아나는 것을 알아요."
+    },
+    {
+      "id": "o3",
+      "text": {
+        "g1-2": "달걀물을 붓고 바로 저을 때와 잠깐 기다릴 때의 차이를 비교해요.",
+        "g3-4": "팔팔 끓는 국물에 달걀물을 붓고 20초 기다려야 몽글몽글하고 맑은 국이 되는 까닭을 설명해요."
+      }
+    },
+    {
+      "id": "o4",
+      "text": "칼을 쓸 때와 뜨거운 국물을 끓일 때 지켜야 할 안전 수칙을 실천해요."
+    }
+  ],
+  "concepts": [
+    "heat-food-change",
+    "aroma-oil-saute",
+    "boiling-and-coagulation"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "물질",
+      "alignment": "core",
+      "note": {
+        "ko": "열에 의한 물의 끓음과 달걀의 굳기 변화 관찰. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "따뜻한 국 요리 순서 익히기와 안전한 재료 손질. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-stir-egg-immediately",
+      "belief": {
+        "ko": "달걀물을 붓자마자 바로 세게 저어야 몽글몽글하고 맑은 달걀국이 된다."
+      },
+      "correction": {
+        "ko": "달걀물을 붓자마자 저으면 달걀이 굳기 전에 물에 흩어져 국물이 뿌옇게 흐려진다. 끓는 국물에서 약 20초 기다려 달걀이 먼저 몽글하게 굳은 뒤 살살 저어야 맑고 부드럽다."
+      }
+    },
+    {
+      "id": "mc-cold-water-egg",
+      "belief": {
+        "ko": "물이 끓기 전에 찬물에 달걀물을 넣어도 몽글몽글하게 잘 뭉친다."
+      },
+      "correction": {
+        "ko": "찬물에서는 달걀이 굳지 않고 물과 섞여 풀어져 버린다. 100°C로 팔팔 끓는 뜨거운 국물에 가늘게 부어야 열을 받아 곧바로 몽글하게 굳는다."
+      }
+    },
+    {
+      "id": "mc-season-before-egg",
+      "belief": {
+        "ko": "소금 간은 달걀을 넣기 전에 미리 다 끝내야 한다."
+      },
+      "correction": {
+        "ko": "국간장과 다진마늘로 기본 맛을 낸 뒤, 달걀을 넣어 익힌 다음 마지막에 소금으로 간을 맞추면 국물 양과 간을 정확히 맞출 수 있다."
+      }
+    }
+  ],
+  "kit": {
+    "buildUnit": "group",
+    "parts": [],
+    "extraMaterials": [
+      { "name": { "ko": "대파" }, "qty": "1대 (2인분 기준)" },
+      { "name": { "ko": "달걀" }, "qty": "2개" },
+      { "name": { "ko": "물" }, "qty": "600mL" },
+      { "name": { "ko": "참기름" }, "qty": "1작은술 (5mL)" },
+      { "name": { "ko": "국간장·다진마늘" }, "qty": "1큰술 · 1/2큰술" },
+      { "name": { "ko": "소금" }, "qty": "약간" },
+      { "name": { "ko": "도마, 안전칼, 그릇, 젓가락, 냄비, 국자" }, "qty": "각 1개" }
+    ]
+  },
+  "safety": [
+    { "ko": "대파를 썰 때는 손가락을 안으로 오므리고 도마 위에서 천천히 썰어요." },
+    { "ko": "냄비에 물을 끓일 때 올라오는 뜨거운 김에 얼굴과 손을 가까이 대지 않아요." },
+    { "ko": "불을 켜고 끄는 일과 뜨거운 냄비를 옮기는 일은 꼭 선생님이나 어른과 함께해요." }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "교실 조리 기구 없이도 3D 요리 화면에서 대파 썰기, 달걀 풀기, 대파 볶기·끓이기, 달걀물 붓기와 '바로 젓기 vs 20초 뒤 젓기' 비교를 모두 체험할 수 있습니다."
+      }
+    },
+    {
+      "kind": "safety",
+      "text": {
+        "ko": "달걀·참깨(참기름) 알레르기 학생을 사전에 확인합니다. 계량 기준 1T = 15mL, 1t = 5mL를 함께 안내하면 실생활 계량 감각을 기를 수 있습니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "구수한 대파 달걀국",
+      "durationMin": 4,
+      "hook": {
+        "g1-2": "따뜻한 달걀국 속 노란 달걀이 구름처럼 몽글몽글 떠 있던 것을 본 적 있나요?",
+        "g3-4": "같은 달걀과 물인데 어떤 달걀국은 맑고 몽글몽글하고, 어떤 국은 왜 뿌옇게 흐려질까요?"
+      },
+      "showKeyQuestion": true,
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "학교 급식이나 집에서 먹은 달걀국의 모습(맑은 국물과 부드러운 달걀꽃)을 떠올리게 하며 수업을 엽니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-prep",
+      "kind": "observe",
+      "title": "3D 대파 썰기와 달걀 풀기",
+      "durationMin": 8,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "egg-soup-prep",
+          "kind": "model",
+          "src": "cooking:egg-soup?stage=prep",
+          "alt": {
+            "ko": "3D 도마 위의 대파와 칼, 오른쪽 유리 그릇 속 달걀 2개와 젓가락. 대파를 송송 썰고 달걀을 곱게 풀 수 있어요."
+          }
+        }
+      },
+      "prompts": [
+        "화면의 대파를 눌러 송송 썰고, 그릇 속 달걀 2개를 젓가락으로 곱게 풀어 보세요.",
+        "달걀을 통째로 넣지 않고 그릇에 먼저 곱게 풀어 두는 까닭은 무엇일까요?"
+      ],
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "아래의 '대파 송송 썰기'와 '달걀 곱게 풀기' 버튼을 눌러 보세요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "달걀을 미리 곱게 풀어 두면 끓는 국물에 가늘게 부어 부드러운 달걀꽃을 만들기 쉬워요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "대파를 송송 썰면 향이 잘 우러나고 먹기 좋습니다. 달걀을 미리 곱게 풀면 국물에 가늘게 부었을 때 흰자와 노른자가 고르게 익어 부드럽습니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-boil",
+      "kind": "observe",
+      "title": "3D 대파 볶고 국물 끓이기",
+      "durationMin": 8,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "egg-soup-boil",
+          "kind": "model",
+          "src": "cooking:egg-soup?stage=boil",
+          "alt": {
+            "ko": "가스레인지 위의 3D 스테인리스 냄비. 참기름에 대파를 볶고 물 600mL를 부어 팔팔 끓인 뒤 국간장과 다진마늘을 넣을 수 있어요."
+          }
+        }
+      },
+      "prompts": [
+        "1번 대파 볶기, 2번 물 600mL 끓이기, 3번 국간장·다진마늘 넣기를 순서대로 눌러 보세요.",
+        "물을 바로 붓지 않고 참기름 1작은술에 대파를 먼저 1분 볶는 까닭은 무엇일까요?"
+      ],
+      "prediction": {
+        "question": "달걀물을 넣으려면 국물이 어느 상태일 때가 가장 알맞을까요?",
+        "choices": [
+          { "id": "boiling-hot", "text": "100°C로 팔팔 끓고 있을 때 가늘게 부어요." },
+          { "id": "cold-water", "text": "불을 켜기 전 찬물에 먼저 넣어 섞어요." }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "참기름에 대파를 볶으면 대파의 고소한 향이 기름에 잘 배어 나와요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "물이 100°C까지 팔팔 끓은 뒤에 국간장 1큰술과 다진마늘 1/2큰술을 넣어요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "misconception",
+          "misconceptionId": "mc-cold-water-egg",
+          "text": {
+            "ko": "찬물에 달걀물을 넣으면 굳지 않고 풀어진다는 점을 짚어 주고, 팔팔 끓는 국물의 열이 달걀을 즉시 굳힌다는 점을 예고합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-pour",
+      "kind": "observe",
+      "title": "3D 달걀물 붓고 20초 기다리기",
+      "durationMin": 9,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "egg-soup-pour",
+          "kind": "model",
+          "src": "cooking:egg-soup?stage=pour",
+          "alt": {
+            "ko": "팔팔 끓는 3D 국물 냄비. 달걀물을 가늘게 부은 뒤 바로 저어 보기와 20초 뒤 살살 젓기를 비교하고 소금 간을 맞출 수 있어요."
+          }
+        }
+      },
+      "prompts": [
+        "'1. 달걀물 가늘게 붓기'를 누른 뒤, '바로 저어 보기'와 '20초 뒤 살살 젓기'의 국물 모습을 비교해 보세요.",
+        "소금 간은 왜 달걀을 다 익힌 뒤 마지막에 맞출까요?"
+      ],
+      "prediction": {
+        "question": "끓는 국물에 달걀물을 붓자마자 바로 세게 저으면 국물이 어떻게 될까요?",
+        "choices": [
+          { "id": "cloudy", "text": "달걀이 굳기 전에 흩어져 국물이 뿌옇게 흐려져요." },
+          { "id": "clear-fluffy", "text": "국물이 더 맑아지고 덩어리가 커져요." }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "'처음부터' 버튼을 눌러 '바로 저어 보기'와 '20초 뒤 살살 젓기'를 둘 다 실험해 보세요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "20초 동안 기다리면 뜨거운 국물 속에서 달걀이 먼저 몽글몽글하게 굳어요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "바로 저으면 달걀이 굳기 전에 퍼져 국물이 탁해집니다. 20초 기다린 뒤 살살 저으면 맑은 국물에 몽글몽글한 달걀꽃이 완성됩니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "misconceptionId": "mc-stir-egg-immediately",
+          "text": {
+            "ko": "3D 화면에서 '바로 저어 보기'를 먼저 보여 준 뒤 '처음부터'로 되돌려 '20초 뒤 살살 젓기'와 나란히 비교하면 아이들이 차이를 한눈에 이해합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "대파 달걀국 속 과학 정리하기",
+      "durationMin": 5,
+      "body": [
+        "대파 달걀국은 대파 썰기와 달걀 풀기, 참기름에 대파 볶기, 물 600mL 끓이기, 국간장·다진마늘 넣기, 달걀물 붓고 20초 뒤 젓기, 소금 간 맞추기 순서로 만들어요.",
+        "참기름에 대파를 먼저 1분 볶으면 대파의 향 성분이 기름에 배어 나와 국물이 훨씬 구수해져요.",
+        {
+          "g1-2": "팔팔 끓는 뜨거운 국물에 달걀물을 가늘게 붓고 20초 기다리면 달걀이 몽글몽글하게 굳어요.",
+          "g3-4": "100°C로 팔팔 끓는 국물에 달걀물을 가늘게 붓고 20초 기다리면 열을 받아 달걀이 먼저 몽글하게 굳기 때문에 국물이 맑아요."
+        },
+        "붓자마자 저으면 달걀이 굳기 전에 흩어져 국물이 뿌옇게 흐려지고, 소금 간은 달걀이 다 익은 뒤 마지막에 맞추면 딱 알맞아요."
+      ],
+      "keyTerms": [
+        {
+          "term": { "ko": "대파 기름" },
+          "definition": "참기름에 대파를 먼저 볶아 대파의 구수한 향을 기름에 우려낸 것이에요."
+        },
+        {
+          "term": { "ko": "달걀 굳기" },
+          "definition": {
+            "g1-2": "흐르는 달걀물이 뜨거운 국물의 열을 받아 몽글몽글하게 뭉쳐 굳는 것이에요.",
+            "g3-4": "액체 상태의 달걀물이 팔팔 끓는 국물의 열을 받아 몽글몽글한 고체 덩어리로 굳는 변화예요."
+          }
+        }
+      ],
+      "misconceptionIds": [
+        "mc-stir-egg-immediately",
+        "mc-cold-water-egg",
+        "mc-season-before-egg"
+      ],
+      "realWorld": [
+        { "text": "라면이나 떡국에 달걀을 넣을 때도 젓지 않고 잠깐 기다리면 국물이 맑고 깔끔해요." },
+        { "text": "볶음밥을 만들 때 파를 기름에 먼저 볶는 것도 같은 파 기름 원리예요." }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "differentiation",
+          "text": {
+            "ko": "1편 달걀 프라이(팬의 열로 굳음)와 3편 대파 달걀국(끓는 국물의 열로 굳음)을 연결해, 열을 주는 방식은 달라도 달걀이 열로 굳는 원리는 같음을 짚어 줍니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 문제",
+      "durationMin": 4,
+      "revealMode": "teacher",
+      "shortSessionItemIds": ["q1", "q2", "q3"],
+      "items": [
+        {
+          "id": "q1",
+          "type": "ordering",
+          "prompt": "대파 달걀국을 만드는 알맞은 순서대로 놓아 보세요.",
+          "items": [
+            { "id": "step-egg", "text": "끓는 국물에 달걀물을 가늘게 붓고 20초 뒤 젓기" },
+            { "id": "step-prep", "text": "대파 송송 썰고 달걀 곱게 풀기" },
+            { "id": "step-boil", "text": "물 600mL 붓고 끓여 국간장·다진마늘 넣기" },
+            { "id": "step-saute", "text": "참기름에 대파를 1분 볶기" }
+          ],
+          "answer": ["step-prep", "step-saute", "step-boil", "step-egg"],
+          "feedback": {
+            "correct": "맞아요! 손질, 대파 볶기, 국물 끓여 양념하기, 달걀물 붓고 20초 뒤 젓기 순서예요.",
+            "incorrect": "다시 생각해 봐요. 물을 붓기 전에 대파 향을 어떻게 냈는지 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "trueFalse",
+          "prompt": "달걀물을 붓자마자 바로 세게 저어야 국물이 맑고 몽글몽글해져요.",
+          "answer": false,
+          "misconceptionId": "mc-stir-egg-immediately",
+          "feedback": {
+            "correct": "맞아요! 바로 저으면 국물이 뿌옇게 흐려져요. 20초 기다렸다가 살살 저어야 해요.",
+            "incorrect": "다시 생각해 봐요. 3D 냄비에서 '바로 저어 보기'를 눌렀을 때 국물 색이 어떻게 변했나요?"
+          },
+          "explanation": "약 20초 기다려 달걀이 뜨거운 국물에서 먼저 굳은 뒤 저어야 맑고 몽글몽글해요."
+        },
+        {
+          "id": "q3",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "달걀물이 몽글몽글하게 잘 굳으려면 언제 국물에 부어야 할까요?",
+          "choices": [
+            { "id": "c-boiling", "text": "국물이 팔팔 끓고 있을 때 가늘게 부어요." },
+            { "id": "c-cold", "text": "불을 켜기 전 찬물에 먼저 부어요." },
+            { "id": "c-after-cool", "text": "국을 식혀서 미지근해졌을 때 부어요." }
+          ],
+          "answer": ["c-boiling"],
+          "misconceptionId": "mc-cold-water-egg",
+          "feedback": {
+            "correct": "맞아요! 팔팔 끓는 뜨거운 국물에 부어야 달걀이 곧바로 몽글하게 굳어요.",
+            "incorrect": "다시 생각해 봐요. 찬물이나 미지근한 물에서는 달걀이 어떻게 될까요?"
+          }
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "대파 달걀국에서 소금 간은 언제 맞추는 것이 가장 좋을까요?",
+          "choices": [
+            { "id": "c-last", "text": "달걀을 넣어 익힌 뒤 마지막에 맞춰요." },
+            { "id": "c-before-water", "text": "물을 붓기도 전에 빈 냄비에 다 넣어요." },
+            { "id": "c-never", "text": "간은 한 번도 보지 않고 끝내요." }
+          ],
+          "answer": ["c-last"],
+          "misconceptionId": "mc-season-before-egg",
+          "feedback": {
+            "correct": "맞아요! 국간장으로 기본 맛을 낸 뒤 달걀을 넣고 마지막에 소금으로 간을 맞춰요.",
+            "incorrect": "다시 생각해 봐요. 레시피 마지막 단계에서 소금을 언제 넣었는지 떠올려 봐요."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 배운 내용 정리",
+      "durationMin": 2,
+      "takeaways": [
+        "참기름에 대파를 먼저 1분 볶으면 구수한 향이 국물에 잘 배어 나와요.",
+        "팔팔 끓는 국물에 달걀물을 가늘게 붓고 20초 기다렸다 저어야 맑고 몽글몽글해요.",
+        "소금 간은 달걀을 넣은 뒤 마지막에 맞추면 딱 알맞아요."
+      ],
+      "reflection": "라면이나 떡국에 달걀을 풀 때 오늘 배운 20초 기다리기를 어떻게 써먹을 수 있을까요?",
+      "homeConnection": "집에서 어른과 함께 달걀국이나 라면을 끓일 때 달걀물을 붓고 20초를 세어 관찰해 봐요."
+    }
+  ]
+}
