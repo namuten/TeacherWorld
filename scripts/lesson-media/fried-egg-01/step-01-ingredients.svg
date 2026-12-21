@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <style>
+    text { font-family: 'Pretendard', 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 700; fill: #252a33; }
+    .title { font-size: 54px; }
+    .lbl { font-size: 46px; }
+    .sub { font-size: 32px; fill: #4a5261; font-weight: 600; }
+    .card { fill: #ffffff; stroke: #d8dde5; stroke-width: 5; }
+    .outline { stroke: #2b2f36; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+  </style>
+  <rect width="1600" height="900" fill="#faf6f0"/>
+  <text class="title" x="80" y="102">달걀 프라이 재료와 도구</text>
+
+  <!-- Card 1: Egg -->
+  <g transform="translate(80, 155)">
+    <rect class="card" width="268" height="640" rx="28"/>
+    <ellipse cx="134" cy="300" rx="74" ry="96" fill="#f3d6b3" class="outline"/>
+    <ellipse cx="110" cy="262" rx="18" ry="30" fill="#fff3e2" transform="rotate(-18 110 262)"/>
+    <text class="lbl" x="134" y="510" text-anchor="middle">날달걀</text>
+    <text class="sub" x="134" y="564" text-anchor="middle">1개</text>
+  </g>
+
+  <!-- Card 2: Cooking oil -->
+  <g transform="translate(373, 155)">
+    <rect class="card" width="268" height="640" rx="28"/>
+    <rect x="110" y="170" width="48" height="32" rx="8" fill="#c94f1c" class="outline"/>
+    <path d="M112,202 L156,202 L176,265 L176,410 C176,426 164,436 148,436 L120,436 C104,436 92,426 92,410 L92,265 Z" fill="#f6d56b" class="outline"/>
+    <rect x="100" y="305" width="68" height="66" rx="10" fill="#ffffff" stroke="#b98a1c" stroke-width="4"/>
+    <circle cx="134" cy="338" r="16" fill="#e8a317"/>
+    <text class="lbl" x="134" y="510" text-anchor="middle">식용유</text>
+    <text class="sub" x="134" y="564" text-anchor="middle">조금</text>
+  </g>
+
+  <!-- Card 3: Salt -->
+  <g transform="translate(666, 155)">
+    <rect class="card" width="268" height="640" rx="28"/>
+    <rect x="92" y="218" width="84" height="36" rx="10" fill="#8a93a3" class="outline"/>
+    <rect x="84" y="254" width="100" height="176" rx="18" fill="#e6eefb" class="outline"/>
+    <rect x="92" y="320" width="84" height="102" rx="10" fill="#ffffff"/>
+    <circle cx="116" cy="236" r="4" fill="#252a33"/>
+    <circle cx="134" cy="236" r="4" fill="#252a33"/>
+    <circle cx="152" cy="236" r="4" fill="#252a33"/>
+    <text class="lbl" x="134" y="510" text-anchor="middle">소금</text>
+    <text class="sub" x="134" y="564" text-anchor="middle">한 꼬집</text>
+  </g>
+
+  <!-- Card 4: Frying pan -->
+  <g transform="translate(959, 155)">
+    <rect class="card" width="268" height="640" rx="28"/>
+    <rect x="122" y="346" width="24" height="96" rx="10" fill="#4a5261" class="outline"/>
+    <circle cx="134" cy="272" r="96" fill="#3a404c" class="outline"/>
+    <circle cx="134" cy="272" r="74" fill="#545d6d" stroke="#252a33" stroke-width="4"/>
+    <text class="lbl" x="134" y="510" text-anchor="middle">프라이팬</text>
+    <text class="sub" x="134" y="564" text-anchor="middle">달구는 도구</text>
+  </g>
+
+  <!-- Card 5: Spatula -->
+  <g transform="translate(1252, 155)">
+    <rect class="card" width="268" height="640" rx="28"/>
+    <path d="M90,192 L178,192 L168,296 L100,296 Z" fill="#c3c9d0" class="outline"/>
+    <line x1="116" y1="214" x2="116" y2="274" stroke="#4a5261" stroke-width="7" stroke-linecap="round"/>
+    <line x1="134" y1="214" x2="134" y2="274" stroke="#4a5261" stroke-width="7" stroke-linecap="round"/>
+    <line x1="152" y1="214" x2="152" y2="274" stroke="#4a5261" stroke-width="7" stroke-linecap="round"/>
+    <rect x="123" y="296" width="22" height="140" rx="10" fill="#c94f1c" class="outline"/>
+    <text class="lbl" x="134" y="510" text-anchor="middle">뒤집개</text>
+    <text class="sub" x="134" y="564" text-anchor="middle">옮기는 도구</text>
+  </g>
+</svg>

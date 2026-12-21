@@ -48,7 +48,7 @@ describe('lessonDesignUrl', () => {
       expect(lessonDesignUrl(`making/${slug}`)).toBe(`https://github.com/namuten/TeacherWorld/blob/main/docs/lesson-designs/${slug}.md`);
       expect(lessonDesignUrl(slug)).toBe(lessonDesignUrl(`making/${slug}`));
     }
-    expect(DESIGNED_LESSON_SLUGS.size).toBe(15);
+    expect(DESIGNED_LESSON_SLUGS.size).toBe(16);
   });
 
   it('is undefined for a lesson without a doc', () => {

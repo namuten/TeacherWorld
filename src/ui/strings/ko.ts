@@ -27,10 +27,12 @@ export const ko = {
   'lab.plant': '식물 실험실',
   'lab.animal': '동물 실험실',
   'lab.insect': '곤충 실험실',
+  'lab.cooking': '요리 실험실',
   'lab.making.desc': '부품을 이어 구조물과 기계를 만들어요.',
   'lab.plant.desc': '식물이 자라는 모습을 살펴봐요.',
   'lab.animal.desc': '동물의 생김새와 생활을 알아봐요.',
   'lab.insect.desc': '곤충의 몸을 자세히 관찰해요.',
+  'lab.cooking.desc': '간단한 요리를 만들며 재료 변화를 살펴봐요.',
 
   'list.grade': '학년',
   'list.gradeN': '{n}학년',

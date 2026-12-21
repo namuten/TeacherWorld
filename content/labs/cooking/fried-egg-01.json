@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "id": "cooking/fried-egg-01",
+  "labId": "cooking",
+  "version": "0.1.0",
+  "status": "published",
+  "updatedAt": "2026-12-21",
+  "review": {
+    "scienceReviewer": "SciencePlay Lab 콘텐츠 팀",
+    "reviewedAt": "2026-12-21",
+    "teacherPilot": false
+  },
+  "title": "달걀 프라이 만들기",
+  "keyQuestion": {
+    "g1-2": "날달걀을 구우면 어떻게 변할까요?",
+    "g3-4": "투명한 달걀흰자가 열을 받으면 왜 하얗게 굳을까요?"
+  },
+  "summary": "달걀 프라이를 순서대로 만들며 투명하고 흐르던 날달걀이 열을 받아 하얗고 단단하게 변하는 과정을 살펴봐요.",
+  "gradeBands": [
+    "g1-2",
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "observe-ingredients": 7,
+        "observe-raw-egg": 10,
+        "observe-cooking": 18,
+        "observe-compare": 8,
+        "explain": 7
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "달걀 프라이를 만드는 순서를 말해요."
+    },
+    {
+      "id": "o2",
+      "text": {
+        "g1-2": "굽기 전과 구운 뒤의 달걀 모습을 비교해요.",
+        "g3-4": "열을 받기 전과 받은 뒤 달걀의 색과 성질 변화를 비교해요."
+      }
+    },
+    {
+      "id": "o3",
+      "text": "익힌 달걀은 식혀도 다시 날달걀로 돌아가지 않는 것을 알아요."
+    },
+    {
+      "id": "o4",
+      "text": "불을 쓸 때 지켜야 할 안전 수칙과 손 씻기를 실천해요."
+    }
+  ],
+  "concepts": [
+    "heat-food-change",
+    "irreversible-change"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "물질",
+      "alignment": "core",
+      "note": {
+        "ko": "물질의 상태와 열에 의한 변화 관찰. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "생활 속 음식 만들기와 재료 변화 관찰. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-cool-back-to-raw",
+      "belief": {
+        "ko": "익힌 달걀을 차갑게 식히면 다시 날달걀로 돌아간다."
+      },
+      "correction": {
+        "ko": "얼음과 물은 식히면 되돌아가지만, 달걀은 열을 받아 성질 자체가 달라졌기 때문에 식혀도 다시 날달걀로 돌아가지 않는다."
+      }
+    },
+    {
+      "id": "mc-oil-only-flavor",
+      "belief": {
+        "ko": "프라이팬에 식용유는 맛을 내려고만 넣는다."
+      },
+      "correction": {
+        "ko": "식용유는 달걀이 프라이팬 바닥에 눌어붙는 것을 줄이고, 팬의 열이 달걀에 고르게 전달되도록 돕는다."
+      }
+    },
+    {
+      "id": "mc-raw-egg-hands-safe",
+      "belief": {
+        "ko": "달걀 껍데기나 날달걀을 만진 손은 씻지 않고 음식을 먹어도 괜찮다."
+      },
+      "correction": {
+        "ko": "달걀 껍데기에는 눈에 보이지 않는 세균이 묻어 있을 수 있으므로, 날달걀을 만진 뒤에는 반드시 비누로 손을 씻는다."
+      }
+    }
+  ],
+  "kit": {
+    "buildUnit": "group",
+    "parts": [],
+    "extraMaterials": [
+      { "name": { "ko": "날달걀" }, "qty": "모둠당 1~2개" },
+      { "name": { "ko": "식용유" }, "qty": "1작은술" },
+      { "name": { "ko": "소금" }, "qty": "한 꼬집" },
+      { "name": { "ko": "프라이팬과 뒤집개" }, "qty": "각 1개" },
+      { "name": { "ko": "인덕션 또는 휴대용 버너(교사 시범용)" }, "qty": "1대" },
+      { "name": { "ko": "접시와 키친타월" }, "qty": "적당량" }
+    ]
+  },
+  "safety": [
+    { "ko": "불을 켜고 끄는 일은 꼭 선생님이나 어른과 함께해요." },
+    { "ko": "뜨거운 프라이팬과 기름에 손을 대지 않아요." },
+    { "ko": "요리하기 전과 날달걀을 만진 뒤에는 비누로 손을 깨끗이 씻어요." }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "교실에 조리 기구가 없을 때는 그림 자료만으로도 40분 수업이 가능합니다. 조리 실습 시 교사 앞 인덕션에서 시범하거나 모둠별 안전 지도 하에 60분으로 진행합니다."
+      }
+    },
+    {
+      "kind": "safety",
+      "text": {
+        "ko": "달걀 알레르기가 있는 학생을 사전에 확인합니다. 팬에 물기가 남아 있으면 기름이 튈 수 있으므로 마른 팬에 식용유를 두릅니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "맛있는 달걀 프라이",
+      "durationMin": 4,
+      "hook": {
+        "g1-2": "달걀 프라이를 먹어 본 적 있나요? 날달걀과 무엇이 다를까요?",
+        "g3-4": "투명하고 물처럼 흐르던 날달걀이 프라이팬 위에서 어떻게 변할까요?"
+      },
+      "showKeyQuestion": true,
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "학생들이 집에서 본 달걀 요리(프라이, 삶은 달걀, 달걀말이) 경험을 짧게 나누게 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-ingredients",
+      "kind": "observe",
+      "title": "재료와 도구 준비하기",
+      "durationMin": 5,
+      "subject": {
+        "type": "media",
+        "media": [
+          {
+            "id": "step-01-ingredients",
+            "kind": "image",
+            "src": "assets/content/cooking/fried-egg-01/step-01-ingredients.webp",
+            "alt": {
+              "ko": "달걀 프라이 재료와 도구: 날달걀 1개, 식용유 조금, 소금 한 꼬집, 프라이팬, 뒤집개"
+            }
+          }
+        ]
+      },
+      "prompts": [
+        "달걀 프라이를 만들려면 어떤 재료와 도구가 필요할까요?",
+        "요리를 시작하기 전에 가장 먼저 해야 할 일은 무엇일까요?"
+      ],
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "그림에서 먹는 재료 3가지와 쓰는 도구 2가지를 찾아봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "음식을 만지기 전에 손을 비누로 깨끗이 씻어야 해요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "재료는 날달걀, 식용유, 소금이고 도구는 프라이팬과 뒤집개입니다. 요리 전 비누로 손 씻기가 첫 순서입니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "misconceptionId": "mc-raw-egg-hands-safe",
+          "text": {
+            "ko": "달걀 껍데기에 세균이 묻어 있을 수 있으므로 요리 전뿐 아니라 달걀을 깬 뒤에도 손을 씻어야 함을 짚습니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-raw-egg",
+      "kind": "observe",
+      "title": "날달걀 살펴보기",
+      "durationMin": 7,
+      "subject": {
+        "type": "media",
+        "media": [
+          {
+            "id": "step-02-raw-egg",
+            "kind": "image",
+            "src": "assets/content/cooking/fried-egg-01/step-02-raw-egg.webp",
+            "alt": {
+              "ko": "그릇에 깨뜨린 날달걀. 투명하고 흐르는 흰자 가운데에 동그란 노른자가 놓여 있어요."
+            }
+          }
+        ]
+      },
+      "prompts": [
+        "깨뜨린 날달걀의 흰자는 어떤 색이고, 어떤 모습인가요?",
+        "노른자는 어떤 모양인가요?"
+      ],
+      "prediction": {
+        "question": "날달걀을 뜨거운 프라이팬에 올리면 어떤 부분이 먼저 변할까요?",
+        "choices": [
+          { "id": "white-first", "text": "흰자가 먼저 하얗게 굳어요." },
+          { "id": "yolk-first", "text": "노른자만 먼저 사라져요." },
+          { "id": "no-change", "text": "투명한 모습 그대로 있어요." }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "흰자가 그릇 바닥에 어떻게 퍼져 있는지 살펴봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "실물 달걀을 투명 그릇에 깨뜨려 보여 주면 흰자의 투명함과 흐름성을 쉽게 관찰할 수 있습니다. 껍데기 조각이 들어가지 않게 살살 깨는 요령을 안내합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-cooking",
+      "kind": "observe",
+      "title": "약한 불로 익히기",
+      "durationMin": 8,
+      "subject": {
+        "type": "media",
+        "media": [
+          {
+            "id": "step-03-heating",
+            "kind": "image",
+            "src": "assets/content/cooking/fried-egg-01/step-03-heating.webp",
+            "alt": {
+              "ko": "식용유를 두른 프라이팬 위에서 약한 불로 달걀을 익히는 모습. 흰자가 하얗게 굳고, 오른쪽 위에 뜨거운 팬 주의 표시가 있어요."
+            }
+          }
+        ]
+      },
+      "prompts": [
+        "프라이팬에 달걀을 올리기 전에 식용유를 두르는 까닭은 무엇일까요?",
+        "약한 불로 익히면 달걀의 색과 단단함이 어떻게 바뀌나요?"
+      ],
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "기름이 없으면 달걀이 프라이팬 바닥에 어떻게 될지 떠올려 봐요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "팬에 닿은 흰자 가장자리부터 하얗고 단단하게 변해요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "식용유는 달걀이 팬에 눌어붙지 않게 돕고 열을 고르게 전합니다. 열이 닿은 흰자부터 하얗고 단단하게 굳습니다."
+          }
+        },
+        {
+          "kind": "safety",
+          "text": {
+            "ko": "강한 불은 기름이 튀고 바닥이 쉽게 타므로 약한 불로 익힙니다. 불이 꺼진 뒤에도 팬이 뜨거우니 뒤집개로 조심해 옮깁니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-compare",
+      "kind": "observe",
+      "title": "익히기 전과 후 비교하기",
+      "durationMin": 5,
+      "subject": {
+        "type": "media",
+        "media": [
+          {
+            "id": "step-04-before-after",
+            "kind": "image",
+            "src": "assets/content/cooking/fried-egg-01/step-04-before-after.webp",
+            "alt": {
+              "ko": "익히기 전 투명하고 흐르는 날달걀과 열을 받아 하얗고 단단해진 달걀 프라이를 화살표로 비교한 그림"
+            }
+          }
+        ]
+      },
+      "prompts": [
+        "익히기 전 날달걀과 익힌 뒤 달걀 프라이는 무엇이 달라졌나요?",
+        "달걀 프라이를 뒤집개로 들어 올려도 흘러내리지 않는 까닭은 무엇일까요?"
+      ],
+      "prediction": {
+        "question": "다 익은 달걀 프라이를 냉장고에 넣어 차갑게 식히면 다시 날달걀로 돌아갈까요?",
+        "choices": [
+          { "id": "stay-cooked", "text": "아니요, 익은 모습 그대로예요." },
+          { "id": "back-to-raw", "text": "네, 다시 투명한 날달걀이 돼요." }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "도시락에 들어 있는 식은 달걀 프라이가 어떤 모습인지 떠올려 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "misconception",
+          "misconceptionId": "mc-cool-back-to-raw",
+          "text": {
+            "ko": "물↔얼음 경험 때문에 식히면 되돌아간다고 답하는 학생이 있습니다. 식은 달걀 프라이나 삶은 달걀의 경험을 떠올리게 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "요리 속 과학 정리하기",
+      "durationMin": 5,
+      "body": [
+        {
+          "g1-2": "달걀 프라이는 손 씻기, 식용유 두르기, 약한 불로 굽기, 접시에 옮기기 순서로 만들어요.",
+          "g3-4": "달걀 프라이는 손 씻기와 재료 준비, 팬에 식용유 두르기, 약한 불로 익히기, 불 끄고 옮기기 순서로 만들어요."
+        },
+        {
+          "g1-2": "투명하고 흐르던 흰자는 뜨거운 열을 받으면 하얗고 단단하게 변해요.",
+          "g3-4": "달걀에 열을 가하면 투명하고 흐르던 흰자가 하얗고 단단하게 굳어 성질이 달라져요."
+        },
+        {
+          "g1-2": "한번 익은 달걀은 차갑게 식혀도 다시 날달걀로 돌아가지 않아요.",
+          "g3-4": "열을 받아 성질이 바뀐 달걀은 식혀도 원래 날달걀로 되돌릴 수 없어요."
+        },
+        "식용유는 달걀이 팬에 눌어붙지 않게 돕고, 날달걀을 만진 뒤에는 꼭 비누로 손을 씻어요."
+      ],
+      "keyTerms": [
+        {
+          "term": { "ko": "열에 의한 변화" },
+          "definition": {
+            "g1-2": "불로 뜨겁게 익히면 음식의 색과 단단함이 달라지는 것이에요.",
+            "g3-4": "음식이 열을 받아 색, 모양, 단단함 같은 성질이 달라지는 현상이에요."
+          }
+        },
+        {
+          "term": { "ko": "되돌릴 수 없는 변화" },
+          "definition": "한번 변한 뒤에 식히거나 두어도 원래 모습으로 돌아가지 않는 변화예요.",
+          "bands": ["g3-4"]
+        }
+      ],
+      "misconceptionIds": [
+        "mc-cool-back-to-raw",
+        "mc-oil-only-flavor",
+        "mc-raw-egg-hands-safe"
+      ],
+      "realWorld": [
+        { "text": "삶은 달걀이나 달걀찜도 열을 받아 단단하게 굳어요." },
+        { "text": "밀가루 반죽을 구워 만든 빵도 식힌다고 다시 반죽이 되지 않아요." }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "differentiation",
+          "text": {
+            "ko": "3–4학년 심화 질문이 나오면 달걀 속 '단백질'이 열을 받아 서로 엉겨 굳는다고 간단히 보충할 수 있습니다(학생 필수 용어는 아님)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 문제",
+      "durationMin": 4,
+      "revealMode": "teacher",
+      "shortSessionItemIds": ["q1", "q2", "q3"],
+      "items": [
+        {
+          "id": "q1",
+          "type": "ordering",
+          "prompt": "달걀 프라이를 만드는 알맞은 순서대로 놓아 보세요.",
+          "items": [
+            { "id": "step-oil", "text": "프라이팬에 식용유 두르기" },
+            { "id": "step-wash", "text": "비누로 손 씻고 재료 준비하기" },
+            { "id": "step-plate", "text": "불 끄고 뒤집개로 접시에 옮기기" },
+            { "id": "step-cook", "text": "달걀 깨뜨려 약한 불로 익히기" }
+          ],
+          "answer": ["step-wash", "step-oil", "step-cook", "step-plate"],
+          "feedback": {
+            "correct": "맞아요! 손 씻기, 기름 두르기, 익히기, 접시에 옮기기 순서예요.",
+            "incorrect": "다시 생각해 봐요. 요리를 시작할 때 가장 먼저 할 일과 불을 끄는 차례를 살펴봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "날달걀에 열을 주어 익히면 흰자는 어떻게 변하나요?",
+          "choices": [
+            { "id": "c-white-solid", "text": "투명하던 흰자가 하얗고 단단해져요." },
+            { "id": "c-more-watery", "text": "물처럼 더 맑고 묽어져요." },
+            { "id": "c-same", "text": "색과 모양이 그대로예요." }
+          ],
+          "answer": ["c-white-solid"],
+          "feedback": {
+            "correct": "맞아요! 투명하고 흐르던 흰자가 열을 받아 하얗고 단단하게 굳어요.",
+            "incorrect": "다시 생각해 봐요. 익히기 전과 후를 비교한 그림에서 흰자 색을 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q3",
+          "type": "trueFalse",
+          "prompt": "다 익은 달걀 프라이를 차갑게 식히면 다시 날달걀로 돌아가요.",
+          "answer": false,
+          "misconceptionId": "mc-cool-back-to-raw",
+          "feedback": {
+            "correct": "맞아요! 한번 익은 달걀은 식혀도 원래 날달걀로 돌아가지 않아요.",
+            "incorrect": "다시 생각해 봐요. 식은 달걀 프라이가 다시 흐르는 날달걀이 되는지 떠올려 봐요."
+          },
+          "explanation": "얼음과 물과 달리, 열을 받아 익은 달걀은 성질이 달라져 원래대로 되돌릴 수 없어요."
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "프라이팬에 식용유를 조금 두르는 까닭으로 알맞은 것은 무엇인가요?",
+          "choices": [
+            { "id": "c-nonstick", "text": "달걀이 팬에 눌어붙지 않고 고르게 익도록 도와요." },
+            { "id": "c-cold", "text": "프라이팬을 차갑게 식히려고 넣어요." },
+            { "id": "c-flavor-only", "text": "오직 달콤한 맛을 내려고 넣어요." }
+          ],
+          "answer": ["c-nonstick"],
+          "misconceptionId": "mc-oil-only-flavor",
+          "feedback": {
+            "correct": "맞아요! 식용유는 눌어붙는 것을 줄이고 열을 고르게 전해 줘요.",
+            "incorrect": "다시 생각해 봐요. 기름 없이 달걀을 구우면 프라이팬 바닥에 어떻게 될까요?",
+            "perChoice": {
+              "c-flavor-only": "식용유는 맛 때문만이 아니라 팬에 눌어붙지 않게 돕는 중요한 역할을 해요."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 배운 내용 정리",
+      "durationMin": 2,
+      "takeaways": [
+        "요리 전과 날달걀을 만진 뒤에는 비누로 손을 깨끗이 씻어요.",
+        "투명하고 흐르던 날달걀은 열을 받으면 하얗고 단단하게 변해요.",
+        "한번 익은 달걀은 차갑게 식혀도 다시 날달걀로 돌아가지 않아요."
+      ],
+      "reflection": "달걀 말고도 불로 익히면 모습이나 단단함이 달라지는 음식에는 무엇이 있을까요?",
+      "homeConnection": "집에서 어른과 함께 달걀 요리를 할 때 흰자가 변하는 순간을 관찰해 봐요."
+    }
+  ]
+}

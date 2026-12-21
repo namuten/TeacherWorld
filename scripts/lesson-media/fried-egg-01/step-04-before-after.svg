@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <style>
+    text { font-family: 'Pretendard', 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 700; fill: #252a33; }
+    .title { font-size: 54px; }
+    .head { font-size: 46px; }
+    .sub { font-size: 34px; fill: #4a5261; font-weight: 600; }
+    .badge { font-size: 36px; fill: #ffffff; }
+  </style>
+  <rect width="1600" height="900" fill="#f5f7fa"/>
+  <text class="title" x="80" y="102">익히기 전과 후 비교하기</text>
+
+  <!-- Left panel: Before -->
+  <g transform="translate(80, 160)">
+    <rect width="640" height="660" rx="32" fill="#ffffff" stroke="#89b2d4" stroke-width="6"/>
+    <rect x="200" y="32" width="240" height="64" rx="32" fill="#1f7a8c"/>
+    <text class="badge" x="320" y="76" text-anchor="middle">익히기 전</text>
+
+    <circle cx="320" cy="340" r="195" fill="#edf2f7" stroke="#b8c4d4" stroke-width="6"/>
+    <path d="M188,312 C180,248 250,200 335,208 C416,216 476,272 462,344 C450,410 398,465 316,470 C222,476 168,414 180,355 Z"
+          fill="#dcecf8" fill-opacity="0.78" stroke="#5b8db8" stroke-width="5" stroke-dasharray="14 8"/>
+    <circle cx="320" cy="340" r="62" fill="#f5a623" stroke="#b56c00" stroke-width="5"/>
+    <ellipse cx="299" cy="316" rx="15" ry="10" fill="#ffe19c" transform="rotate(-28 299 316)"/>
+
+    <text class="head" x="320" y="582" text-anchor="middle">날달걀</text>
+    <text class="sub" x="320" y="630" text-anchor="middle">투명하고 흐르는 액체</text>
+  </g>
+
+  <!-- Center arrow (one-way!) -->
+  <g transform="translate(744, 430)">
+    <path d="M0,45 L72,45 L72,10 L114,62 L72,114 L72,79 L0,79 Z" fill="#c94f1c"/>
+    <text x="56" y="-8" text-anchor="middle" font-size="38" fill="#c94f1c">열</text>
+  </g>
+
+  <!-- Right panel: After -->
+  <g transform="translate(880, 160)">
+    <rect width="640" height="660" rx="32" fill="#ffffff" stroke="#c94f1c" stroke-width="6"/>
+    <rect x="200" y="32" width="240" height="64" rx="32" fill="#c94f1c"/>
+    <text class="badge" x="320" y="76" text-anchor="middle">익힌 뒤</text>
+
+    <circle cx="320" cy="340" r="195" fill="#fff6eb" stroke="#d8b98a" stroke-width="6"/>
+    <path d="M180,330 C176,258 242,202 332,206 C422,210 478,266 472,340 C466,416 404,468 312,468 C218,468 184,404 180,330 Z"
+          fill="#ffffff" stroke="#d0a462" stroke-width="7"/>
+    <circle cx="324" cy="336" r="62" fill="#f5a623" stroke="#b56c00" stroke-width="5"/>
+    <ellipse cx="304" cy="314" rx="14" ry="9" fill="#ffe19c" transform="rotate(-25 304 314)"/>
+
+    <text class="head" x="320" y="582" text-anchor="middle">달걀 프라이</text>
+    <text class="sub" x="320" y="630" text-anchor="middle">하얗고 단단하게 굳음</text>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <style>
+    text { font-family: 'Pretendard', 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 700; fill: #252a33; }
+    .title { font-size: 54px; }
+    .lbl { font-size: 50px; paint-order: stroke; stroke: #ffffff; stroke-width: 14px; stroke-linejoin: round; }
+    .sub { font-size: 34px; fill: #4a5261; font-weight: 600; }
+    .lead { fill: none; stroke: #252a33; stroke-width: 5; stroke-dasharray: 4 12; stroke-linecap: round; }
+  </style>
+  <rect width="1600" height="900" fill="#f5f7fa"/>
+  <text class="title" x="80" y="102">깨뜨린 날달걀의 모습</text>
+
+  <!-- Ceramic bowl (top-down) -->
+  <circle cx="760" cy="490" r="320" fill="#ffffff" stroke="#8a93a3" stroke-width="10"/>
+  <circle cx="760" cy="490" r="282" fill="#edf2f7" stroke="#c3ccd8" stroke-width="5"/>
+
+  <!-- Translucent raw egg white (flowing shape) -->
+  <path d="M560,445 C548,345 660,266 785,278 C905,290 1005,375 985,488 C968,588 890,675 758,684 C612,694 528,600 546,508 C552,480 564,468 560,445 Z"
+        fill="#dcecf8" fill-opacity="0.72" stroke="#5b8db8" stroke-width="6" stroke-dasharray="16 10"/>
+  <!-- Inner thicker albumen halo -->
+  <ellipse cx="762" cy="485" rx="158" ry="132" fill="#e8f3fc" fill-opacity="0.75" stroke="#89b2d4" stroke-width="4"/>
+
+  <!-- Raw yolk -->
+  <circle cx="762" cy="485" r="88" fill="#f5a623" stroke="#b56c00" stroke-width="6"/>
+  <ellipse cx="732" cy="450" rx="22" ry="14" fill="#ffe19c" transform="rotate(-28 732 450)"/>
+
+  <!-- Label 1: Egg white -->
+  <line class="lead" x1="590" y1="365" x2="380" y2="295"/>
+  <circle cx="590" cy="365" r="9" fill="#252a33"/>
+  <text class="lbl" x="115" y="290">흰자</text>
+  <text class="sub" x="115" y="346">투명하고 흐르는 액체</text>
+
+  <!-- Label 2: Egg yolk -->
+  <line class="lead" x1="848" y1="468" x2="1120" y2="390"/>
+  <circle cx="848" cy="468" r="9" fill="#252a33"/>
+  <text class="lbl" x="1145" y="392">노른자</text>
+  <text class="sub" x="1145" y="448">동그랗고 말랑말랑함</text>
+</svg>

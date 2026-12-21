@@ -21,6 +21,8 @@
     { "id": "insect-body-parts", "labIds": ["insect"], "name": { "g1-2": "곤충의 몸", "all": "곤충의 몸의 구조" }, "bands": ["g1-2", "g3-4"] },
     { "id": "animal-classification", "labIds": ["insect", "animal"], "name": { "g1-2": "생김새로 나누기", "all": "특징에 따른 동물 분류" }, "bands": ["g1-2", "g3-4"] },
     { "id": "plant-life-cycle", "labIds": ["plant"], "name": { "g1-2": "식물이 자라는 과정", "all": "식물의 한살이" }, "bands": ["g1-2", "g3-4"] },
-    { "id": "animal-habitat-features", "labIds": ["animal"], "name": { "g1-2": "사는 곳과 생김새", "all": "사는 곳에 따른 동물의 생김새" }, "bands": ["g1-2", "g3-4"] }
+    { "id": "animal-habitat-features", "labIds": ["animal"], "name": { "g1-2": "사는 곳과 생김새", "all": "사는 곳에 따른 동물의 생김새" }, "bands": ["g1-2", "g3-4"] },
+    { "id": "heat-food-change", "labIds": ["cooking"], "name": { "g1-2": "불로 익히면 변해요", "all": "열에 의한 음식의 변화" }, "bands": ["g1-2", "g3-4"] },
+    { "id": "irreversible-change", "labIds": ["cooking"], "name": { "g1-2": "원래대로 안 돌아가요", "all": "되돌릴 수 없는 변화" }, "bands": ["g1-2", "g3-4"] }
   ]
 }

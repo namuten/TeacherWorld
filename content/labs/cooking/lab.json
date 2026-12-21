@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "cooking",
+  "version": "0.1.0",
+  "title": {
+    "ko": "요리 실험실"
+  },
+  "description": {
+    "g1-2": "간단한 요리를 만들며 재료가 변하는 모습을 살펴봐요.",
+    "all": "간단한 요리를 순서대로 만들며 음식 재료가 변하는 과학 원리를 알아봐요."
+  },
+  "capabilities": [],
+  "lessonOrder": [
+    "cooking/fried-egg-01"
+  ],
+  "status": "published"
+}

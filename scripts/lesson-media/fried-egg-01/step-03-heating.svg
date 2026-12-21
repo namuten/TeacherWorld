@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <style>
+    text { font-family: 'Pretendard', 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 700; fill: #252a33; }
+    .title { font-size: 54px; }
+    .lbl { font-size: 46px; paint-order: stroke; stroke: #ffffff; stroke-width: 12px; stroke-linejoin: round; }
+    .sub { font-size: 32px; fill: #4a5261; font-weight: 600; }
+    .warn { fill: #b42323; font-size: 40px; }
+  </style>
+  <rect width="1600" height="900" fill="#fffaf4"/>
+  <text class="title" x="80" y="102">기름 두른 팬에서 약한 불로 익히기</text>
+
+  <!-- Frying pan side/perspective view -->
+  <!-- Handle -->
+  <path d="M1070,470 L1440,425 C1468,422 1485,442 1485,465 C1485,488 1468,505 1442,508 L1070,535 Z" fill="#4a5261" stroke="#252a33" stroke-width="7"/>
+  <!-- Pan body -->
+  <path d="M260,465 L1100,465 L1055,585 C1045,606 1020,618 992,618 L368,618 C340,618 315,606 305,585 Z" fill="#3a404c" stroke="#252a33" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Pan rim / surface -->
+  <ellipse cx="680" cy="465" rx="420" ry="96" fill="#545d6d" stroke="#252a33" stroke-width="7"/>
+
+  <!-- Thin layer of oil sheen -->
+  <ellipse cx="680" cy="468" rx="368" ry="74" fill="#f7dc7a" fill-opacity="0.45" stroke="#d9a826" stroke-width="4" stroke-dasharray="14 10"/>
+
+  <!-- Cooking egg turning white & solid -->
+  <path d="M452,462 C458,412 560,384 685,388 C815,392 908,425 900,474 C892,520 795,546 668,544 C535,542 446,512 452,462 Z"
+        fill="#ffffff" stroke="#d8dde5" stroke-width="7"/>
+  <ellipse cx="680" cy="452" rx="92" ry="44" fill="#f5a623" stroke="#b56c00" stroke-width="6"/>
+  <ellipse cx="648" cy="436" rx="22" ry="10" fill="#ffe19c"/>
+
+  <!-- Gentle steam waves -->
+  <path d="M540,340 C525,305 555,275 540,240" fill="none" stroke="#8a93a3" stroke-width="8" stroke-linecap="round"/>
+  <path d="M680,320 C665,285 695,255 680,220" fill="none" stroke="#8a93a3" stroke-width="8" stroke-linecap="round"/>
+  <path d="M820,340 C805,305 835,275 820,240" fill="none" stroke="#8a93a3" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Gentle heat flames below pan -->
+  <g transform="translate(0, 20)">
+    <path d="M460,720 C445,672 475,650 480,625 C495,650 515,675 500,720 Z" fill="#f08c00" stroke="#c94f1c" stroke-width="5"/>
+    <path d="M660,720 C645,672 675,650 680,625 C695,650 715,675 700,720 Z" fill="#f08c00" stroke="#c94f1c" stroke-width="5"/>
+    <path d="M860,720 C845,672 875,650 880,625 C895,650 915,675 900,720 Z" fill="#f08c00" stroke="#c94f1c" stroke-width="5"/>
+    <rect x="370" y="720" width="620" height="24" rx="10" fill="#4a5261" stroke="#252a33" stroke-width="5"/>
+  </g>
+
+  <!-- Labels (3 max) -->
+  <text class="lbl" x="108" y="290">하얗게 굳는 흰자</text>
+  <line x1="465" y1="305" x2="545" y2="418" stroke="#252a33" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>
+
+  <text class="lbl" x="680" y="832" text-anchor="middle">약한 불의 열</text>
+
+  <!-- Safety callout badge -->
+  <rect x="1085" y="170" width="440" height="175" rx="24" fill="#fbe7e7" stroke="#b42323" stroke-width="6" stroke-dasharray="18 10"/>
+  <text class="warn" x="1305" y="242" text-anchor="middle">뜨거운 팬 주의</text>
+  <text class="sub" x="1305" y="302" text-anchor="middle">어른과 함께 불 사용</text>
+</svg>
