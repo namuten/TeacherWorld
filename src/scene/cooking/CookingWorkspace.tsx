@@ -119,6 +119,8 @@ const easeOutBack = (t: number) => {
 function PrepScene({ state, onAction, reducedMotion }: { state: MiniPizzaState; onAction?: CookingWorkspaceProps['onAction']; reducedMotion: boolean }) {
   const boardRef = useRef<Group>(null);
   const knifeRef = useRef<Group>(null);
+  const knifePitchRef = useRef<Group>(null);
+  const knifeRollRef = useRef<Group>(null);
   const tomatoSlicesRef = useRef<Group>(null);
   const pepperSlicesRef = useRef<Group>(null);
   const tomatoBurstRef = useRef<Group>(null);
@@ -163,46 +165,58 @@ function PrepScene({ state, onAction, reducedMotion }: { state: MiniPizzaState; 
       pepperHintRef.current.scale.setScalar(pulse);
     }
 
-    // Knife chopping animation: move over target -> 3 crisp chops -> return to rest.
+    // Knife chopping animation: stand blade upright on its cutting edge -> 3 rocking chops -> lay flat at rest.
     const k = knifeRef.current;
-    if (k) {
+    const kp = knifePitchRef.current;
+    const kr = knifeRollRef.current;
+    if (k && kp && kr) {
       const ka = knifeAnim.current;
       if (ka.target && !reducedMotion) {
         ka.t += clampedDt * 1.15; // ~0.87s total
         const tx = ka.target === 'tomato' ? -1.45 : 1.25;
-        const tz = 0.15;
+        const tz = 0.25;
         if (ka.t < 0.18) {
           const p = easeOutCubic(ka.t / 0.18);
-          k.position.set(MathUtils.lerp(-0.2, tx, p), MathUtils.lerp(0.42, 1.35, p), MathUtils.lerp(-1.42, tz, p));
-          k.rotation.set(0, MathUtils.lerp(0.06, Math.PI / 2, p), MathUtils.lerp(0, 0.25, p));
+          k.position.set(MathUtils.lerp(-0.2, tx - 0.34, p), MathUtils.lerp(0.36, 1.32, p), MathUtils.lerp(-1.42, tz, p));
+          k.rotation.set(0, MathUtils.lerp(0.06, -Math.PI / 2, p), 0);
+          kp.rotation.set(0, 0, MathUtils.lerp(0, 0.22, p));
+          kr.rotation.set(MathUtils.lerp(0, Math.PI / 2, p), 0, 0);
         } else if (ka.t < 0.78) {
-          // 3 distinct vertical chops with slight forward-back rock.
+          // 3 distinct vertical edge-down chops advancing across the ingredient.
           const chopPhase = ((ka.t - 0.18) / 0.6) * 3;
           const local = chopPhase % 1;
           const idx = Math.floor(chopPhase);
           const down = Math.sin(local * Math.PI); // 0 -> 1 -> 0
           const xStep = tx + (idx - 1) * 0.34;
-          k.position.set(xStep, 1.28 - down * 0.78, tz);
-          k.rotation.set(0, Math.PI / 2, 0.28 - down * 0.42);
-          // Micro cutting-board impact shake on strike peak.
+          k.position.set(xStep, 1.24 - down * 0.68, tz);
+          k.rotation.set(0, -Math.PI / 2, 0);
+          // Positive Z pitch dips the tip down first, then levels out on impact.
+          kp.rotation.set(0, 0, 0.28 - down * 0.26);
+          kr.rotation.set(Math.PI / 2, 0, 0);
           if (boardRef.current) {
             boardRef.current.position.y = down > 0.85 ? -0.025 : 0;
           }
         } else if (ka.t < 1.0) {
           const p = easeOutCubic((ka.t - 0.78) / 0.22);
-          k.position.set(MathUtils.lerp(tx + 0.34, -0.2, p), MathUtils.lerp(1.28, 0.42, p), MathUtils.lerp(tz, -1.42, p));
-          k.rotation.set(0, MathUtils.lerp(Math.PI / 2, 0.06, p), MathUtils.lerp(0.25, 0, p));
+          k.position.set(MathUtils.lerp(tx + 0.34, -0.2, p), MathUtils.lerp(1.24, 0.36, p), MathUtils.lerp(tz, -1.42, p));
+          k.rotation.set(0, MathUtils.lerp(-Math.PI / 2, 0.06, p), 0);
+          kp.rotation.set(0, 0, MathUtils.lerp(0.22, 0, p));
+          kr.rotation.set(MathUtils.lerp(Math.PI / 2, 0, p), 0, 0);
           if (boardRef.current) boardRef.current.position.y = 0;
         } else {
           ka.target = null;
           ka.t = 0;
-          k.position.set(-0.2, 0.42, -1.42);
+          k.position.set(-0.2, 0.36, -1.42);
           k.rotation.set(0, 0.06, 0);
+          kp.rotation.set(0, 0, 0);
+          kr.rotation.set(0, 0, 0);
           if (boardRef.current) boardRef.current.position.y = 0;
         }
       } else {
-        k.position.set(-0.2, 0.42, -1.42);
+        k.position.set(-0.2, 0.36, -1.42);
         k.rotation.set(0, 0.06, 0);
+        kp.rotation.set(0, 0, 0);
+        kr.rotation.set(0, 0, 0);
         if (boardRef.current) boardRef.current.position.y = 0;
       }
     }
@@ -389,16 +403,27 @@ function PrepScene({ state, onAction, reducedMotion }: { state: MiniPizzaState; 
           </group>
         </group>
 
-        {/* Kid-friendly kitchen knife */}
-        <group ref={knifeRef} position={[-0.2, 0.42, -1.42]} rotation={[0, 0.06, 0]}>
-          <mesh position={[-0.6, 0, 0]} castShadow>
-            <boxGeometry args={[2.1, 0.06, 0.48]} />
-            <meshStandardMaterial color="#cfd6de" metalness={0.55} roughness={0.28} />
-          </mesh>
-          <mesh position={[0.95, 0, 0]} castShadow>
-            <boxGeometry args={[1.05, 0.16, 0.28]} />
-            <meshStandardMaterial color="#2f6fd6" roughness={0.55} />
-          </mesh>
+        {/* Kid-friendly kitchen knife (nested yaw -> pitch -> roll so cutting edge faces -Y when chopping) */}
+        <group ref={knifeRef} position={[-0.2, 0.36, -1.42]} rotation={[0, 0.06, 0]}>
+          <group ref={knifePitchRef}>
+            <group ref={knifeRollRef}>
+              {/* Main blade body */}
+              <mesh position={[-0.6, 0, -0.02]} castShadow>
+                <boxGeometry args={[2.05, 0.05, 0.42]} />
+                <meshStandardMaterial color="#cfd6de" metalness={0.55} roughness={0.28} />
+              </mesh>
+              {/* Shiny beveled cutting edge along +Z (becomes bottom -Y when rolled +90°) */}
+              <mesh position={[-0.62, 0, 0.21]} castShadow>
+                <boxGeometry args={[2.0, 0.025, 0.07]} />
+                <meshStandardMaterial color="#eef2f6" metalness={0.8} roughness={0.14} />
+              </mesh>
+              {/* Blue handle aligned toward spine */}
+              <mesh position={[0.92, 0, -0.08]} castShadow>
+                <boxGeometry args={[1.05, 0.16, 0.26]} />
+                <meshStandardMaterial color="#2f6fd6" roughness={0.55} />
+              </mesh>
+            </group>
+          </group>
         </group>
       </group>
 
