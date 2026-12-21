@@ -223,7 +223,7 @@ function PrepScene({ state, onAction, reducedMotion }: { state: MiniPizzaState; 
       </group>
 
       {/* Small bowl of red tomato sauce next to board */}
-      <group position={[-4.2, 0, -0.4]}>
+      <group position={[-3.35, 0, -1.25]}>
         <mesh position={[0, 0.35, 0]} castShadow receiveShadow>
           <cylinderGeometry args={[0.85, 0.62, 0.7, 24]} />
           <meshStandardMaterial color="#f5f7fa" roughness={0.4} />
@@ -528,7 +528,7 @@ export default function CookingWorkspace({
         frameloop={animating && !reducedMotion ? 'always' : 'demand'}
         dpr={typeof profile.dpr === 'number' ? profile.dpr : [profile.dpr[0], profile.dpr[1]]}
         shadows={profile.shadows}
-        camera={{ position: [0.5, 5.4, 6.2], fov: 38, near: 0.1, far: 120 }}
+        camera={{ position: [0.3, 6.0, 7.4], fov: 38, near: 0.1, far: 120 }}
         gl={{ antialias: profile.antialias, powerPreference: 'high-performance' }}
         onCreated={(r) => {
           root.current = r;

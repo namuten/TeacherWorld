@@ -5,7 +5,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 // Lesson webtoon pages (plans 2026-12-14-lesson-webtoon + seesaw webtoon). Student-facing, opened at home on phones.
 // Title, page count and credit come from the lesson JSON so the checks follow the content.
 /** `<lab>/<slug>` of every lesson with a webtoon. */
-const WEBTOON_LESSONS = ['making/gear-spinner-01', 'making/seesaw-01', 'making/stable-tower-01', 'making/lever-lift-01', 'animal/fish-bird-01', 'plant/bean-life-01', 'insect/insect-body-01', 'making/toy-motorcycle-01', 'cooking/fried-egg-01'] as const;
+const WEBTOON_LESSONS = ['making/gear-spinner-01', 'making/seesaw-01', 'making/stable-tower-01', 'making/lever-lift-01', 'animal/fish-bird-01', 'plant/bean-life-01', 'insect/insect-body-01', 'making/toy-motorcycle-01', 'cooking/fried-egg-01', 'cooking/mini-pizza-01'] as const;
 
 interface WebtoonCase {
   slug: string;
