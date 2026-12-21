@@ -12,6 +12,7 @@ const WEBTOON_IDS = [
   'animal/fish-bird-01',
   'plant/bean-life-01',
   'insect/insect-body-01',
+  'cooking/fried-egg-01',
 ];
 
 describe('parseHubFocus', () => {
@@ -39,7 +40,7 @@ describe('buildReviewHub', () => {
       expect(l.href).toBe(`/labs/${l.labId}/lessons/${l.slug}/webtoon`);
       expect(l.title.length).toBeGreaterThan(0);
     }
-    expect(hub.sections.map((s) => s.labId)).toEqual(['making', 'plant', 'animal', 'insect']);
+    expect(hub.sections.map((s) => s.labId)).toEqual(['making', 'plant', 'animal', 'insect', 'cooking']);
     expect(hub.sections.every((s) => s.lessons.length > 0)).toBe(true);
     expect(hub.focus).toBeNull();
   });
@@ -47,7 +48,7 @@ describe('buildReviewHub', () => {
   it('moves the lab named in the path to the front', () => {
     const hub = buildReviewHub(index, { includeDrafts: false, pathname: '/labs/insect' });
     expect(hub.sections[0]?.labId).toBe('insect');
-    expect(hub.sections).toHaveLength(4);
+    expect(hub.sections).toHaveLength(5);
     expect(hub.focus).toBeNull();
   });
 
@@ -64,6 +65,6 @@ describe('buildReviewHub', () => {
     expect(draft.sections[0]?.labId).toBe('making');
     const unknown = buildReviewHub(index, { includeDrafts: false, pathname: '/labs/nope/lessons/x' });
     expect(unknown.focus).toBeNull();
-    expect(unknown.sections.map((s) => s.labId)).toEqual(['making', 'plant', 'animal', 'insect']);
+    expect(unknown.sections.map((s) => s.labId)).toEqual(['making', 'plant', 'animal', 'insect', 'cooking']);
   });
 });
