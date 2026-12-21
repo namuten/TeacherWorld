@@ -5,48 +5,147 @@
   "version": "0.1.0",
   "status": "published",
   "updatedAt": "2026-12-21",
-  "review": { "scienceReviewer": "SciencePlay Lab 콘텐츠 팀", "reviewedAt": "2026-12-21", "teacherPilot": false },
+  "review": {
+    "scienceReviewer": "SciencePlay Lab 콘텐츠 팀",
+    "reviewedAt": "2026-12-21",
+    "teacherPilot": false
+  },
   "title": "닭볶음탕 만들기",
   "keyQuestion": {
     "g3-4": "닭을 먼저 3분 데쳐 헹구고, 채소는 왜 순서대로 나누어 넣을까요?",
     "g5-6": "닭볶음탕에서 닭 데치기와 재료별 익는 시간 차이, 졸이기 원리는 어떻게 이어질까요?"
   },
   "summary": "3D 냄비에서 닭을 3분 데쳐 찬물에 헹군 뒤, 익는 데 오래 걸리는 감자·당근부터 먼저 넣고 양파, 대파·청양고추를 차례로 넣어 깔끔하고 진한 닭볶음탕을 끓이는 과학을 배워요.",
-  "gradeBands": ["g3-4", "g5-6"],
+  "gradeBands": [
+    "g3-4",
+    "g5-6"
+  ],
   "defaultMinutes": 40,
   "sessionPlans": [
-    { "minutes": 40, "skipStepIds": [] },
-    { "minutes": 60, "skipStepIds": [], "durationOverrides": { "observe-prep": 18, "observe-braise": 20, "explain": 8, "quiz": 8 } }
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "observe-prep": 18,
+        "observe-braise": 20,
+        "explain": 8,
+        "quiz": 8
+      }
+    }
   ],
   "objectives": [
-    { "id": "o1", "text": "닭볶음탕을 만드는 순서를 차례대로 설명해요." },
-    { "id": "o2", "text": "닭을 끓는 물에 3분 데쳐 찬물에 헹구면 국물이 깔끔해지는 까닭을 알아요." },
-    { "id": "o3", "text": "단단한 감자·당근과 빨리 익는 양파·대파를 시간 차를 두고 넣는 이유를 설명해요." }
+    {
+      "id": "o1",
+      "text": "닭볶음탕을 만드는 순서를 차례대로 설명해요."
+    },
+    {
+      "id": "o2",
+      "text": "닭을 끓는 물에 3분 데쳐 찬물에 헹구면 국물이 깔끔해지는 까닭을 알아요."
+    },
+    {
+      "id": "o3",
+      "text": "단단한 감자·당근과 빨리 익는 양파·대파를 시간 차를 두고 넣는 이유를 설명해요."
+    }
   ],
-  "concepts": ["heat-food-change", "blanching-and-cooling", "braising-and-concentration"],
+  "concepts": [
+    "heat-food-change",
+    "blanching-and-cooling",
+    "braising-and-concentration"
+  ],
   "curriculumLinks": [
-    { "framework": "kr-2022", "gradeGroup": "3-4", "subject": "과학", "area": "물질", "alignment": "enrichment", "note": { "ko": "열에 의한 식재료의 익는 속도 차이와 수분 증발에 따른 국물 농축 관찰. 성취기준 코드 미확인 — NCIC 원문 확인 필요." } },
-    { "framework": "kr-2022", "gradeGroup": "5-6", "subject": "실과", "alignment": "core", "note": { "ko": "복합 재료 조림 요리의 단계별 손질과 화기 안전. 성취기준 코드 미확인 — NCIC 원문 확인 필요." } }
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "물질",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "열에 의한 식재료의 익는 속도 차이와 수분 증발에 따른 국물 농축 관찰. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "5-6",
+      "subject": "실과",
+      "alignment": "core",
+      "note": {
+        "ko": "복합 재료 조림 요리의 단계별 손질과 화기 안전. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    }
   ],
   "misconceptions": [
-    { "id": "mc-all-at-once", "belief": { "ko": "감자, 당근, 양파, 대파를 처음부터 냄비에 한꺼번에 다 넣으면 시간도 줄고 똑같이 맛있게 익는다." }, "correction": { "ko": "단단한 감자와 당근은 익는 데 15분 이상 걸리지만 양파와 대파는 빨리 익는다. 한꺼번에 넣으면 양파와 대파가 뭉개지고 향이 날아가므로 단단한 채소부터 순서대로 넣는다." } },
-    { "id": "mc-skip-parboil", "belief": { "ko": "닭을 끓는 물에 먼저 데치면 맛이 다 빠져 버리므로 생닭 그대로 바로 양념에 끓여야 한다." }, "correction": { "ko": "닭을 3분만 데쳐 찬물에 헹구면 겉면의 기름기와 불순물, 잡내가 빠져 국물이 탁해지지 않고 깔끔해진다." } }
+    {
+      "id": "mc-all-at-once",
+      "belief": {
+        "ko": "감자, 당근, 양파, 대파를 처음부터 냄비에 한꺼번에 다 넣으면 시간도 줄고 똑같이 맛있게 익는다."
+      },
+      "correction": {
+        "ko": "단단한 감자와 당근은 익는 데 15분 이상 걸리지만 양파와 대파는 빨리 익는다. 한꺼번에 넣으면 양파와 대파가 뭉개지고 향이 날아가므로 단단한 채소부터 순서대로 넣는다."
+      }
+    },
+    {
+      "id": "mc-skip-parboil",
+      "belief": {
+        "ko": "닭을 끓는 물에 먼저 데치면 맛이 다 빠져 버리므로 생닭 그대로 바로 양념에 끓여야 한다."
+      },
+      "correction": {
+        "ko": "닭을 3분만 데쳐 찬물에 헹구면 겉면의 기름기와 불순물, 잡내가 빠져 국물이 탁해지지 않고 깔끔해진다."
+      }
+    }
   ],
   "kit": {
     "buildUnit": "group",
     "parts": [],
     "extraMaterials": [
-      { "name": { "ko": "닭 토막 · 물" }, "qty": "800g · 500mL (2인분)" },
-      { "name": { "ko": "감자 · 양파 · 당근" }, "qty": "2개 · 1/2개 · 1/3개" },
-      { "name": { "ko": "대파 · 청양고추" }, "qty": "1/2대 · 1개 (매운맛 조절)" },
-      { "name": { "ko": "고춧가루 · 고추장 · 진간장" }, "qty": "3T · 1T · 3T" },
-      { "name": { "ko": "다진마늘 · 설탕 · 후춧가루" }, "qty": "1T · 1T · 약간" },
-      { "name": { "ko": "큰 냄비, 도마, 안전칼, 양념 볼, 국자" }, "qty": "각 1개" }
+      {
+        "name": {
+          "ko": "닭 토막 · 물"
+        },
+        "qty": "800g · 500mL (2인분)"
+      },
+      {
+        "name": {
+          "ko": "감자 · 양파 · 당근"
+        },
+        "qty": "2개 · 1/2개 · 1/3개"
+      },
+      {
+        "name": {
+          "ko": "대파 · 청양고추"
+        },
+        "qty": "1/2대 · 1개 (매운맛 조절)"
+      },
+      {
+        "name": {
+          "ko": "고춧가루 · 고추장 · 진간장"
+        },
+        "qty": "3T · 1T · 3T"
+      },
+      {
+        "name": {
+          "ko": "다진마늘 · 설탕 · 후춧가루"
+        },
+        "qty": "1T · 1T · 약간"
+      },
+      {
+        "name": {
+          "ko": "큰 냄비, 도마, 안전칼, 양념 볼, 국자"
+        },
+        "qty": "각 1개"
+      }
     ]
   },
   "safety": [
-    { "ko": "생닭을 다룬 도마와 칼, 손은 바로 깨끗이 씻어 채소에 닿지 않게 해요." },
-    { "ko": "큰 냄비를 오래 끓일 때는 뜨거운 국물이 튀지 않게 주의하고, 불 조절은 어른과 함께해요." }
+    {
+      "ko": "생닭을 다룬 도마와 칼, 손은 바로 깨끗이 씻어 채소에 닿지 않게 해요."
+    },
+    {
+      "ko": "큰 냄비를 오래 끓일 때는 뜨거운 국물이 튀지 않게 주의하고, 불 조절은 어른과 함께해요."
+    }
   ],
   "steps": [
     {
@@ -55,26 +154,101 @@
       "title": "깔끔하고 진한 닭볶음탕",
       "durationMin": 4,
       "hook": "닭을 먼저 3분 데쳐 헹구고, 감자·양파·대파를 세 번에 나누어 넣는 까닭은 무엇일까요?",
-      "showKeyQuestion": true
+      "showKeyQuestion": true,
+      "media": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/hero.webp",
+          "alt": {
+            "ko": "완성된 닭볶음탕. 빨갛고 진한 양념에 닭고기, 감자, 당근, 양파, 대파가 어우러진 그릇"
+          },
+          "caption": "완성된 닭볶음탕"
+        },
+        {
+          "id": "ingredients",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/ingredients.webp",
+          "alt": {
+            "ko": "닭볶음탕 2인분 재료(닭 토막 800g, 감자 2개, 양파 1/2개, 당근 1/3개, 대파 1/2대, 청양고추 1개, 물 500mL)와 양념(고춧가루 3T, 고추장 1T, 진간장 3T, 다진마늘 1T, 설탕 1T, 후춧가루 약간) 사진"
+          },
+          "caption": "재료와 양념 (2인분 기준 · 1T=15mL, 1t=5mL)"
+        }
+      ]
     },
     {
       "id": "observe-prep",
       "kind": "observe",
       "title": "3D 닭 3분 데치기·채소 썰기·양념장 섞기",
       "durationMin": 12,
-      "subject": { "type": "model", "model": { "id": "dakbokkeumtang-prep", "kind": "model", "src": "cooking:dakbokkeumtang?stage=prep", "alt": { "ko": "3D 냄비에서 닭을 3분 데쳐 헹구고 도마에서 감자·당근·양파·대파를 썬 뒤 빨간 양념장을 섞는 화면" } } },
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "dakbokkeumtang-prep",
+          "kind": "model",
+          "src": "cooking:dakbokkeumtang?stage=prep",
+          "alt": {
+            "ko": "3D 냄비에서 닭을 3분 데쳐 헹구고 도마에서 감자·당근·양파·대파를 썬 뒤 빨간 양념장을 섞는 화면"
+          }
+        }
+      },
       "prompts": [
         "1번 닭 3분 데쳐 헹구기, 2번 채소 썰기, 3번 양념장 섞기를 차례대로 눌러 보세요.",
         "닭을 먼저 3분 데쳐 찬물에 헹구면 본 요리 국물이 어떻게 달라질까요?"
       ],
-      "hints": [{ "id": "h1", "level": 1, "text": "겉의 기름기와 불순물이 먼저 빠져나가 국물이 맑고 깔끔해져요." }]
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "겉의 기름기와 불순물이 먼저 빠져나가 국물이 맑고 깔끔해져요."
+        }
+      ],
+      "media": [
+        {
+          "id": "ref-step-01",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/step-01.webp",
+          "alt": {
+            "ko": "끓는 물 냄비에서 닭 토막을 3분 초벌 데치는 사진"
+          },
+          "caption": "① 닭 끓는 물 3분 데쳐 찬물 헹구기"
+        },
+        {
+          "id": "ref-step-02",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/step-02.webp",
+          "alt": {
+            "ko": "큼직하게 썬 감자·당근·양파와 어슷 썬 대파·고추 사진"
+          },
+          "caption": "② 감자·당근·양파·대파·고추 썰기"
+        },
+        {
+          "id": "ref-step-03",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/step-03.webp",
+          "alt": {
+            "ko": "그릇에 고춧가루·고추장·진간장·마늘·설탕·후추를 섞은 양념장 사진"
+          },
+          "caption": "③ 양념장 재료 모두 섞기"
+        }
+      ]
     },
     {
       "id": "observe-braise",
       "kind": "observe",
       "title": "3D 시간 차로 채소 넣고 진하게 졸이기",
       "durationMin": 12,
-      "subject": { "type": "model", "model": { "id": "dakbokkeumtang-braise", "kind": "model", "src": "cooking:dakbokkeumtang?stage=braise", "alt": { "ko": "3D 냄비에 닭·감자·당근·양념장·물 500mL를 15분 끓인 뒤 양파를 넣어 10분, 대파·고추를 넣어 3분 더 졸이는 화면" } } },
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "dakbokkeumtang-braise",
+          "kind": "model",
+          "src": "cooking:dakbokkeumtang?stage=braise",
+          "alt": {
+            "ko": "3D 냄비에 닭·감자·당근·양념장·물 500mL를 15분 끓인 뒤 양파를 넣어 10분, 대파·고추를 넣어 3분 더 졸이는 화면"
+          }
+        }
+      },
       "prompts": [
         "1번 닭·감자·당근 15분 끓이기, 2번 양파 넣고 10분 졸이기, 3번 대파·고추 넣고 3분 마무리를 차례대로 눌러 보세요.",
         "감자·당근, 양파, 대파를 한꺼번에 넣지 않고 15분 → 10분 → 3분으로 나누어 넣는 까닭은 무엇일까요?"
@@ -82,11 +256,70 @@
       "prediction": {
         "question": "감자·당근과 함께 대파를 맨 처음부터 28분 동안 푹 끓이면 대파는 어떻게 될까요?",
         "choices": [
-          { "id": "overcooked", "text": "너무 물러져 형태가 흐트러지고 상큼한 향이 날아가요." },
-          { "id": "still-raw", "text": "감자보다 단단해서 끝까지 안 익어요." }
+          {
+            "id": "overcooked",
+            "text": "너무 물러져 형태가 흐트러지고 상큼한 향이 날아가요."
+          },
+          {
+            "id": "still-raw",
+            "text": "감자보다 단단해서 끝까지 안 익어요."
+          }
         ]
       },
-      "hints": [{ "id": "h1", "level": 1, "text": "단단한 뿌리채소(감자·당근)는 오래 익혀야 하고, 잎채소(대파)는 잠깐만 끓여야 식감과 향이 살아요." }]
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "단단한 뿌리채소(감자·당근)는 오래 익혀야 하고, 잎채소(대파)는 잠깐만 끓여야 식감과 향이 살아요."
+        }
+      ],
+      "media": [
+        {
+          "id": "ref-step-04",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/step-04.webp",
+          "alt": {
+            "ko": "냄비에 닭과 감자·당근·양념장·물을 담은 사진"
+          },
+          "caption": "④ 닭·감자·당근·양념장·물 500mL 넣기"
+        },
+        {
+          "id": "ref-step-05",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/step-05.webp",
+          "alt": {
+            "ko": "빨간 양념 국물이 보글보글 끓는 사진"
+          },
+          "caption": "⑤ 센 불 끓어오르면 중불 15분 끓이기"
+        },
+        {
+          "id": "ref-step-06",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/step-06.webp",
+          "alt": {
+            "ko": "냄비에 양파를 추가해 졸이는 사진"
+          },
+          "caption": "⑥ 양파 넣고 10분 더 졸이기"
+        },
+        {
+          "id": "ref-step-07",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/step-07.webp",
+          "alt": {
+            "ko": "마지막으로 대파와 청양고추를 올려 끓이는 사진"
+          },
+          "caption": "⑦ 대파·청양고추 넣고 3분 더 끓이기"
+        },
+        {
+          "id": "ref-step-08",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/step-08.webp",
+          "alt": {
+            "ko": "완성된 닭볶음탕을 그릇에 담은 사진"
+          },
+          "caption": "⑧ 그릇에 담아 완성하기"
+        }
+      ]
     },
     {
       "id": "explain",
@@ -99,13 +332,30 @@
         "그다음 양파를 넣어 10분 졸이고, 마지막에 대파와 청양고추(매운맛 조절)를 넣어 3분만 더 끓이면 모든 재료가 알맞게 익고 국물이 진해져요."
       ],
       "keyTerms": [
-        { "term": { "ko": "초벌 데치기" }, "definition": "고기를 본 요리 전에 잠깐 끓는 물에 데쳐 헹궈 기름기와 잡내를 빼는 손질이에요." },
-        { "term": { "ko": "시간 차 투입" }, "definition": "재료마다 익는 속도가 달라 단단한 재료부터 순서대로 냄비에 넣는 방법이에요." }
+        {
+          "term": {
+            "ko": "초벌 데치기"
+          },
+          "definition": "고기를 본 요리 전에 잠깐 끓는 물에 데쳐 헹궈 기름기와 잡내를 빼는 손질이에요."
+        },
+        {
+          "term": {
+            "ko": "시간 차 투입"
+          },
+          "definition": "재료마다 익는 속도가 달라 단단한 재료부터 순서대로 냄비에 넣는 방법이에요."
+        }
       ],
-      "misconceptionIds": ["mc-all-at-once", "mc-skip-parboil"],
+      "misconceptionIds": [
+        "mc-all-at-once",
+        "mc-skip-parboil"
+      ],
       "realWorld": [
-        { "text": "카레를 끓일 때도 감자와 당근을 먼저 익히고 부드러운 재료는 나중에 넣어요." },
-        { "text": "갈비찜이나 수육을 만들 때도 고기를 먼저 데쳐 헹구면 국물이 맑고 깔끔해져요." }
+        {
+          "text": "카레를 끓일 때도 감자와 당근을 먼저 익히고 부드러운 재료는 나중에 넣어요."
+        },
+        {
+          "text": "갈비찜이나 수육을 만들 때도 고기를 먼저 데쳐 헹구면 국물이 맑고 깔끔해져요."
+        }
       ]
     },
     {
@@ -114,19 +364,40 @@
       "title": "확인 문제",
       "durationMin": 5,
       "revealMode": "teacher",
-      "shortSessionItemIds": ["q1", "q2", "q3"],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
       "items": [
         {
           "id": "q1",
           "type": "ordering",
           "prompt": "닭볶음탕 냄비에 재료를 넣고 끓이는 알맞은 순서대로 놓아 보세요.",
           "items": [
-            { "id": "s-onion", "text": "양파 넣고 10분 더 졸이기" },
-            { "id": "s-parboil", "text": "닭을 끓는 물에 3분 데쳐 찬물에 헹구기" },
-            { "id": "s-scallion", "text": "대파·청양고추 넣고 3분 더 끓여 마무리하기" },
-            { "id": "s-root", "text": "닭·감자·당근·양념장·물 500mL 넣고 중불 15분 끓이기" }
+            {
+              "id": "s-onion",
+              "text": "양파 넣고 10분 더 졸이기"
+            },
+            {
+              "id": "s-parboil",
+              "text": "닭을 끓는 물에 3분 데쳐 찬물에 헹구기"
+            },
+            {
+              "id": "s-scallion",
+              "text": "대파·청양고추 넣고 3분 더 끓여 마무리하기"
+            },
+            {
+              "id": "s-root",
+              "text": "닭·감자·당근·양념장·물 500mL 넣고 중불 15분 끓이기"
+            }
           ],
-          "answer": ["s-parboil", "s-root", "s-onion", "s-scallion"],
+          "answer": [
+            "s-parboil",
+            "s-root",
+            "s-onion",
+            "s-scallion"
+          ],
           "feedback": {
             "correct": "맞아요! 닭 데쳐 헹구기, 닭·감자·당근 15분, 양파 10분, 대파·고추 3분 순서예요.",
             "incorrect": "다시 생각해 봐요. 감자·당근, 양파, 대파 중 어느 재료가 가장 단단해서 오래 익어야 했나요?"
@@ -138,11 +409,22 @@
           "multiSelect": false,
           "prompt": "닭을 끓는 물에 3분 데쳐 찬물에 헹군 뒤 요리하는 까닭은 무엇인가요?",
           "choices": [
-            { "id": "c-clean", "text": "겉의 기름기와 불순물을 빼내 국물을 깔끔하게 만들려고요." },
-            { "id": "c-sweet", "text": "닭고기에서 단맛이 저절로 나오게 하려고요." },
-            { "id": "c-freeze", "text": "닭고기를 얼려서 딱딱하게 만들려고요." }
+            {
+              "id": "c-clean",
+              "text": "겉의 기름기와 불순물을 빼내 국물을 깔끔하게 만들려고요."
+            },
+            {
+              "id": "c-sweet",
+              "text": "닭고기에서 단맛이 저절로 나오게 하려고요."
+            },
+            {
+              "id": "c-freeze",
+              "text": "닭고기를 얼려서 딱딱하게 만들려고요."
+            }
           ],
-          "answer": ["c-clean"],
+          "answer": [
+            "c-clean"
+          ],
           "misconceptionId": "mc-skip-parboil",
           "feedback": {
             "correct": "맞아요! 3분 데쳐 헹구면 불순물과 잡내가 빠져 국물이 깔끔해져요.",
@@ -173,7 +455,18 @@
         "중불에 졸이면서 수분이 증발해 양념이 진하게 배어들고, 매운맛은 청양고추 양으로 조절해요."
       ],
       "reflection": "여러 채소가 들어가는 찌개나 카레를 끓일 때 어떤 재료를 먼저 넣고 어떤 재료를 나중에 넣으면 좋을까요?",
-      "homeConnection": "집에서 어른과 함께 카레나 닭볶음탕을 만들 때 감자·양파·대파를 넣는 시간을 직접 재어 기록해 봐요."
+      "homeConnection": "집에서 어른과 함께 카레나 닭볶음탕을 만들 때 감자·양파·대파를 넣는 시간을 직접 재어 기록해 봐요.",
+      "media": [
+        {
+          "id": "finish-hero",
+          "kind": "image",
+          "src": "assets/content/cooking/dakbokkeumtang-01/hero.webp",
+          "alt": {
+            "ko": "완성된 닭볶음탕. 빨갛고 진한 양념에 닭고기, 감자, 당근, 양파, 대파가 어우러진 그릇"
+          },
+          "caption": "완성된 닭볶음탕"
+        }
+      ]
     }
   ],
   "webtoon": {
@@ -222,5 +515,25 @@
         }
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "id": "hero",
+      "kind": "image",
+      "src": "assets/content/cooking/dakbokkeumtang-01/hero.webp",
+      "alt": {
+        "ko": "완성된 닭볶음탕. 빨갛고 진한 양념에 닭고기, 감자, 당근, 양파, 대파가 어우러진 그릇"
+      },
+      "caption": "완성된 닭볶음탕"
+    },
+    {
+      "id": "ingredients",
+      "kind": "image",
+      "src": "assets/content/cooking/dakbokkeumtang-01/ingredients.webp",
+      "alt": {
+        "ko": "닭볶음탕 2인분 재료(닭 토막 800g, 감자 2개, 양파 1/2개, 당근 1/3개, 대파 1/2대, 청양고추 1개, 물 500mL)와 양념(고춧가루 3T, 고추장 1T, 진간장 3T, 다진마늘 1T, 설탕 1T, 후춧가루 약간) 사진"
+      },
+      "caption": "재료와 양념 (2인분 기준 · 1T=15mL, 1t=5mL)"
+    }
+  ]
 }

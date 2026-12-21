@@ -5,46 +5,135 @@
   "version": "0.1.0",
   "status": "published",
   "updatedAt": "2026-12-21",
-  "review": { "scienceReviewer": "SciencePlay Lab 콘텐츠 팀", "reviewedAt": "2026-12-21", "teacherPilot": false },
+  "review": {
+    "scienceReviewer": "SciencePlay Lab 콘텐츠 팀",
+    "reviewedAt": "2026-12-21",
+    "teacherPilot": false
+  },
   "title": "메추리알 조림 만들기",
   "keyQuestion": {
     "g3-4": "삶은 메추리알을 왜 찬물에 식히고, 올리고당은 왜 마지막에 넣을까요?",
     "g5-6": "메추리알 조림에서 찬물 식힘과 조림 중 수분 증발, 마지막 올리고당은 각각 어떤 원리일까요?"
   },
   "summary": "3D 냄비에서 메추리알을 8분 삶아 찬물에 식혀 껍질을 벗긴 뒤, 간장 양념에 8분 졸이고 마지막 2분에 꽈리고추와 올리고당을 넣어 윤기 나게 완성하는 과학 원리를 배워요.",
-  "gradeBands": ["g3-4", "g5-6"],
+  "gradeBands": [
+    "g3-4",
+    "g5-6"
+  ],
   "defaultMinutes": 40,
   "sessionPlans": [
-    { "minutes": 40, "skipStepIds": [] },
-    { "minutes": 60, "skipStepIds": [], "durationOverrides": { "observe-prep": 18, "observe-braise": 20, "explain": 8, "quiz": 8 } }
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "observe-prep": 18,
+        "observe-braise": 20,
+        "explain": 8,
+        "quiz": 8
+      }
+    }
   ],
   "objectives": [
-    { "id": "o1", "text": "메추리알 조림을 만드는 순서를 차례대로 설명해요." },
-    { "id": "o2", "text": "삶은 메추리알을 찬물에 식히면 껍질이 잘 벗겨지는 까닭을 알아요." },
-    { "id": "o3", "text": "양념을 끓여 졸이면 국물이 진해져 색과 간이 배고, 올리고당을 마지막에 넣으면 윤기가 살아나는 것을 설명해요." }
+    {
+      "id": "o1",
+      "text": "메추리알 조림을 만드는 순서를 차례대로 설명해요."
+    },
+    {
+      "id": "o2",
+      "text": "삶은 메추리알을 찬물에 식히면 껍질이 잘 벗겨지는 까닭을 알아요."
+    },
+    {
+      "id": "o3",
+      "text": "양념을 끓여 졸이면 국물이 진해져 색과 간이 배고, 올리고당을 마지막에 넣으면 윤기가 살아나는 것을 설명해요."
+    }
   ],
-  "concepts": ["heat-food-change", "blanching-and-cooling", "braising-and-concentration"],
+  "concepts": [
+    "heat-food-change",
+    "blanching-and-cooling",
+    "braising-and-concentration"
+  ],
   "curriculumLinks": [
-    { "framework": "kr-2022", "gradeGroup": "3-4", "subject": "과학", "area": "물질", "alignment": "enrichment", "note": { "ko": "물의 증발과 용액의 진하기 변화 및 열에 의한 달걀 굳기 관찰. 성취기준 코드 미확인 — NCIC 원문 확인 필요." } },
-    { "framework": "kr-2022", "gradeGroup": "5-6", "subject": "실과", "alignment": "core", "note": { "ko": "간단한 조림 반찬의 조리 순서와 안전한 화기 다루기. 성취기준 코드 미확인 — NCIC 원문 확인 필요." } }
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "물질",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "물의 증발과 용액의 진하기 변화 및 열에 의한 달걀 굳기 관찰. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "5-6",
+      "subject": "실과",
+      "alignment": "core",
+      "note": {
+        "ko": "간단한 조림 반찬의 조리 순서와 안전한 화기 다루기. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    }
   ],
   "misconceptions": [
-    { "id": "mc-peel-hot", "belief": { "ko": "삶은 메추리알은 뜨거울 때 바로 까야 껍질이 잘 벗겨진다." }, "correction": { "ko": "뜨거운 메추리알을 찬물에 바로 식히면 속 흰자가 껍질보다 빠르게 수축해 틈이 생기므로 껍질이 깔끔하게 벗겨진다." } },
-    { "id": "mc-oligo-first", "belief": { "ko": "올리고당은 간장과 함께 맨 처음부터 오래 끓여야 윤기가 잘 난다." }, "correction": { "ko": "올리고당을 처음부터 오래 끓이면 쉽게 탈 수 있고 단맛과 윤기가 약해진다. 마지막 2분에 넣어야 메추리알 겉에 매끈한 윤기가 돈다." } }
+    {
+      "id": "mc-peel-hot",
+      "belief": {
+        "ko": "삶은 메추리알은 뜨거울 때 바로 까야 껍질이 잘 벗겨진다."
+      },
+      "correction": {
+        "ko": "뜨거운 메추리알을 찬물에 바로 식히면 속 흰자가 껍질보다 빠르게 수축해 틈이 생기므로 껍질이 깔끔하게 벗겨진다."
+      }
+    },
+    {
+      "id": "mc-oligo-first",
+      "belief": {
+        "ko": "올리고당은 간장과 함께 맨 처음부터 오래 끓여야 윤기가 잘 난다."
+      },
+      "correction": {
+        "ko": "올리고당을 처음부터 오래 끓이면 쉽게 탈 수 있고 단맛과 윤기가 약해진다. 마지막 2분에 넣어야 메추리알 겉에 매끈한 윤기가 돈다."
+      }
+    }
   ],
   "kit": {
     "buildUnit": "group",
     "parts": [],
     "extraMaterials": [
-      { "name": { "ko": "메추리알 · 꽈리고추" }, "qty": "20개 · 5개 (2인분)" },
-      { "name": { "ko": "물 · 소금" }, "qty": "150mL · 1t (삶을 때)" },
-      { "name": { "ko": "간장 · 맛술 · 올리고당 · 통깨" }, "qty": "3T · 1T · 1T · 약간" },
-      { "name": { "ko": "냄비, 찬물 볼, 도마, 안전칼, 숟가락" }, "qty": "각 1개" }
+      {
+        "name": {
+          "ko": "메추리알 · 꽈리고추"
+        },
+        "qty": "20개 · 5개 (2인분)"
+      },
+      {
+        "name": {
+          "ko": "물 · 소금"
+        },
+        "qty": "150mL · 1t (삶을 때)"
+      },
+      {
+        "name": {
+          "ko": "간장 · 맛술 · 올리고당 · 통깨"
+        },
+        "qty": "3T · 1T · 1T · 약간"
+      },
+      {
+        "name": {
+          "ko": "냄비, 찬물 볼, 도마, 안전칼, 숟가락"
+        },
+        "qty": "각 1개"
+      }
     ]
   },
   "safety": [
-    { "ko": "끓는 물에 메추리알을 넣을 때는 튀지 않게 국자로 천천히 담가요." },
-    { "ko": "조림 양념은 설탕·올리고당 성분 때문에 매우 뜨거우므로 불 조절과 젓기는 어른과 함께해요." }
+    {
+      "ko": "끓는 물에 메추리알을 넣을 때는 튀지 않게 국자로 천천히 담가요."
+    },
+    {
+      "ko": "조림 양념은 설탕·올리고당 성분 때문에 매우 뜨거우므로 불 조절과 젓기는 어른과 함께해요."
+    }
   ],
   "steps": [
     {
@@ -53,14 +142,44 @@
       "title": "반짝반짝 윤기 나는 메추리알 조림",
       "durationMin": 4,
       "hook": "작은 메추리알 껍질을 깔끔하게 벗기고, 갈색 간장 빛과 반짝이는 윤기를 내는 비밀은 무엇일까요?",
-      "showKeyQuestion": true
+      "showKeyQuestion": true,
+      "media": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/hero.webp",
+          "alt": {
+            "ko": "완성된 메추리알 조림. 반짝이는 갈색 간장 윤기가 도는 메추리알과 초록 꽈리고추"
+          },
+          "caption": "완성된 메추리알 조림"
+        },
+        {
+          "id": "ingredients",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/ingredients.webp",
+          "alt": {
+            "ko": "메추리알 조림 2인분 재료(메추리알 20개, 꽈리고추 5개, 물 150mL)와 양념(간장 3T, 맛술 1T, 올리고당 1T, 소금 1t, 통깨 약간) 사진"
+          },
+          "caption": "재료와 양념 (2인분 기준 · 1T=15mL, 1t=5mL)"
+        }
+      ]
     },
     {
       "id": "observe-prep",
       "kind": "observe",
       "title": "3D 메추리알 삶기·찬물 식힘·꽈리고추 손질",
       "durationMin": 12,
-      "subject": { "type": "model", "model": { "id": "quail-eggs-prep", "kind": "model", "src": "cooking:quail-eggs?stage=prep", "alt": { "ko": "3D 냄비에서 메추리알을 8분 삶아 찬물에 식혀 껍질을 벗기고 꽈리고추를 써는 화면" } } },
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "quail-eggs-prep",
+          "kind": "model",
+          "src": "cooking:quail-eggs?stage=prep",
+          "alt": {
+            "ko": "3D 냄비에서 메추리알을 8분 삶아 찬물에 식혀 껍질을 벗기고 꽈리고추를 써는 화면"
+          }
+        }
+      },
       "prompts": [
         "1번 8분 삶기, 2번 찬물 식혀 껍질 벗기기, 3번 꽈리고추 썰기를 차례대로 눌러 보세요.",
         "삶은 메추리알을 찬물에 담그면 껍질이 왜 훨씬 잘 벗겨질까요?"
@@ -68,23 +187,109 @@
       "prediction": {
         "question": "삶은 메추리알을 찬물에 바로 식히면 껍질 안쪽에서는 어떤 일이 일어날까요?",
         "choices": [
-          { "id": "shrink-gap", "text": "안쪽 흰자가 살짝 줄어들어 껍질과 틈이 생겨 잘 벗겨져요." },
-          { "id": "stick-tight", "text": "흰자가 껍질에 더 단단히 달라붙어요." }
+          {
+            "id": "shrink-gap",
+            "text": "안쪽 흰자가 살짝 줄어들어 껍질과 틈이 생겨 잘 벗겨져요."
+          },
+          {
+            "id": "stick-tight",
+            "text": "흰자가 껍질에 더 단단히 달라붙어요."
+          }
         ]
       },
-      "hints": [{ "id": "h1", "level": 1, "text": "온도가 내려갈 때 흰자와 껍질이 줄어드는 정도가 달라 사이에 작은 틈이 생겨요." }]
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "온도가 내려갈 때 흰자와 껍질이 줄어드는 정도가 달라 사이에 작은 틈이 생겨요."
+        }
+      ],
+      "media": [
+        {
+          "id": "ref-step-01",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/step-01.webp",
+          "alt": {
+            "ko": "끓는 물 냄비에서 메추리알을 삶는 사진"
+          },
+          "caption": "① 소금 1t 넣은 끓는 물에 8분 삶기"
+        },
+        {
+          "id": "ref-step-02",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/step-02.webp",
+          "alt": {
+            "ko": "찬물 그릇에서 매끈하게 껍질을 벗긴 하얀 메추리알 사진"
+          },
+          "caption": "② 찬물에 식혀 껍질 벗기기"
+        },
+        {
+          "id": "ref-step-03",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/step-03.webp",
+          "alt": {
+            "ko": "도마 위에 먹기 좋게 썬 초록 꽈리고추 사진"
+          },
+          "caption": "③ 꽈리고추 꼭지 떼고 썰기"
+        }
+      ]
     },
     {
       "id": "observe-braise",
       "kind": "observe",
       "title": "3D 간장 양념에 졸이고 올리고당 마무리",
       "durationMin": 12,
-      "subject": { "type": "model", "model": { "id": "quail-eggs-braise", "kind": "model", "src": "cooking:quail-eggs?stage=braise", "alt": { "ko": "3D 냄비에 물 150mL·간장·맛술을 끓여 메추리알을 8분 졸이고 마지막에 꽈리고추·올리고당·통깨를 넣는 화면" } } },
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "quail-eggs-braise",
+          "kind": "model",
+          "src": "cooking:quail-eggs?stage=braise",
+          "alt": {
+            "ko": "3D 냄비에 물 150mL·간장·맛술을 끓여 메추리알을 8분 졸이고 마지막에 꽈리고추·올리고당·통깨를 넣는 화면"
+          }
+        }
+      },
       "prompts": [
         "1번 간장 양념 끓이기, 2번 메추리알 8분 졸이기, 3번 꽈리고추·올리고당·통깨 마무리를 차례대로 눌러 보세요.",
         "졸이는 동안 물이 수증기로 날아가면 간장 국물의 진하기와 메추리알 색은 어떻게 변하나요?"
       ],
-      "hints": [{ "id": "h1", "level": 1, "text": "물이 증발해 양념이 진해지고, 가끔 저어 주면 메추리알 전체에 갈색 빛이 고루 배어요." }]
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "물이 증발해 양념이 진해지고, 가끔 저어 주면 메추리알 전체에 갈색 빛이 고루 배어요."
+        }
+      ],
+      "media": [
+        {
+          "id": "ref-step-04",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/step-04.webp",
+          "alt": {
+            "ko": "냄비에서 갈색 간장 양념 국물을 끓이는 사진"
+          },
+          "caption": "④ 물 150mL·간장 3T·맛술 1T 끓이기"
+        },
+        {
+          "id": "ref-step-05",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/step-05.webp",
+          "alt": {
+            "ko": "간장 양념에 메추리알이 갈색으로 졸여지는 사진"
+          },
+          "caption": "⑤ 메추리알 넣고 중불 8분 졸이기"
+        },
+        {
+          "id": "ref-step-06",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/step-06.webp",
+          "alt": {
+            "ko": "꽈리고추와 올리고당·통깨로 윤기 나게 완성된 사진"
+          },
+          "caption": "⑥ 꽈리고추·올리고당 2분, 통깨 뿌리기"
+        }
+      ]
     },
     {
       "id": "explain",
@@ -97,13 +302,30 @@
         "마지막에 꽈리고추 5개와 올리고당 1큰술을 넣고 2분만 더 졸여 통깨를 뿌리면 고추의 초록빛과 매끈한 윤기가 살아나요."
       ],
       "keyTerms": [
-        { "term": { "ko": "졸이기(농축)" }, "definition": "국물을 끓여 물을 수증기로 날려 보내 양념을 진하게 만들고 재료에 간을 배게 하는 조리법이에요." },
-        { "term": { "ko": "열수축과 껍질 벗김" }, "definition": "뜨거운 삶은 알을 찬물에 식힐 때 안쪽 흰자가 수축해 껍질과 쉽게 떨어지는 현상이에요." }
+        {
+          "term": {
+            "ko": "졸이기(농축)"
+          },
+          "definition": "국물을 끓여 물을 수증기로 날려 보내 양념을 진하게 만들고 재료에 간을 배게 하는 조리법이에요."
+        },
+        {
+          "term": {
+            "ko": "열수축과 껍질 벗김"
+          },
+          "definition": "뜨거운 삶은 알을 찬물에 식힐 때 안쪽 흰자가 수축해 껍질과 쉽게 떨어지는 현상이에요."
+        }
       ],
-      "misconceptionIds": ["mc-peel-hot", "mc-oligo-first"],
+      "misconceptionIds": [
+        "mc-peel-hot",
+        "mc-oligo-first"
+      ],
       "realWorld": [
-        { "text": "삶은 달걀도 찬물에 식혀야 껍질이 흰자까지 뜯기지 않고 깨끗이 벗겨져요." },
-        { "text": "감자조림이나 연근조림도 마지막에 물엿·올리고당을 넣어 윤기를 내요." }
+        {
+          "text": "삶은 달걀도 찬물에 식혀야 껍질이 흰자까지 뜯기지 않고 깨끗이 벗겨져요."
+        },
+        {
+          "text": "감자조림이나 연근조림도 마지막에 물엿·올리고당을 넣어 윤기를 내요."
+        }
       ]
     },
     {
@@ -112,19 +334,40 @@
       "title": "확인 문제",
       "durationMin": 5,
       "revealMode": "teacher",
-      "shortSessionItemIds": ["q1", "q2", "q3"],
+      "shortSessionItemIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
       "items": [
         {
           "id": "q1",
           "type": "ordering",
           "prompt": "메추리알 조림을 만드는 알맞은 순서대로 놓아 보세요.",
           "items": [
-            { "id": "s-braise", "text": "물·간장·맛술 끓인 냄비에 메추리알 넣고 중불 8분 졸이기" },
-            { "id": "s-boil", "text": "소금 1작은술 넣은 끓는 물에 메추리알 8분 삶기" },
-            { "id": "s-oligo", "text": "꽈리고추와 올리고당 넣고 2분 더 졸여 통깨 뿌리기" },
-            { "id": "s-peel", "text": "찬물에 식혀 껍질 벗기고 꽈리고추 손질하기" }
+            {
+              "id": "s-braise",
+              "text": "물·간장·맛술 끓인 냄비에 메추리알 넣고 중불 8분 졸이기"
+            },
+            {
+              "id": "s-boil",
+              "text": "소금 1작은술 넣은 끓는 물에 메추리알 8분 삶기"
+            },
+            {
+              "id": "s-oligo",
+              "text": "꽈리고추와 올리고당 넣고 2분 더 졸여 통깨 뿌리기"
+            },
+            {
+              "id": "s-peel",
+              "text": "찬물에 식혀 껍질 벗기고 꽈리고추 손질하기"
+            }
           ],
-          "answer": ["s-boil", "s-peel", "s-braise", "s-oligo"],
+          "answer": [
+            "s-boil",
+            "s-peel",
+            "s-braise",
+            "s-oligo"
+          ],
           "feedback": {
             "correct": "맞아요! 8분 삶기, 찬물 식힘·껍질 벗기기, 간장 8분 졸이기, 꽈리고추·올리고당 2분 마무리 순서예요.",
             "incorrect": "다시 생각해 봐요. 메추리알 껍질은 언제 벗겼고, 올리고당은 어느 단계에 넣었나요?"
@@ -147,11 +390,22 @@
           "multiSelect": false,
           "prompt": "올리고당을 처음부터 넣지 않고 마지막 2분에 넣는 까닭은 무엇인가요?",
           "choices": [
-            { "id": "c-gloss", "text": "타지 않게 하면서 메추리알 겉에 반짝이는 윤기를 내려고요." },
-            { "id": "c-peel", "text": "메추리알 껍질을 자동으로 녹여 없애려고요." },
-            { "id": "c-freeze", "text": "뜨거운 간장 양념을 차갑게 얼리려고요." }
+            {
+              "id": "c-gloss",
+              "text": "타지 않게 하면서 메추리알 겉에 반짝이는 윤기를 내려고요."
+            },
+            {
+              "id": "c-peel",
+              "text": "메추리알 껍질을 자동으로 녹여 없애려고요."
+            },
+            {
+              "id": "c-freeze",
+              "text": "뜨거운 간장 양념을 차갑게 얼리려고요."
+            }
           ],
-          "answer": ["c-gloss"],
+          "answer": [
+            "c-gloss"
+          ],
           "misconceptionId": "mc-oligo-first",
           "feedback": {
             "correct": "맞아요! 올리고당은 마지막에 넣어야 타지 않고 매끈한 윤기가 살아나요.",
@@ -171,7 +425,18 @@
         "꽈리고추와 올리고당은 마지막 2분에 넣어야 색감과 윤기가 살아요."
       ],
       "reflection": "국물을 졸여 진하게 만드는 또 다른 우리 집 반찬에는 무엇이 있을까요?",
-      "homeConnection": "집에서 어른과 함께 삶은 달걀이나 메추리알을 찬물에 식혀 껍질을 벗겨 보고, 그냥 둔 것과 비교해 봐요."
+      "homeConnection": "집에서 어른과 함께 삶은 달걀이나 메추리알을 찬물에 식혀 껍질을 벗겨 보고, 그냥 둔 것과 비교해 봐요.",
+      "media": [
+        {
+          "id": "finish-hero",
+          "kind": "image",
+          "src": "assets/content/cooking/quail-eggs-01/hero.webp",
+          "alt": {
+            "ko": "완성된 메추리알 조림. 반짝이는 갈색 간장 윤기가 도는 메추리알과 초록 꽈리고추"
+          },
+          "caption": "완성된 메추리알 조림"
+        }
+      ]
     }
   ],
   "webtoon": {
@@ -220,5 +485,25 @@
         }
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "id": "hero",
+      "kind": "image",
+      "src": "assets/content/cooking/quail-eggs-01/hero.webp",
+      "alt": {
+        "ko": "완성된 메추리알 조림. 반짝이는 갈색 간장 윤기가 도는 메추리알과 초록 꽈리고추"
+      },
+      "caption": "완성된 메추리알 조림"
+    },
+    {
+      "id": "ingredients",
+      "kind": "image",
+      "src": "assets/content/cooking/quail-eggs-01/ingredients.webp",
+      "alt": {
+        "ko": "메추리알 조림 2인분 재료(메추리알 20개, 꽈리고추 5개, 물 150mL)와 양념(간장 3T, 맛술 1T, 올리고당 1T, 소금 1t, 통깨 약간) 사진"
+      },
+      "caption": "재료와 양념 (2인분 기준 · 1T=15mL, 1t=5mL)"
+    }
+  ]
 }

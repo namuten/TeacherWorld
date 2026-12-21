@@ -4,6 +4,7 @@ import type { WrapUpStep } from '@/contracts';
 import { getLesson } from '@/content-loader';
 import { RichText, buttonClasses, t } from '@/ui';
 import { lessonPath, lessonSlug } from '../../shared/lesson-urls';
+import { Media } from '../../shared/Media';
 import { usePlayer, useText } from '../player-context';
 import { useTypeScale } from '../type-scale';
 import { Section, StepFrame } from './StepFrame';
@@ -15,6 +16,16 @@ export function WrapUpStepView({ step }: { step: WrapUpStep }) {
   const next = step.nextLessonId ? getLesson(index, step.nextLessonId) : undefined;
   return (
     <StepFrame>
+      {step.media && step.media.length > 0 && (
+        <div className="flex flex-wrap gap-4">
+          {step.media.map((m) => (
+            <figure key={m.id} className="overflow-hidden rounded-card border border-border bg-white p-2 shadow-sm">
+              <Media media={m} band={band} className="max-h-[34vh] w-auto rounded-ui object-contain" />
+              {m.caption && <figcaption className={`mt-1.5 px-1 font-semibold text-ink-muted ${ts.meta}`}>{tx(m.caption)}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
       <Section title={t('player.takeaways')}>
         <ul className={`flex flex-col gap-3 ${ts.body}`}>
           {step.takeaways.map((x, i) => (

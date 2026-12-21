@@ -49,6 +49,18 @@ export function ObserveStepView({ step }: { step: ObserveStep }) {
           </ul>
         </Section>
       )}
+      {step.media && step.media.length > 0 && (
+        <Section title="참고 조리 사진">
+          <div className={step.media.length === 1 ? 'max-w-md' : step.media.length === 3 ? 'grid grid-cols-1 gap-3 sm:grid-cols-3' : 'grid grid-cols-1 gap-3 sm:grid-cols-2'}>
+            {step.media.map((m) => (
+              <figure key={m.id} className="overflow-hidden rounded-ui border border-border bg-white p-1.5 shadow-sm">
+                <Media media={m} band={band} className="w-full rounded-ui object-contain" />
+                {m.caption && <figcaption className="mt-1 px-1 text-sm font-semibold text-ink-muted">{tx(m.caption)}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </Section>
+      )}
       {step.prediction && <PredictionView prediction={step.prediction} />}
     </StepFrame>
   );

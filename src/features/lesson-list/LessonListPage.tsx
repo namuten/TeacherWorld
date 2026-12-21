@@ -7,6 +7,7 @@ import { INCLUDE_DRAFTS, useContent } from '../shared/content';
 import { usePrefsStore } from '../shared/prefs-store';
 import { Badge, Button, Card, SegmentedControl, StateMessage, buttonClasses, t } from '@/ui';
 import { PageHeader } from '../shared/PageHeader';
+import { Media } from '../shared/Media';
 import { lessonPath, lessonSlug, parseGrade } from '../shared/lesson-urls';
 import { WebtoonDialog } from '../webtoon/WebtoonDialog';
 
@@ -62,10 +63,12 @@ export default function LessonListPage() {
               const lesson = getLesson(index, l.id);
               const b = band && l.gradeBands.includes(band) ? band : l.gradeBands[0] ?? 'g3-4';
               const stepCount = lesson ? stepsForBand(lesson, b).length : 0;
+              const hero = lesson?.media?.find((m) => m.id === 'hero' && m.kind === 'image');
               return (
                 <li key={l.id} className="relative">
                   <Link to={lessonPath(labId, lessonSlug(l.id), band)} className="block h-full rounded-card">
                     <Card className="flex h-full flex-col gap-3 p-6 transition-shadow hover:shadow-lg">
+                      {hero && <Media media={hero} band={b} className="aspect-[16/10] w-full rounded-ui object-cover" />}
                       <div className="flex flex-wrap gap-2">
                         {l.gradeBands.map((gb) => (
                           <Badge key={gb} tone="accent">{t(`band.${gb}`)}</Badge>

@@ -7,6 +7,7 @@ import { useContent } from '../shared/content';
 import { usePrefsStore } from '../shared/prefs-store';
 import { Badge, Button, Card, SegmentedControl, StateMessage, buttonClasses, t, toast } from '@/ui';
 import { PageHeader } from '../shared/PageHeader';
+import { Media } from '../shared/Media';
 import { KIND_COLOR, KIND_LABEL } from '../shared/kind';
 import { chooseBand, labPath, lessonIdFrom, stepPath } from '../shared/lesson-urls';
 import { WebtoonDialog } from '../webtoon/WebtoonDialog';
@@ -45,6 +46,8 @@ export default function LessonOverviewPage() {
   const byBand = <T extends { bands?: GradeBand[] | undefined }>(xs: readonly T[] | undefined) => (xs ?? []).filter((x) => !x.bands || x.bands.includes(band));
   const catalog = getCatalogForLab(index, labId);
   const totalMin = steps.reduce((n, s) => n + s.durationMin, 0);
+  const heroMedia = lesson.media?.find((m) => m.id === 'hero' && m.kind === 'image');
+  const ingredientsMedia = lesson.media?.find((m) => m.id === 'ingredients' && m.kind === 'image');
 
   return (
     <>
@@ -78,6 +81,12 @@ export default function LessonOverviewPage() {
               <Badge>{t('list.minutes', { n: lesson.defaultMinutes })}</Badge>
             </div>
             <p className="text-xl">{tx(lesson.summary)}</p>
+            {heroMedia && (
+              <figure className="overflow-hidden rounded-ui border border-border bg-surface-muted">
+                <Media media={heroMedia} band={band} className="max-h-72 w-full object-cover" />
+                {heroMedia.caption && <figcaption className="px-3 py-1.5 text-sm font-semibold text-ink-muted">{tx(heroMedia.caption)}</figcaption>}
+              </figure>
+            )}
             <div className="rounded-ui bg-accent-soft p-4">
               <p className="text-base font-semibold text-accent">{t('overview.keyQuestion')}</p>
               <p className="text-2xl font-bold">{tx(lesson.keyQuestion)}</p>
@@ -98,6 +107,12 @@ export default function LessonOverviewPage() {
               <h2 className="mb-3 text-2xl">
                 {t('overview.kit')} <span className="text-lg font-semibold text-ink-muted">· {t(`overview.buildUnit.${lesson.kit.buildUnit}`)}</span>
               </h2>
+              {ingredientsMedia && (
+                <figure className="mb-4 overflow-hidden rounded-ui border border-border bg-white p-2">
+                  <Media media={ingredientsMedia} band={band} className="w-full rounded-ui object-contain" />
+                  {ingredientsMedia.caption && <figcaption className="mt-1 px-1 text-sm font-semibold text-ink-muted">{tx(ingredientsMedia.caption)}</figcaption>}
+                </figure>
+              )}
               <ul className="grid grid-cols-2 gap-2 text-lg">
                 {lesson.kit.parts.map((p) => (
                   <li key={p.partId} className="flex justify-between gap-2 rounded-ui bg-surface-muted px-3 py-2">
