@@ -25,7 +25,8 @@ import { WorkspaceHost } from './WorkspaceHost';
 import { getLessonRuntime } from './lesson-runtime';
 import { usePlayback } from './playback-store';
 import { SpecimenHost } from './SpecimenHost';
-import { stepSpecimen } from './hotspots';
+import { CookingHost } from './CookingHost';
+import { stepCookingModel, stepSpecimen } from './hotspots';
 import { HotspotDetail, HotspotList } from './steps/HotspotPanel';
 import { ResumeBanner } from './ResumeBanner';
 import { useGoalProgress, type GoalProgress as Progress } from './use-engine';
@@ -217,6 +218,7 @@ function PlayerView() {
   const is3D = showsWorkspace(step);
 
   const specimen = stepSpecimen(step);
+  const cookingModel = stepCookingModel(step);
   // CR-12: an observe step showing the build so far uses the specimen layout (3D on top, prompts below).
   const assemblyView = observeAssembly(step);
   const workspace = is3D ? (
@@ -230,6 +232,8 @@ function PlayerView() {
       // Normal mode: the selected hotspot's description sits on the 3D view (presentation puts it above the dock).
       overlay={presenting ? undefined : <HotspotDetail className="absolute bottom-3 left-3 z-20" />}
     />
+  ) : cookingModel ? (
+    <CookingHost key={step.id} model={cookingModel} className="h-full w-full" />
   ) : null;
 
   const renderOverlay = (k: OverlayKey): ReactNode => {
@@ -270,7 +274,7 @@ function PlayerView() {
           <TopBar controls={controls} isFullscreen={isFullscreen} locked={locked} />
           <div className="flex min-h-0 flex-1">
             <main className="min-w-0 flex-1 overflow-auto" id="main">
-              {specimen || assemblyView ? (
+              {specimen || assemblyView || cookingModel ? (
                 // Observe with a 3D specimen or the assembly so far: 3D on top, hotspots / prompts below.
                 <div className="flex h-full flex-col">
                   <div className="h-[55%] min-h-72 shrink-0">{workspace}</div>
@@ -498,7 +502,7 @@ function PresentationLayout({ controls, workspace, locked, progress }: { control
       {/* Bottom stack: CaptionBar above the ControlDock, so the caption grows upward and never sits under the dock (even when the dock wraps at 150%). */}
       <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex max-h-[calc(100dvh-6rem)] flex-col items-center gap-3 px-4" data-testid="bottom-stack">
         {/* Observe with a specimen: the selected hotspot's description, else the step's question (prompt). */}
-        {workspace && (controls.hasHotspots || !!observeAssembly(step)) && (selectedHotspot ? <HotspotDetail className="pointer-events-auto" /> : <PromptCaption />)}
+        {workspace && (controls.hasHotspots || !!observeAssembly(step) || !!stepCookingModel(step)) && (selectedHotspot ? <HotspotDetail className="pointer-events-auto" /> : <PromptCaption />)}
         {workspace && caption && <CaptionBar text={caption} />}
       <div
         data-testid="control-dock"

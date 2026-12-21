@@ -13,6 +13,10 @@ export type { WorkspaceDemoProps } from './WorkspaceDemo';
 /** Stage 5 (A01-11): specimen observe workspace (no assembly engine). Lazy chunk. */
 export const SpecimenWorkspace = lazy(() => import('./specimen/SpecimenWorkspace'));
 export type { SpecimenApi, SpecimenEvent, SpecimenWorkspaceProps } from './specimen/types';
+/** Interactive 3D cooking workspace (prep, assemble, bake/cool). Lazy chunk. */
+export const CookingWorkspace = lazy(() => import('./cooking/CookingWorkspace'));
+export type { CookingWorkspaceProps, MiniPizzaState } from './cooking/CookingWorkspace';
+export { parseCookingSrc, type CookingSceneSpec, type MiniPizzaStage } from './cooking/cooking-src';
 export { WorkspaceProvider } from './WorkspaceProvider';
 export { useWorkspaceApi } from './workspace-context';
 export { useAnchorScreenPosition } from './use-anchor-screen-position';

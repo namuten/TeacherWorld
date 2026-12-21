@@ -14,9 +14,19 @@ export function isSpecimenModel(model: { kind: string; src: string }): boolean {
   return model.kind === 'model' && (model.src.startsWith('procedural:') || /\.(glb|gltf)$/i.test(model.src));
 }
 
+/** Interactive 3D cooking scenes (`cooking:<dish>?stage=...`). */
+export function isCookingModel(model: { kind: string; src: string }): boolean {
+  return model.kind === 'model' && model.src.startsWith('cooking:');
+}
+
 /** The 3D model of an observe step, when it is a specimen the scene can render. */
 export function stepSpecimen(step: LessonStep) {
   return step.kind === 'observe' && step.subject.type === 'model' && isSpecimenModel(step.subject.model) ? step.subject.model : null;
+}
+
+/** The interactive 3D cooking scene of an observe step, when present. */
+export function stepCookingModel(step: LessonStep) {
+  return step.kind === 'observe' && step.subject.type === 'model' && isCookingModel(step.subject.model) ? step.subject.model : null;
 }
 
 /** Hotspots of an observe step with a model subject; empty otherwise. */

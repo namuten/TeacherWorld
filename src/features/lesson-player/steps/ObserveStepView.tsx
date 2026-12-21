@@ -6,7 +6,7 @@ import { usePlayer, useText } from '../player-context';
 import { useTypeScale } from '../type-scale';
 import { PredictionView } from './PredictionView';
 import { HotspotDetail, HotspotList } from './HotspotPanel';
-import { stepSpecimen } from '../hotspots';
+import { stepCookingModel, stepSpecimen } from '../hotspots';
 import { Section, StepFrame } from './StepFrame';
 
 export function ObserveStepView({ step }: { step: ObserveStep }) {
@@ -31,10 +31,10 @@ export function ObserveStepView({ step }: { step: ObserveStep }) {
       {subject.type === 'media' && subject.media.map((m) => <Media key={m.id} media={m} className="max-h-[45vh] w-auto rounded-card" />)}
       {subject.type === 'model' && (
         <>
-          {/* A 3D specimen renders above this view (PlayerPage); other models stay a media card. */}
-          {!stepSpecimen(step) && <Media media={subject.model} className="max-h-[45vh] w-auto rounded-card" />}
+          {/* A 3D specimen or cooking scene renders above this view (PlayerPage); other models stay a media card. */}
+          {!stepSpecimen(step) && !stepCookingModel(step) && <Media media={subject.model} className="max-h-[45vh] w-auto rounded-card" />}
           <HotspotList />
-          {!stepSpecimen(step) && <HotspotDetail />}
+          {!stepSpecimen(step) && !stepCookingModel(step) && <HotspotDetail />}
         </>
       )}
       {/* subject.type === 'assembly' (CR-12): the 3D workspace renders above this view (PlayerPage). */}

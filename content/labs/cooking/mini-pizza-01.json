@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "id": "cooking/mini-pizza-01",
+  "labId": "cooking",
+  "version": "0.1.0",
+  "status": "published",
+  "updatedAt": "2026-12-21",
+  "review": {
+    "scienceReviewer": "SciencePlay Lab 콘텐츠 팀",
+    "reviewedAt": "2026-12-21",
+    "teacherPilot": false
+  },
+  "title": "식빵 미니 피자 만들기",
+  "keyQuestion": {
+    "g1-2": "치즈는 구울 때와 식을 때 어떻게 변할까요?",
+    "g3-4": "열을 받아 녹은 피자치즈는 식으면 어떻게 변할까요?"
+  },
+  "summary": "3D 도마에서 채소를 썰고 식빵 위에 재료를 차례로 올려 구우며, 피자치즈가 열을 받아 녹았다가 식으면 다시 굳는 변화를 관찰해요.",
+  "gradeBands": [
+    "g1-2",
+    "g3-4"
+  ],
+  "defaultMinutes": 40,
+  "sessionPlans": [
+    {
+      "minutes": 40,
+      "skipStepIds": []
+    },
+    {
+      "minutes": 60,
+      "skipStepIds": [],
+      "durationOverrides": {
+        "observe-prep": 12,
+        "observe-assemble": 14,
+        "observe-bake": 15,
+        "explain": 7,
+        "quiz": 6
+      }
+    }
+  ],
+  "prerequisites": [
+    "cooking/fried-egg-01"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "채소를 썰고 식빵 위에 재료를 순서대로 올려 미니 피자를 만들어요."
+    },
+    {
+      "id": "o2",
+      "text": {
+        "g1-2": "피자치즈가 뜨거울 때와 식었을 때의 모습을 비교해요.",
+        "g3-4": "피자치즈가 열을 받아 녹았다가 식으면 다시 굳는 변화를 설명해요."
+      }
+    },
+    {
+      "id": "o3",
+      "text": "치즈의 변화와 구워진 식빵의 변화를 서로 비교해요.",
+      "bands": [
+        "g3-4"
+      ]
+    },
+    {
+      "id": "o4",
+      "text": "도마와 칼, 뜨거운 오븐을 사용할 때 안전 수칙을 지켜요."
+    }
+  ],
+  "concepts": [
+    "heat-food-change",
+    "melting-and-solidifying"
+  ],
+  "curriculumLinks": [
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "3-4",
+      "subject": "과학",
+      "area": "물질",
+      "alignment": "core",
+      "note": {
+        "ko": "열에 의한 물질의 상태 변화(녹음과 굳음) 관찰. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    },
+    {
+      "framework": "kr-2022",
+      "gradeGroup": "1-2",
+      "subject": "슬기로운 생활",
+      "alignment": "enrichment",
+      "note": {
+        "ko": "안전한 재료 손질과 간단한 간식 만들기 활동. 성취기준 코드 미확인 — NCIC 원문 확인 필요."
+      }
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "mc-cheese-disappears",
+      "belief": {
+        "ko": "피자치즈가 녹으면 사라져서 없어진다."
+      },
+      "correction": {
+        "ko": "치즈가 녹으면 가닥 모양이 풀려 넓게 퍼질 뿐, 치즈 자체는 사라지지 않고 식빵 위에 그대로 남아 있다."
+      }
+    },
+    {
+      "id": "mc-cheese-stays-liquid",
+      "belief": {
+        "ko": "한번 녹은 치즈는 식어도 계속 말랑하게 흘러내린다."
+      },
+      "correction": {
+        "ko": "뜨거울 때 말랑하게 녹아 있던 치즈는 열이 식으면 다시 단단하게 굳는다."
+      }
+    },
+    {
+      "id": "mc-toast-back-to-soft",
+      "belief": {
+        "ko": "노릇하게 구워진 식빵도 식으면 굽기 전처럼 하얗고 말랑한 빵으로 돌아간다."
+      },
+      "correction": {
+        "ko": "치즈는 식으면 다시 굳지만, 노릇하게 구워진 식빵 겉면은 식어도 굽기 전 생식빵으로 돌아가지 않는다."
+      }
+    }
+  ],
+  "kit": {
+    "buildUnit": "group",
+    "parts": [],
+    "extraMaterials": [
+      { "name": { "ko": "식빵" }, "qty": "1인 1장" },
+      { "name": { "ko": "토마토소스" }, "qty": "1큰술" },
+      { "name": { "ko": "방울토마토와 피망" }, "qty": "적당량" },
+      { "name": { "ko": "피자치즈(모짜렐라)" }, "qty": "1줌" },
+      { "name": { "ko": "도마, 빵칼 또는 어린이용 안전칼, 숟가락" }, "qty": "각 1개" },
+      { "name": { "ko": "오븐 토스터 또는 에어프라이어(교사 시범용)" }, "qty": "1대" }
+    ]
+  },
+  "safety": [
+    { "ko": "채소를 썰 때는 손가락을 안으로 오므리고 도마 위에서 천천히 썰어요." },
+    { "ko": "오븐이나 에어프라이어에 넣고 꺼내는 일은 꼭 선생님이나 어른이 해요." },
+    { "ko": "구워져 나온 피자와 쟁반은 매우 뜨거우니 바로 손으로 만지지 않아요." }
+  ],
+  "teacherNotes": [
+    {
+      "kind": "materials",
+      "text": {
+        "ko": "교실에 오븐이 없을 때는 3D 요리 화면에서 재료 썰기, 토핑 올리기, 굽기·식히기를 직접 조작하며 40분 수업으로 진행할 수 있습니다."
+      }
+    },
+    {
+      "kind": "safety",
+      "text": {
+        "ko": "밀가루, 유제품(치즈), 토마토 알레르기 학생을 사전에 확인합니다. 실제 칼질 시 어린이용 안전칼 또는 교사가 미리 썬 재료를 사용합니다."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "치즈가 쭉 늘어나는 미니 피자",
+      "durationMin": 4,
+      "hook": {
+        "g1-2": "따뜻한 피자의 치즈와 식은 피자의 치즈는 느낌이 어떻게 달랐나요?",
+        "g3-4": "지난 시간에 구운 달걀은 식어도 안 돌아갔어요. 그렇다면 녹은 피자치즈는 식으면 어떻게 될까요?"
+      },
+      "showKeyQuestion": true,
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "1편 '달걀 프라이 만들기'와 연결해, 음식마다 열을 받고 식을 때 다르게 변할 수 있음을 흥미롭게 꺼냅니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-prep",
+      "kind": "observe",
+      "title": "3D 도마에서 재료 손질하기",
+      "durationMin": 8,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "mini-pizza-prep",
+          "kind": "model",
+          "src": "cooking:mini-pizza?stage=prep",
+          "alt": {
+            "ko": "3D 도마 위에 놓인 방울토마토, 피망, 칼, 토마토소스 그릇. 방울토마토와 피망을 눌러 얇게 썰 수 있어요."
+          }
+        }
+      },
+      "prompts": [
+        "화면의 방울토마토와 피망을 눌러 얇게 썰어 보세요.",
+        "채소를 통째로 올리지 않고 얇게 썰어 준비하는 까닭은 무엇일까요?"
+      ],
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "화면 아래의 '방울토마토 썰기'와 '피망 썰기' 버튼을 눌러 보세요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "얇게 썰면 식빵 위에 고르게 올리기 쉽고 열이 골고루 잘 닿아요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "채소를 얇게 썰면 식빵 위에 고르게 올릴 수 있고, 짧은 시간에도 열이 잘 전해져 먹기 좋게 익습니다."
+          }
+        },
+        {
+          "kind": "safety",
+          "text": {
+            "ko": "실제 칼질을 할 때는 칼을 잡지 않은 손을 고양이 발처럼 오므려 손끝을 보호합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-assemble",
+      "kind": "observe",
+      "title": "3D 식빵 위에 재료 올리기",
+      "durationMin": 8,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "mini-pizza-assemble",
+          "kind": "model",
+          "src": "cooking:mini-pizza?stage=assemble",
+          "alt": {
+            "ko": "3D 오븐 쟁반 위의 식빵. 토마토소스, 썬 방울토마토, 썬 피망, 피자치즈를 순서대로 올릴 수 있어요."
+          }
+        }
+      },
+      "prompts": [
+        "소스, 토마토, 피망, 치즈를 차례대로 눌러 식빵 위에 올려 보세요.",
+        "피자치즈를 맨 위에 올리면 구울 때 어떤 점이 좋을까요?"
+      ],
+      "prediction": {
+        "question": "오븐에서 열을 받으면 가닥가닥 흩어져 있던 피자치즈는 어떻게 될까요?",
+        "choices": [
+          { "id": "melt-spread", "text": "말랑하게 녹아 넓게 퍼져요." },
+          { "id": "disappear", "text": "연기가 되어 모두 사라져요." },
+          { "id": "stay-shreds", "text": "딱딱한 가닥 모양 그대로 있어요." }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "1번 소스부터 4번 치즈까지 순서대로 버튼을 눌러 보세요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "치즈가 위에서 녹으면 채소들이 떨어지지 않게 감싸 줘요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "tip",
+          "text": {
+            "ko": "3D 화면을 드래그해 옆에서도 돌려 보며 식빵 → 소스 → 채소 → 치즈가 층층이 쌓인 모습을 함께 확인합니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "misconceptionId": "mc-cheese-disappears",
+          "text": {
+            "ko": "치즈가 녹아 없어진다고 예상하는 학생이 있으면 다음 굽기 단계에서 치즈의 위치를 주의 깊게 보도록 안내합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "observe-bake",
+      "kind": "observe",
+      "title": "3D 오븐에서 굽고 식히기",
+      "durationMin": 9,
+      "subject": {
+        "type": "model",
+        "model": {
+          "id": "mini-pizza-bake",
+          "kind": "model",
+          "src": "cooking:mini-pizza?stage=bake",
+          "alt": {
+            "ko": "3D 오븐 쟁반 위의 식빵 미니 피자. 오븐에 굽기 버튼을 누르면 치즈가 녹고 식빵이 노릇해지며, 식히기 버튼을 누르면 치즈가 다시 굳어요."
+          }
+        }
+      },
+      "prompts": [
+        "'오븐에 굽기'를 누르고 치즈와 식빵 테두리가 어떻게 변하는지 살펴봐요.",
+        "다 구워진 뒤 '식히기'를 누르면 녹았던 치즈와 식빵은 각각 어떻게 되나요?"
+      ],
+      "prediction": {
+        "question": "뜨겁게 구워 녹은 치즈를 식히면 어떻게 될까요?",
+        "choices": [
+          { "id": "firm-again", "text": "열이 식으면서 다시 단단하게 굳어요." },
+          { "id": "stay-runny", "text": "식어도 계속 물처럼 흘러내려요." }
+        ]
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "level": 1,
+          "text": "먼저 '오븐에 굽기'를 눌러 180°C까지 구운 뒤, '식히기'를 눌러 보세요."
+        },
+        {
+          "id": "h2",
+          "level": 2,
+          "text": "치즈의 윤기와 식빵 테두리 색이 굽기 전과 어떻게 달라졌는지 비교해 봐요."
+        }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "answer",
+          "text": {
+            "ko": "구우면 치즈는 녹아 넓게 퍼지고 식빵 테두리는 노릇해집니다. 식히면 치즈는 다시 단단하게 굳지만, 구워진 식빵 테두리는 원래 하얀 빵으로 돌아가지 않습니다."
+          }
+        },
+        {
+          "kind": "misconception",
+          "misconceptionId": "mc-cheese-stays-liquid",
+          "text": {
+            "ko": "식은 피자를 먹었을 때 치즈가 늘어나지 않고 단단했던 생활 경험을 떠올리게 합니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "kind": "explain",
+      "title": "치즈와 식빵의 변화 정리하기",
+      "durationMin": 5,
+      "body": [
+        "미니 피자는 채소 썰기, 소스 바르기, 채소와 치즈 올리기, 오븐에 굽기 순서로 만들어요.",
+        {
+          "g1-2": "피자치즈는 뜨거운 열을 받으면 말랑하게 녹아 퍼지지만, 사라지지 않고 그대로 있어요.",
+          "g3-4": "피자치즈는 열을 받으면 녹아 모양이 넓게 퍼질 뿐, 사라지지 않고 식빵 위에 그대로 남아 있어요."
+        },
+        {
+          "g1-2": "녹았던 치즈는 열이 식으면 다시 단단하게 굳어요.",
+          "g3-4": "뜨거울 때 말랑하게 녹은 치즈는 온도가 내려가 식으면 다시 단단하게 굳어요."
+        },
+        {
+          "g1-2": "하지만 노릇하게 구워진 식빵은 식어도 굽기 전 하얀 빵으로 돌아가지 않아요.",
+          "g3-4": "반면 노릇하게 구워진 식빵 겉면은 지난 시간의 달걀처럼 식혀도 굽기 전 상태로 돌아가지 않아요."
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": { "ko": "녹음과 굳음" },
+          "definition": {
+            "g1-2": "치즈나 초콜릿처럼 열을 받으면 말랑하게 녹고, 식으면 다시 단단하게 굳는 변화예요.",
+            "g3-4": "고체가 열을 받아 말랑하거나 액체처럼 녹았다가, 식으면 다시 단단하게 굳는 변화예요."
+          }
+        }
+      ],
+      "misconceptionIds": [
+        "mc-cheese-disappears",
+        "mc-cheese-stays-liquid",
+        "mc-toast-back-to-soft"
+      ],
+      "realWorld": [
+        { "text": "초콜릿과 버터도 따뜻하면 녹고, 차갑게 식히면 다시 단단하게 굳어요." },
+        { "text": "식은 피자를 다시 따뜻하게 데우면 굳었던 치즈가 다시 말랑해져요." }
+      ],
+      "teacherNotes": [
+        {
+          "kind": "differentiation",
+          "text": {
+            "ko": "3–4학년에서는 1편 달걀 프라이(비가역)와 2편 피자치즈(녹음↔굳음)를 나란히 비교해 표로 정리하면 개념 대비가 뚜렷해집니다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "title": "확인 문제",
+      "durationMin": 4,
+      "revealMode": "teacher",
+      "shortSessionItemIds": ["q1", "q2", "q3"],
+      "items": [
+        {
+          "id": "q1",
+          "type": "ordering",
+          "prompt": "식빵 미니 피자를 만드는 알맞은 순서대로 놓아 보세요.",
+          "items": [
+            { "id": "step-bake", "text": "오븐에서 노릇하게 굽기" },
+            { "id": "step-prep", "text": "방울토마토와 피망 얇게 썰기" },
+            { "id": "step-top", "text": "썬 채소와 피자치즈 올리기" },
+            { "id": "step-sauce", "text": "식빵 위에 토마토소스 바르기" }
+          ],
+          "answer": ["step-prep", "step-sauce", "step-top", "step-bake"],
+          "feedback": {
+            "correct": "맞아요! 재료 손질, 소스 바르기, 토핑 올리기, 굽기 순서예요.",
+            "incorrect": "다시 생각해 봐요. 재료를 먼저 썰어 두고, 식빵에 무엇부터 바를지 떠올려 봐요."
+          }
+        },
+        {
+          "id": "q2",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "피자치즈가 열을 받아 녹았을 때에 대한 설명으로 알맞은 것은 무엇인가요?",
+          "choices": [
+            { "id": "c-spread", "text": "말랑하게 녹아 넓게 퍼지며 식빵 위에 남아 있어요." },
+            { "id": "c-gone", "text": "열을 받으면 모두 사라져 없어져요." },
+            { "id": "c-ice", "text": "더 차갑고 딱딱한 얼음이 돼요." }
+          ],
+          "answer": ["c-spread"],
+          "misconceptionId": "mc-cheese-disappears",
+          "feedback": {
+            "correct": "맞아요! 치즈는 녹아 넓게 퍼질 뿐 사라지지 않고 그대로 남아 있어요.",
+            "incorrect": "다시 생각해 봐요. 3D 오븐에서 구운 뒤 식빵 위에 무엇이 덮여 있었나요?",
+            "perChoice": {
+              "c-gone": "가닥 모양만 풀려 넓게 퍼진 것이지, 치즈가 사라진 것은 아니에요."
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "type": "trueFalse",
+          "prompt": "뜨거울 때 녹아 있던 피자치즈는 식어도 계속 물처럼 흘러내려요.",
+          "answer": false,
+          "misconceptionId": "mc-cheese-stays-liquid",
+          "feedback": {
+            "correct": "맞아요! 녹았던 치즈는 열이 식으면 다시 단단하게 굳어요.",
+            "incorrect": "다시 생각해 봐요. 3D 오븐에서 '식히기'를 눌렀을 때와 식은 피자의 치즈를 떠올려 봐요."
+          },
+          "explanation": "피자치즈는 뜨거울 때 말랑하게 녹고, 식으면 다시 단단하게 굳어요."
+        },
+        {
+          "id": "q4",
+          "type": "multipleChoice",
+          "multiSelect": false,
+          "prompt": "구운 식빵 미니 피자가 식었을 때의 모습으로 알맞은 것은 무엇인가요?",
+          "choices": [
+            { "id": "c-cheese-firm-bread-toasted", "text": "치즈는 다시 굳고, 노릇하게 구워진 식빵 테두리는 그대로예요." },
+            { "id": "c-bread-raw", "text": "식빵 테두리도 다시 하얗고 말랑한 생식빵으로 돌아가요." },
+            { "id": "c-tomato-raw", "text": "치즈와 식빵 모두 처음과 완전히 똑같아져요." }
+          ],
+          "answer": ["c-cheese-firm-bread-toasted"],
+          "misconceptionId": "mc-toast-back-to-soft",
+          "feedback": {
+            "correct": "맞아요! 치즈는 식으면 다시 굳지만, 구워진 식빵 테두리는 원래로 돌아가지 않아요.",
+            "incorrect": "다시 생각해 봐요. 3D 오븐에서 식힌 뒤 식빵 테두리 색이 어떻게 남아 있었나요?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrapUp",
+      "title": "오늘 배운 내용 정리",
+      "durationMin": 2,
+      "takeaways": [
+        "채소를 얇게 썰고 소스, 채소, 치즈 순서로 올려 미니 피자를 만들어요.",
+        "피자치즈는 열을 받으면 말랑하게 녹아 퍼지고, 식으면 다시 단단하게 굳어요.",
+        "구워진 식빵 겉면은 치즈와 달리 식어도 원래 생식빵으로 돌아가지 않아요."
+      ],
+      "reflection": "우리 주변에서 따뜻하면 녹고 식으면 다시 굳는 음식에는 또 무엇이 있을까요?",
+      "homeConnection": "집에서 어른과 함께 식빵 미니 피자나 치즈 토스트를 만들며 치즈의 변화를 관찰해 봐요."
+    }
+  ]
+}
